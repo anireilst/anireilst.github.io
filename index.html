@@ -9,11 +9,11 @@
         // Paint the last known site theme before the first render to prevent a theme flash.
         (function () {
             try {
-                if (localStorage.getItem('anireil-autumn-mode') !== 'false') {
-                    document.documentElement.classList.add('autumn-mode-preload');
+                if (localStorage.getItem('anireil-winter-mode') !== 'false') {
+                    document.documentElement.classList.add('winter-mode-preload');
                 }
             } catch (error) {
-                document.documentElement.classList.add('autumn-mode-preload');
+                document.documentElement.classList.add('winter-mode-preload');
             }
         })();
     </script>
@@ -1201,88 +1201,147 @@
           color: #fff;
         }
     
-        /* ОСЕННИЙ РЕЖИМ ANIREIL */
+        /* ЗИМНИЙ РЕЖИМ ANIREIL */
         body { transition: background 0.8s ease, color 0.8s ease; }
-        .autumn-layer, .rain-container, .leaf-container {
-            position: fixed; inset: 0; pointer-events: none; overflow: hidden;
-        }
-        .autumn-layer {
+        .winter-layer, .snow-container, .winter-scene { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+        .winter-layer {
             z-index: -3; opacity: 0; transition: opacity 0.8s ease;
-            background:
-                radial-gradient(circle at 18% 20%, rgba(245,158,11,0.14), transparent 34%),
-                radial-gradient(circle at 82% 78%, rgba(180,83,9,0.15), transparent 38%),
-                linear-gradient(180deg, rgba(17,24,39,0.10), rgba(69,26,3,0.12));
+            background: radial-gradient(circle at 17% 18%, rgba(147,197,253,0.15), transparent 36%),
+                radial-gradient(circle at 84% 76%, rgba(129,140,248,0.15), transparent 40%),
+                linear-gradient(180deg, rgba(15,35,58,0.10), rgba(12,28,49,0.16));
         }
-        :is(.autumn-mode, html.autumn-mode-preload) .autumn-layer { opacity: 1; }
-        :is(.autumn-mode, html.autumn-mode-preload) { --neon-color: #f59e0b; --neon-glow: rgba(245,158,11,0.34); }
-        :is(.autumn-mode, html.autumn-mode-preload) .background-glow {
-            background:
-                radial-gradient(circle at 18% 26%, rgba(245,158,11,0.14), transparent 40%),
-                radial-gradient(circle at 80% 72%, rgba(120,53,15,0.18), transparent 43%);
+        :is(.winter-mode, html.winter-mode-preload) .winter-layer { opacity: 1; }
+        :is(.winter-mode, html.winter-mode-preload) { --neon-color: #93c5fd; --neon-glow: rgba(147,197,253,0.34); }
+        :is(.winter-mode, html.winter-mode-preload) .background-glow {
+            background: radial-gradient(circle at 18% 26%, rgba(96,165,250,0.16), transparent 40%),
+                radial-gradient(circle at 80% 72%, rgba(165,180,252,0.16), transparent 43%);
         }
-        :is(.autumn-mode, html.autumn-mode-preload) header {
-            background: rgba(18,16,16,0.76) !important;
-            border-bottom-color: rgba(245,158,11,0.18);
-            box-shadow: 0 12px 38px rgba(0,0,0,0.18);
+        :is(.winter-mode, html.winter-mode-preload) header {
+            background: rgba(12,22,38,0.78) !important; border-bottom-color: rgba(147,197,253,0.18);
+            box-shadow: 0 12px 38px rgba(0,0,0,0.20);
         }
-        :is(.autumn-mode, html.autumn-mode-preload) .hero-card, :is(.autumn-mode, html.autumn-mode-preload) .game-card, :is(.autumn-mode, html.autumn-mode-preload) .user-card,
-        :is(.autumn-mode, html.autumn-mode-preload) .p-card, :is(.autumn-mode, html.autumn-mode-preload) .quote-card, :is(.autumn-mode, html.autumn-mode-preload) .meme-card,
-        :is(.autumn-mode, html.autumn-mode-preload) .stat-summary-card {
-            border-color: rgba(245,158,11,0.12);
-            box-shadow: 0 18px 45px rgba(30,18,8,0.22);
+        :is(.winter-mode, html.winter-mode-preload) .hero-card,
+        :is(.winter-mode, html.winter-mode-preload) .game-card,
+        :is(.winter-mode, html.winter-mode-preload) .user-card,
+        :is(.winter-mode, html.winter-mode-preload) .p-card,
+        :is(.winter-mode, html.winter-mode-preload) .quote-card,
+        :is(.winter-mode, html.winter-mode-preload) .meme-card,
+        :is(.winter-mode, html.winter-mode-preload) .stat-summary-card {
+            border-color: rgba(147,197,253,0.13); box-shadow: 0 18px 45px rgba(5,18,35,0.24);
         }
-        .rain-container, .leaf-container { z-index: 9998; opacity: 0; transition: opacity 0.6s ease; }
-        :is(.autumn-mode, html.autumn-mode-preload) .rain-container, :is(.autumn-mode, html.autumn-mode-preload) .leaf-container { opacity: 1; }
-        .rain-drop {
-            position: absolute; top: -14vh; width: 1.2px; height: var(--rain-height,72px);
-            border-radius: 999px;
-            background: linear-gradient(180deg, rgba(186,230,253,0), rgba(186,230,253,0.42), rgba(255,255,255,0.08));
-            transform: rotate(12deg); filter: blur(0.15px);
-            animation: autumnRain var(--rain-duration,1.1s) linear infinite;
-            animation-delay: var(--rain-delay,0s);
+        .snow-container { z-index: 9998; opacity: 0; transition: opacity 0.6s ease; }
+        :is(.winter-mode, html.winter-mode-preload) .snow-container { opacity: 1; }
+        .snowflake {
+            position: absolute; top: -12vh; width: var(--snow-size, 3px); height: var(--snow-size, 3px);
+            border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, rgba(219,239,255,0.72));
+            box-shadow: 0 0 7px rgba(219,239,255,0.42); opacity: 0; filter: blur(var(--snow-blur, 0px));
+            animation: snowfall var(--snow-duration, 14s) linear infinite; animation-delay: var(--snow-delay, 0s);
         }
-        @keyframes autumnRain {
-            0% { transform: translate3d(0,-8vh,0) rotate(12deg); opacity: 0; }
-            8% { opacity: 0.42; } 88% { opacity: 0.30; }
-            100% { transform: translate3d(var(--rain-drift,-10vw),118vh,0) rotate(12deg); opacity: 0; }
+        @keyframes snowfall {
+            0% { transform: translate3d(0,-12vh,0); opacity: 0; }
+            10% { opacity: var(--snow-opacity, 0.76); }
+            55% { transform: translate3d(var(--snow-sway, 3vw),54vh,0); }
+            100% { transform: translate3d(var(--snow-drift, 5vw),112vh,0); opacity: 0; }
         }
-        .leaf {
-            position: absolute; top: -12vh; width: var(--leaf-size,14px);
-            height: calc(var(--leaf-size,14px) * 0.72); border-radius: 95% 0 95% 0;
-            background: var(--leaf-color,#d97706);
-            box-shadow: 0 0 8px rgba(217,119,6,0.14); opacity: 0.62; transform: rotate(35deg);
-            animation: leafFall var(--leaf-duration,9s) ease-in-out infinite;
-            animation-delay: var(--leaf-delay,0s);
+        .winter-scene { z-index: 3; opacity: 0; overflow: visible; transition: opacity 0.8s ease; }
+        :is(.winter-mode, html.winter-mode-preload) .winter-scene { opacity: 0.82; }
+        .winter-tree {
+            position: absolute; left: 25px; bottom: -8px; width: 104px; height: 154px;
+            filter: drop-shadow(0 7px 13px rgba(3,14,28,0.28));
         }
-        @keyframes leafFall {
-            0% { transform: translate3d(0,-12vh,0) rotate(20deg); opacity: 0; }
-            12% { opacity: 0.82; }
-            50% { transform: translate3d(var(--leaf-sway,8vw),52vh,0) rotate(190deg); }
-            100% { transform: translate3d(var(--leaf-drift,-15vw),118vh,0) rotate(360deg); opacity: 0; }
+        .winter-tree::before {
+            content: ""; position: absolute; left: 50%; bottom: 0; width: 13px; height: 28px;
+            transform: translateX(-50%); border-radius: 3px 3px 0 0; background: linear-gradient(90deg,#755c4c,#a18168,#654c40);
         }
-        .autumn-status-pill {
-            display:inline-flex; align-items:center; gap:8px; padding:7px 11px; border-radius:999px;
-            color:#fbbf24; border:1px solid rgba(245,158,11,0.24);
-            background:rgba(245,158,11,0.08); font-size:0.76rem; font-weight:700;
+        .tree-crown {
+            position: absolute; left: 50%; width: 0; height: 0; transform: translateX(-50%);
+            border-left: solid transparent; border-right: solid transparent; border-bottom: solid #1c625d;
         }
-        .autumn-admin-card {
-            margin-top:20px; border-color:rgba(245,158,11,0.18) !important;
-            background:linear-gradient(135deg,rgba(245,158,11,0.07),rgba(255,255,255,0.02));
+        .tree-crown-top { bottom: 91px; border-left-width: 26px; border-right-width: 26px; border-bottom-width: 49px; border-bottom-color: #2b8177; }
+        .tree-crown-middle { bottom: 48px; border-left-width: 39px; border-right-width: 39px; border-bottom-width: 66px; border-bottom-color: #216b63; }
+        .tree-crown-bottom { bottom: 10px; border-left-width: 51px; border-right-width: 51px; border-bottom-width: 76px; border-bottom-color: #194f4d; }
+        .tree-snow {
+            position: absolute; left: 50%; height: 5px; border-radius: 50%; transform: translateX(-50%);
+            background: rgba(226,243,255,0.88); box-shadow: 0 0 8px rgba(219,239,255,0.25);
         }
-        .autumn-admin-button {
-            width:100%; margin-top:12px; border:1px solid rgba(245,158,11,0.28);
-            border-radius:12px; padding:12px 14px; background:rgba(245,158,11,0.08);
-            color:#fbbf24; cursor:pointer; font-weight:700; transition:all 0.25s ease;
+        .tree-snow-top { bottom: 132px; width: 30px; }
+        .tree-snow-middle { bottom: 88px; width: 55px; }
+        .tree-snow-bottom { bottom: 43px; width: 78px; }
+        .tree-star {
+            position: absolute; z-index: 2; top: 0; left: 48px; width: 10px; height: 10px;
+            transform: rotate(45deg); border-radius: 2px; background: #eaf6ff; box-shadow: 0 0 13px rgba(191,225,255,0.9);
         }
-        .autumn-admin-button:hover {
-            background:rgba(245,158,11,0.15); border-color:rgba(245,158,11,0.55);
-            box-shadow:0 0 24px rgba(245,158,11,0.14); transform:translateY(-1px);
+        .tree-ornament { position: absolute; z-index: 2; width: 7px; height: 7px; border: 1px solid rgba(255,255,255,0.45); border-radius: 50%; box-shadow: 0 0 8px currentColor; }
+        .tree-ornament-blue { left: 31px; bottom: 72px; color: #8ec5ff; background: #8ec5ff; }
+        .tree-ornament-lilac { right: 29px; bottom: 53px; color: #c4b5fd; background: #c4b5fd; }
+        .tree-ornament-gold { left: 48px; bottom: 30px; color: #f2d49a; background: #f2d49a; }
+        .winter-snowman { position: absolute; bottom: 5px; width: 76px; height: 112px; filter: drop-shadow(0 7px 11px rgba(5,17,31,0.18)); }
+        .winter-snowman-left { left: 132px; }
+        .winter-snowman-right { right: 45px; transform: scale(0.80); transform-origin: bottom center; }
+        .snowman-body {
+            position: absolute; left: 8px; bottom: 0; width: 60px; height: 60px;
+            border: 1px solid rgba(219,237,252,0.9); border-radius: 50%;
+            background: linear-gradient(145deg,#fff 8%,#e4f1fb 62%,#c7dced);
+            box-shadow: inset -7px -7px 12px rgba(95,133,165,0.10), 0 0 15px rgba(215,237,255,0.12);
+        }
+        .snowman-head {
+            position: absolute; left: 19px; bottom: 52px; width: 39px; height: 39px;
+            border: 1px solid rgba(219,237,252,0.94); border-radius: 50%;
+            background: linear-gradient(145deg,#fff,#d8eafa); box-shadow: inset -4px -4px 8px rgba(95,133,165,0.10);
+        }
+        .snowman-eye { position: absolute; top: 13px; left: 10px; width: 3px; height: 3px; border-radius: 50%; background: #27364a; }
+        .snowman-eye-right { left: 25px; }
+        .snowman-nose { position: absolute; top: 17px; left: 17px; width: 0; height: 0; border-top: 3px solid transparent; border-bottom: 3px solid transparent; border-left: 10px solid #e99a58; }
+        .snowman-hat {
+            position: absolute; z-index: 2; left: 17px; bottom: 88px; width: 43px; height: 13px;
+            border-radius: 5px 5px 2px 2px; background: linear-gradient(90deg,#334f72,#587fa7);
+        }
+        .snowman-hat::before {
+            content: ""; position: absolute; left: 7px; bottom: 10px; width: 29px; height: 18px;
+            border-radius: 5px 5px 1px 1px; background: linear-gradient(90deg,#385775,#7197ba);
+        }
+        .snowman-hat::after { content: ""; position: absolute; left: 0; bottom: -2px; width: 43px; height: 4px; border-radius: 4px; background: #d9eafa; }
+        .snowman-scarf {
+            position: absolute; z-index: 3; left: 17px; bottom: 51px; width: 43px; height: 8px;
+            border-radius: 5px; background: #8eadd2;
+        }
+        .snowman-scarf::after {
+            content: ""; position: absolute; top: 5px; right: 5px; width: 8px; height: 22px;
+            border-radius: 0 0 4px 4px; background: #8eadd2; transform: rotate(-8deg);
+        }
+        .snowman-buttons { position: absolute; z-index: 2; left: 36px; bottom: 12px; width: 5px; height: 5px; border-radius: 50%; background: #64748b; box-shadow: 0 -14px #64748b, 0 -27px #64748b; }
+        .snowman-arm { position: absolute; z-index: -1; bottom: 35px; left: -8px; width: 23px; height: 2px; border-radius: 2px; background: #8b6b4e; transform: rotate(-26deg); }
+        .snowman-arm::after { content: ""; position: absolute; right: -3px; top: -5px; width: 10px; height: 2px; border-radius: 2px; background: #8b6b4e; transform: rotate(32deg); }
+        .snowman-arm-right { left: auto; right: -7px; transform: rotate(24deg); }
+        .winter-status-pill {
+            display: inline-flex; align-items: center; gap: 8px; padding: 7px 11px; border-radius: 999px;
+            color: #bfdbfe; border: 1px solid rgba(147,197,253,0.24); background: rgba(147,197,253,0.08);
+            font-size: 0.76rem; font-weight: 700;
+        }
+        .winter-admin-card { margin-top: 20px; border-color: rgba(147,197,253,0.18) !important; background: linear-gradient(135deg,rgba(147,197,253,0.08),rgba(255,255,255,0.02)); }
+        .winter-admin-button {
+            width: 100%; margin-top: 12px; border: 1px solid rgba(147,197,253,0.28); border-radius: 12px;
+            padding: 12px 14px; background: rgba(147,197,253,0.08); color: #bfdbfe; cursor: pointer;
+            font-weight: 700; transition: all 0.25s ease;
+        }
+        .winter-admin-button:hover { background: rgba(147,197,253,0.15); border-color: rgba(147,197,253,0.55); box-shadow: 0 0 24px rgba(147,197,253,0.14); transform: translateY(-1px); }
+        @media (max-width: 760px) {
+            .winter-tree { left: 10px; transform: scale(0.78); transform-origin: bottom left; }
+            .winter-snowman-left { left: 97px; transform: scale(0.78); transform-origin: bottom center; }
+            .winter-snowman-right { right: 8px; transform: scale(0.62); }
+            :is(.winter-mode, html.winter-mode-preload) .winter-scene { opacity: 0.64; }
+        }
+        @media (max-width: 420px) {
+            .winter-tree { left: 2px; transform: scale(0.62); }
+            .winter-snowman-left { left: 73px; transform: scale(0.62); }
+            .winter-snowman-right { right: -8px; transform: scale(0.50); }
+            :is(.winter-mode, html.winter-mode-preload) .winter-scene { opacity: 0.52; }
         }
         @media (prefers-reduced-motion: reduce) {
-            .rain-drop, .leaf { animation-play-state: paused !important; }
-            .autumn-layer, body { transition: none; }
+            .snowflake { animation-play-state: paused !important; }
+            .winter-layer, .winter-scene, body { transition: none; }
         }
-        
+
         /* ЦЕНТР АНАЛИТИКИ */
         .analytics-shell{width:100%;max-width:1180px;margin:0 auto}
         .analytics-hero{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:24px;padding:26px;border-radius:24px;background:linear-gradient(135deg,rgba(59,130,246,.12),rgba(192,132,252,.10));border:1px solid rgba(255,255,255,.08);box-shadow:0 18px 60px rgba(0,0,0,.22);backdrop-filter:blur(14px)}
@@ -1699,10 +1758,35 @@
     <div class="custom-cursor-effects"></div>
 
     <div class="background-glow"></div>
-    <div class="autumn-layer"></div>
+    <div class="winter-layer"></div>
     <div class="stars-container" id="stars-box"></div>
-    <div class="rain-container" id="rain-box" aria-hidden="true"></div>
-    <div class="leaf-container" id="leaf-box" aria-hidden="true"></div>
+    <div class="snow-container" id="snow-box" aria-hidden="true"></div>
+    <div class="winter-scene" aria-hidden="true">
+        <div class="winter-tree">
+            <span class="tree-star"></span>
+            <span class="tree-crown tree-crown-top"></span>
+            <span class="tree-crown tree-crown-middle"></span>
+            <span class="tree-crown tree-crown-bottom"></span>
+            <span class="tree-snow tree-snow-top"></span>
+            <span class="tree-snow tree-snow-middle"></span>
+            <span class="tree-snow tree-snow-bottom"></span>
+            <span class="tree-ornament tree-ornament-blue"></span>
+            <span class="tree-ornament tree-ornament-lilac"></span>
+            <span class="tree-ornament tree-ornament-gold"></span>
+        </div>
+        <div class="winter-snowman winter-snowman-left">
+            <span class="snowman-arm"></span><span class="snowman-arm snowman-arm-right"></span>
+            <span class="snowman-body"></span><span class="snowman-buttons"></span>
+            <span class="snowman-head"><span class="snowman-eye"></span><span class="snowman-eye snowman-eye-right"></span><span class="snowman-nose"></span></span>
+            <span class="snowman-scarf"></span><span class="snowman-hat"></span>
+        </div>
+        <div class="winter-snowman winter-snowman-right">
+            <span class="snowman-arm"></span><span class="snowman-arm snowman-arm-right"></span>
+            <span class="snowman-body"></span><span class="snowman-buttons"></span>
+            <span class="snowman-head"><span class="snowman-eye"></span><span class="snowman-eye snowman-eye-right"></span><span class="snowman-nose"></span></span>
+            <span class="snowman-scarf"></span><span class="snowman-hat"></span>
+        </div>
+    </div>
 
     <header style="display: flex; align-items: center; justify-content: space-between; padding: 10px 30px; background: rgba(20, 18, 31, 0.6); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 255, 255, 0.05); position: sticky; top: 0; z-index: 1000;">
         
@@ -2316,12 +2400,15 @@
                         </div>
                     </div>
 
-                    <div id="autumn-admin-card" class="p-wow-card p-wow-wide" style="display:none;">
+                    <div id="winter-admin-card" class="p-wow-card p-wow-wide winter-admin-card" style="display:none;">
                         <div class="p-wow-section-title">Администрирование</div>
-                        <h3>Осенняя тема сайта</h3>
+                        <h3>Зимнее оформление сайта</h3>
+                        <p style="margin:6px 0 0; color:#94a3b8; font-size:0.82rem; line-height:1.55;">
+                            Снегопад, зимняя цветовая палитра, ёлка и снеговики для всех посетителей.
+                        </p>
                         <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-top:12px;">
-                            <span id="autumn-status-pill" class="autumn-status-pill">Загрузка…</span>
-                            <button id="autumn-toggle-button" class="autumn-admin-button" type="button" onclick="toggleAutumnTheme()">Переключить тему</button>
+                            <span id="winter-status-pill" class="winter-status-pill">Загрузка…</span>
+                            <button id="winter-toggle-button" class="winter-admin-button" type="button" onclick="toggleWinterTheme()">Переключить оформление</button>
                         </div>
                     </div>
                     <div id="accounts-admin-card" class="p-wow-card p-wow-wide" style="display:none;">
@@ -2373,72 +2460,53 @@ const API_BASE = window.location.hostname === 'localhost'
         
         const SITE_THEME_ADMIN_ID = 6120367732;
         let siteTheme = {
-            autumnRainEnabled: (() => {
+            winterSnowEnabled: (() => {
                 try {
-                    return localStorage.getItem('anireil-autumn-mode') !== 'false';
+                    return localStorage.getItem('anireil-winter-mode') !== 'false';
                 } catch (error) {
                     return true;
                 }
             })()
         };
 
-        function createAutumnAtmosphere() {
-            const rainBox = document.getElementById('rain-box');
-            const leafBox = document.getElementById('leaf-box');
-            if (!rainBox || !leafBox || rainBox.children.length > 0) return;
+        function createWinterAtmosphere() {
+            const snowBox = document.getElementById('snow-box');
+            if (!snowBox || snowBox.children.length > 0) return;
+            const snowCount = Math.min(76, Math.max(42, Math.floor(window.innerWidth / 20)));
 
-            const rainCount = Math.min(68, Math.max(42, Math.floor(window.innerWidth / 24)));
-
-            for (let i = 0; i < rainCount; i++) {
-                const drop = document.createElement('span');
-                drop.className = 'rain-drop';
-                drop.style.left = (Math.random() * 112 - 6) + 'vw';
-                drop.style.setProperty('--rain-height', (48 + Math.random() * 78).toFixed(0) + 'px');
-                drop.style.setProperty('--rain-duration', (1.9 + Math.random() * 1.1).toFixed(2) + 's');
-                drop.style.setProperty('--rain-delay', (-Math.random() * 2.2).toFixed(2) + 's');
-                drop.style.setProperty('--rain-drift', (-4 - Math.random() * 12).toFixed(1) + 'vw');
-                rainBox.appendChild(drop);
-            }
-
-            const leafColors = ['#b45309', '#d97706', '#ea580c', '#a16207', '#92400e'];
-
-            for (let i = 0; i < 12; i++) {
-                const leaf = document.createElement('span');
-                leaf.className = 'leaf';
-                leaf.style.left = (Math.random() * 110 - 5) + 'vw';
-                leaf.style.setProperty('--leaf-size', (9 + Math.random() * 9).toFixed(0) + 'px');
-                leaf.style.setProperty('--leaf-color', leafColors[Math.floor(Math.random() * leafColors.length)]);
-                leaf.style.setProperty('--leaf-duration', (10 + Math.random() * 8).toFixed(1) + 's');
-                leaf.style.setProperty('--leaf-delay', (-Math.random() * 12).toFixed(1) + 's');
-                leaf.style.setProperty('--leaf-sway', (-12 + Math.random() * 24).toFixed(1) + 'vw');
-                leaf.style.setProperty('--leaf-drift', (-18 + Math.random() * 36).toFixed(1) + 'vw');
-                leafBox.appendChild(leaf);
+            for (let i = 0; i < snowCount; i++) {
+                const flake = document.createElement('span');
+                const size = Math.random() > 0.82 ? (4 + Math.random() * 2.2) : (1.8 + Math.random() * 2.1);
+                flake.className = 'snowflake';
+                flake.style.left = (Math.random() * 110 - 5) + 'vw';
+                flake.style.setProperty('--snow-size', size.toFixed(1) + 'px');
+                flake.style.setProperty('--snow-duration', (11 + Math.random() * 10).toFixed(1) + 's');
+                flake.style.setProperty('--snow-delay', (-Math.random() * 20).toFixed(1) + 's');
+                flake.style.setProperty('--snow-sway', (-4 + Math.random() * 8).toFixed(1) + 'vw');
+                flake.style.setProperty('--snow-drift', (-7 + Math.random() * 14).toFixed(1) + 'vw');
+                flake.style.setProperty('--snow-opacity', (0.38 + Math.random() * 0.48).toFixed(2));
+                flake.style.setProperty('--snow-blur', (Math.random() * 0.35).toFixed(2) + 'px');
+                snowBox.appendChild(flake);
             }
         }
 
-        function setAutumnMode(enabled) {
-            siteTheme.autumnRainEnabled = Boolean(enabled);
-            document.body.classList.toggle('autumn-mode', siteTheme.autumnRainEnabled);
-            document.documentElement.classList.remove('autumn-mode-preload');
-
-            // Cache the server-controlled choice for the next visit.
+        function setWinterMode(enabled) {
+            siteTheme.winterSnowEnabled = Boolean(enabled);
+            document.body.classList.toggle('winter-mode', siteTheme.winterSnowEnabled);
+            document.documentElement.classList.remove('winter-mode-preload');
             try {
-                localStorage.setItem('anireil-autumn-mode', siteTheme.autumnRainEnabled ? 'true' : 'false');
+                localStorage.setItem('anireil-winter-mode', siteTheme.winterSnowEnabled ? 'true' : 'false');
             } catch (error) {
                 // The server setting still works without browser storage.
             }
 
-            const status = document.getElementById('autumn-status-pill');
-            const button = document.getElementById('autumn-toggle-button');
-
-            if (status) {
-                status.textContent = siteTheme.autumnRainEnabled ? '🍂 Включено' : '🌙 Выключено';
-            }
-
+            const status = document.getElementById('winter-status-pill');
+            const button = document.getElementById('winter-toggle-button');
+            if (status) status.textContent = siteTheme.winterSnowEnabled ? 'Включено' : 'Выключено';
             if (button) {
-                button.textContent = siteTheme.autumnRainEnabled
-                    ? '🌙 Выключить осенний режим'
-                    : '🍂 Вернуть осенний режим';
+                button.textContent = siteTheme.winterSnowEnabled
+                    ? 'Выключить зимнее оформление'
+                    : 'Включить зимнее оформление';
             }
         }
 
@@ -2446,34 +2514,25 @@ const API_BASE = window.location.hostname === 'localhost'
             try {
                 const response = await fetch(API_BASE + '/api/site/theme', { cache: 'no-store' });
                 const data = await response.json();
-
-                if (response.ok && data.success) {
-                    siteTheme.autumnRainEnabled = data.autumnRainEnabled !== false;
+                if (response.ok && data.success && typeof data.winterSnowEnabled === 'boolean') {
+                    siteTheme.winterSnowEnabled = data.winterSnowEnabled;
                 }
             } catch (error) {
                 console.warn('Не удалось получить тему сайта:', error);
             }
 
-            createAutumnAtmosphere();
-            setAutumnMode(siteTheme.autumnRainEnabled);
-            updateAutumnAdminUI();
+            createWinterAtmosphere();
+            setWinterMode(siteTheme.winterSnowEnabled);
+            updateWinterAdminUI();
         }
 
-        function updateAutumnAdminUI() {
-            const card = document.getElementById('autumn-admin-card');
+        function updateWinterAdminUI() {
+            const card = document.getElementById('winter-admin-card');
             const accountsCard = document.getElementById('accounts-admin-card');
-
             const isAdmin = Boolean(currentSiteUser?.isSiteAdmin);
-
-            if (card) {
-                card.style.display = isAdmin ? 'block' : 'none';
-            }
-
-            if (accountsCard) {
-                accountsCard.style.display = isAdmin ? 'block' : 'none';
-            }
-
-            setAutumnMode(siteTheme.autumnRainEnabled);
+            if (card) card.style.display = isAdmin ? 'block' : 'none';
+            if (accountsCard) accountsCard.style.display = isAdmin ? 'block' : 'none';
+            setWinterMode(siteTheme.winterSnowEnabled);
         }
 
         async function loadSiteAccounts() {
@@ -2649,14 +2708,12 @@ const API_BASE = window.location.hostname === 'localhost'
             }
         }
 
-        async function toggleAutumnTheme() {
+        async function toggleWinterTheme() {
             if (!currentSiteUser?.isSiteAdmin) {
                 showToast('⛔ Недостаточно прав.');
                 return;
             }
-
-            const nextValue = !siteTheme.autumnRainEnabled;
-
+            const nextValue = !siteTheme.winterSnowEnabled;
             try {
                 const response = await fetch(API_BASE + '/api/site/theme', {
                     method: 'POST',
@@ -2664,21 +2721,14 @@ const API_BASE = window.location.hostname === 'localhost'
                         'Content-Type': 'application/json',
                         Authorization: 'Bearer ' + getSiteToken()
                     },
-                    body: JSON.stringify({ autumnRainEnabled: nextValue })
+                    body: JSON.stringify({ winterSnowEnabled: nextValue })
                 });
-
                 const data = await response.json();
-
-                if (!response.ok || !data.success) {
-                    throw new Error(data.error || 'Не удалось изменить тему');
-                }
-
-                setAutumnMode(data.autumnRainEnabled !== false);
-                showToast(
-                    data.autumnRainEnabled !== false
-                        ? '🍂 Осенняя тема включена для всех посетителей.'
-                        : '🌙 Осенняя тема выключена для всех посетителей.'
-                );
+                if (!response.ok || !data.success) throw new Error(data.error || 'Не удалось изменить тему');
+                setWinterMode(data.winterSnowEnabled !== false);
+                showToast(data.winterSnowEnabled !== false
+                    ? 'Зимнее оформление включено для всех посетителей.'
+                    : 'Зимнее оформление выключено для всех посетителей.');
             } catch (error) {
                 console.error('Ошибка переключения темы:', error);
                 showToast('❌ Не удалось изменить тему сайта.');
@@ -2754,7 +2804,7 @@ const API_BASE = window.location.hostname === 'localhost'
                 userAvatar.src = currentSiteUser.photoUrl || 'avatars/flood.png';
             }
 
-            updateAutumnAdminUI();
+            updateWinterAdminUI();
         }
 
         async function initGoogleAuth() {
@@ -2895,7 +2945,7 @@ const API_BASE = window.location.hostname === 'localhost'
 
                 localStorage.setItem('anireil_site_user', JSON.stringify(currentSiteUser));
                 updateUserUI();
-                updateAutumnAdminUI();
+                updateWinterAdminUI();
             } catch (error) {
                 console.warn('Google-сессия истекла или недействительна:', error);
                 if (String(error.message || '').startsWith('Доступ к сайту заблокирован')) {
@@ -3051,7 +3101,7 @@ const API_BASE = window.location.hostname === 'localhost'
         }
 
         function renderMyProfile(user) {
-            updateAutumnAdminUI();
+            updateWinterAdminUI();
             const avatar = document.getElementById('modal-avatar');
 
             if (avatar) {
@@ -3453,7 +3503,7 @@ const API_BASE = window.location.hostname === 'localhost'
             animatedElements.forEach(el => observer.observe(el));
 
             await restoreSiteSession();
-            updateAutumnAdminUI();
+            updateWinterAdminUI();
 
             if (!currentSiteUser) {
                 await initGoogleAuth();

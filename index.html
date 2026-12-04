@@ -1201,6 +1201,18 @@
           color: #fff;
         }
     
+        /* Shared admin action button used outside seasonal settings. */
+        .site-admin-button {
+            width: 100%; margin-top: 12px; border: 1px solid color-mix(in srgb, var(--neon-color) 30%, transparent);
+            border-radius: 12px; padding: 12px 14px; background: color-mix(in srgb, var(--neon-color) 9%, transparent);
+            color: #d9c9f5; cursor: pointer; font-weight: 700; transition: all 0.25s ease;
+        }
+        .site-admin-button:hover {
+            background: color-mix(in srgb, var(--neon-color) 16%, transparent);
+            border-color: color-mix(in srgb, var(--neon-color) 58%, transparent);
+            box-shadow: 0 0 24px var(--neon-glow); transform: translateY(-1px);
+        }
+
         /* ЗИМНИЙ РЕЖИМ ANIREIL */
         body { transition: background 0.8s ease, color 0.8s ease; }
         .winter-layer, .snow-container, .winter-scene { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
@@ -2388,7 +2400,7 @@
                         </div>
 
                         <div id="telegram-link-controls" style="margin-top:16px;">
-                            <button id="telegram-link-button" type="button" class="autumn-admin-button" onclick="requestTelegramLinkCode()">Получить код привязки</button>
+                            <button id="telegram-link-button" type="button" class="site-admin-button" onclick="requestTelegramLinkCode()">Получить код привязки</button>
 
                             <div id="telegram-link-code-box" style="display:none; margin-top:14px;">
                                 <div style="color:#94a3b8; font-size:0.84rem; margin-bottom:8px;">
@@ -2419,7 +2431,7 @@
                                 <div id="accounts-admin-summary" style="color:#64748b; font-size:0.78rem;">Нажми, чтобы загрузить список.</div>
                                 <div class="p-wow-account-meta">Блокировка закрывает вход на сайт, но не ограничивает Telegram-аккаунт.</div>
                             </div>
-                            <button id="accounts-admin-load" class="autumn-admin-button" type="button" onclick="loadSiteAccounts()">Обновить список</button>
+                            <button id="accounts-admin-load" class="site-admin-button" type="button" onclick="loadSiteAccounts()">Обновить список</button>
                         </div>
                         <div id="accounts-admin-list" class="p-wow-accounts-list">
                             <div class="profile-empty">Список ещё не загружен.</div>

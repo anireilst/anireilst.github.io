@@ -3,23 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anireil — сообщество об аниме, играх и общении</title>
-    <meta name="description" content="Anireil — сообщество для любителей аниме, игр и общения. Новости, активности, Telegram-бот и собственные цифровые проекты.">
+    <title>Anireil — сообщество и цифровые проекты</title>
+    <meta name="description" content="Anireil — онлайн-сообщество об аниме, играх и общении. Telegram-бот, веб-сервисы и мобильное приложение в единой экосистеме.">
     <link rel="canonical" href="https://anireilst.github.io/">
     <meta name="theme-color" content="#0d0e15">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Anireil">
-    <meta property="og:title" content="Anireil — сообщество об аниме, играх и общении">
-    <meta property="og:description" content="Anireil — сообщество для любителей аниме, игр и общения. Новости, активности, Telegram-бот и собственные цифровые проекты.">
+    <meta property="og:title" content="Anireil — сообщество и цифровые проекты">
+    <meta property="og:description" content="Anireil — онлайн-сообщество об аниме, играх и общении. Telegram-бот, веб-сервисы и мобильное приложение в единой экосистеме.">
     <meta property="og:url" content="https://anireilst.github.io/">
     <meta property="og:locale" content="ru_RU">
     <meta property="og:image" content="https://anireilst.github.io/avatars/flood.png">
     <meta property="og:image:alt" content="Логотип Anireil">
 
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Anireil — сообщество об аниме, играх и общении">
-    <meta name="twitter:description" content="Anireil — сообщество для любителей аниме, игр и общения. Новости, активности, Telegram-бот и собственные цифровые проекты.">
+    <meta name="twitter:title" content="Anireil — сообщество и цифровые проекты">
+    <meta name="twitter:description" content="Anireil — онлайн-сообщество об аниме, играх и общении. Telegram-бот, веб-сервисы и мобильное приложение в единой экосистеме.">
     <link rel="icon" type="image/png" href="/avatars/flood.png">
     <script>
         // Paint the last known site theme before the first render to prevent a theme flash.
@@ -1113,90 +1113,6 @@
             transform: scale(1.02);
         }
 
-        .hall-container {
-            margin-top: 24px;
-            margin-bottom: 24px;
-        }
-        
-        .hall-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 16px;
-            margin-top: 16px;
-        }
-        
-        .meme-card {
-            position: relative;
-            background: rgba(20, 20, 35, 0.6);
-            border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
-            border-radius: 20px;
-            padding: 12px;
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            overflow: hidden;
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-        
-        .meme-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 25px var(--glow-color, rgba(155, 81, 224, 0.35));
-        }
-                
-        .meme-img-wrapper {
-            width: 100%;
-            height: 190px;
-            border-radius: 14px;
-            overflow: hidden;
-            margin-bottom: 10px;
-            background: rgba(0, 0, 0, 0.2); /* Тёмная подложка по бокам, если пропорции не совпали */
-        }
-        
-        .meme-img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain; /* Картинка уменьшится так, чтобы влезть целиком */
-            transition: transform 0.3s ease;
-        }
-        
-        .meme-card:hover .meme-img {
-            transform: scale(1.05);
-        }
-        
-        .meme-info {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            padding: 0 4px 4px 4px;
-        }
-        
-        .meme-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .meme-title {
-            font-weight: 700;
-            font-size: 14px;
-            color: #fff;
-        }
-        
-        .meme-author {
-            font-size: 11px;
-            font-weight: 600;
-            color: #d1c4e9;
-            background: rgba(255, 255, 255, 0.08);
-            padding: 2px 8px;
-            border-radius: 6px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        
-        .meme-desc {
-            font-size: 12px;
-            color: rgba(255, 255, 255, 0.6);
-            margin: 0;
-        }
-
         .period-btn {
           background: rgba(255,255,255,0.05);
           border: 1px solid rgba(255,255,255,0.1);
@@ -1252,7 +1168,6 @@
         :is(.winter-mode, html.winter-mode-preload) .user-card,
         :is(.winter-mode, html.winter-mode-preload) .p-card,
         :is(.winter-mode, html.winter-mode-preload) .quote-card,
-        :is(.winter-mode, html.winter-mode-preload) .meme-card,
         :is(.winter-mode, html.winter-mode-preload) .stat-summary-card {
             border-color: rgba(147,197,253,0.13); box-shadow: 0 18px 45px rgba(5,18,35,0.24);
         }
@@ -1763,7 +1678,7 @@
           "name": "Anireil",
           "alternateName": "Anireil Community",
           "url": "https://anireilst.github.io/",
-          "description": "Anireil — сообщество для любителей аниме, игр и общения. Новости, активности, Telegram-бот и собственные цифровые проекты.",
+          "description": "Anireil — онлайн-сообщество об аниме, играх и общении. Telegram-бот, веб-сервисы и мобильное приложение в единой экосистеме.",
           "logo": {
             "@type": "ImageObject",
             "url": "https://anireilst.github.io/avatars/flood.png"
@@ -1791,6 +1706,79 @@
     </script>
 
     <meta name="google-site-verification" content="ZD8gk08GZjSyp3dTl3E6b5BeFh71-mI7qYeZLLlvdo0">
+
+    <style id="about-section-styles">
+        .about-section-shell { width: 100%; max-width: 1100px; margin: 0 auto; display: grid; gap: 52px; }
+        .about-hero-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr); gap: 42px; align-items: center; }
+        .about-kicker, .about-section-kicker { color: #94a3b8; font-size: .72rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px; }
+        .about-lead h1 { margin-top: 0; }
+        .about-lead p { max-width: 720px; color: #94a3b8; font-size: 1.05rem; line-height: 1.75; }
+        .about-action-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+        .about-action-primary, .about-action-secondary {
+            min-height: 43px; display: inline-flex; align-items: center; justify-content: center;
+            padding: 10px 17px; border-radius: 10px; font: inherit; font-size: .9rem; font-weight: 650;
+            text-decoration: none; cursor: pointer; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+        }
+        .about-action-primary {
+            color: #fff; border: 1px solid transparent;
+            background: linear-gradient(135deg, #3b82f6, var(--neon-color)); box-shadow: 0 4px 15px var(--neon-glow);
+        }
+        .about-action-secondary { color: #e2e8f0; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04); }
+        .about-action-primary:hover, .about-action-secondary:hover { transform: translateY(-2px); border-color: var(--neon-color); }
+        .about-summary-card { height: 100%; }
+        .about-summary-card ul { color: #cbd5e1; line-height: 1.75; padding-left: 20px; }
+        .about-summary-card li { margin-bottom: 8px; }
+        .about-block { display: grid; gap: 24px; }
+        .about-section-heading { max-width: 760px; margin: 0 auto; text-align: center; }
+        .about-section-heading h2 { margin: 0 0 12px; font-size: clamp(1.7rem, 3vw, 2.35rem); background: linear-gradient(45deg, #60a5fa, var(--neon-color)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .about-section-heading p { margin: 0; color: #94a3b8; line-height: 1.65; }
+        .about-products-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
+        .about-product-card {
+            min-width: 0; min-height: 235px; display: flex; flex-direction: column; align-items: flex-start;
+            padding: 22px; border-radius: 19px; background: rgba(26,27,41,.50);
+            border: 1px solid rgba(255,255,255,.055); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+            box-shadow: 0 16px 34px rgba(0,0,0,.20); transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+        }
+        .about-product-card:hover { transform: translateY(-4px); border-color: var(--neon-color); box-shadow: 0 18px 38px var(--neon-glow); }
+        :is(.winter-mode, html.winter-mode-preload) .about-product-card { border-color: rgba(147,197,253,.13); box-shadow: 0 18px 40px rgba(5,18,35,.23); }
+        .about-product-top { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 18px; }
+        .about-product-mark {
+            width: 43px; height: 43px; flex: 0 0 auto; display: grid; place-items: center;
+            border-radius: 13px; background: linear-gradient(140deg,rgba(96,165,250,.16),rgba(192,132,252,.18));
+            border: 1px solid rgba(255,255,255,.09); color: #f5f3fa; font-size: .78rem; font-weight: 800; letter-spacing: .04em;
+        }
+        .about-product-status { display: inline-flex; align-items: center; min-height: 25px; padding: 5px 9px; border-radius: 999px; font-size: .68rem; font-weight: 800; white-space: nowrap; }
+        .about-product-status.is-active { background: rgba(88,101,242,.14); color: #a9d1ff; }
+        .about-product-status.is-available { background: rgba(34,197,94,.12); color: #86efac; }
+        .about-product-status.is-developing { background: rgba(96,165,250,.12); color: #bfdbfe; }
+        .about-product-status.is-planned { background: rgba(192,132,252,.12); color: #d8bfff; }
+        .about-product-card h3 { margin: 0 0 9px; color: #f8fafc; font-size: 1.08rem; }
+        .about-product-card p { margin: 0; color: #94a3b8; font-size: .9rem; line-height: 1.65; }
+        .about-product-link { display: inline-block; margin-top: auto; padding-top: 17px; color: var(--neon-color); font-size: .84rem; font-weight: 700; text-decoration: none; }
+        .about-product-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+        .about-status-note { margin: -4px 0 0; text-align: center; color: #64748b; font-size: .8rem; line-height: 1.6; }
+        .about-principles-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+        .about-principle-card { padding: 23px; border-radius: 18px; background: rgba(26,27,41,.42); border: 1px solid rgba(255,255,255,.055); backdrop-filter: blur(8px); }
+        .about-principle-card h3 { margin: 0 0 9px; color: var(--neon-color); font-size: 1rem; }
+        .about-principle-card p { margin: 0; color: #94a3b8; font-size: .9rem; line-height: 1.65; }
+        :is(.winter-mode, html.winter-mode-preload) .about-principle-card { border-color: rgba(147,197,253,.13); }
+        @media (max-width: 900px) {
+            .about-hero-layout { grid-template-columns: 1fr; gap: 28px; }
+            .about-products-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+        }
+        @media (max-width: 620px) {
+            .about-section-shell { gap: 42px; }
+            .about-products-grid, .about-principles-grid { grid-template-columns: 1fr; }
+            .about-product-card { min-height: 0; }
+            .about-action-row { align-items: stretch; }
+            .about-action-primary, .about-action-secondary { width: 100%; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .about-product-card, .about-action-primary, .about-action-secondary { transition: none; }
+            .about-product-card:hover, .about-action-primary:hover, .about-action-secondary:hover { transform: none; }
+        }
+    </style>
+
 </head>
 <body>
 
@@ -1866,7 +1854,6 @@
             <button class="nav-link" onclick="switchSection('stats')">Проекты</button>
             <button id="analytics-nav" class="nav-link" onclick="switchSection('analytics')">Аналитика</button>
             <button class="nav-link" onclick="switchSection('wall')">Цитаты сообщества</button>
-            <button class="nav-link" onclick="switchSection('gallery')">Галерея</button>
             <button class="nav-link" onclick="switchSection('about')">О нас</button>
             <button class="nav-link" onclick="switchSection('contacts')">Контакты</button>            
             <div class="player-container" style="position: relative; display: inline-block;">
@@ -2251,61 +2238,119 @@
             </div>
         </section>
 
-        <section id="gallery" class="content-section">
-            <!-- БЛОК: ЗАЛ СЛАВЫ // MEMES & HIGHLIGHTS -->
-            <div class="hall-container fade-in-element">
-                <div class="glass-card" style="padding: 16px;">
-                    <div class="card-title">Лучшие моменты и мемы</div>
-                    
-                    <div class="hall-grid">
-                        
-                        <!-- Карточка 1 -->
-                        <div class="meme-card" style="--glow-color: rgba(155, 81, 224, 0.45); --border-color: #4b3d63;">
-                            <div class="meme-img-wrapper">
-                                <img src="memes/mitsa.webp" class="meme-img" alt="Meme">
-                            </div>
-                            <div class="meme-info">
-                                <div class="meme-header">
-                                    <span class="meme-title">Бургер во Флуде</span>
-                                    <span class="meme-author">by @Anireil</span>
-                                </div>
-                                <p class="meme-desc">Мытса❌ Вонят✅</p>
-                            </div>
+        <section id="about" class="content-section" aria-labelledby="about-title">
+            <div class="about-section-shell">
+                <div class="about-hero-layout">
+                    <div class="hero-text about-lead fade-in-element">
+                        <div class="about-kicker">ANIREIL · COMMUNITY &amp; PROJECTS</div>
+                        <h1 id="about-title">О проекте Anireil</h1>
+                        <p>Anireil — онлайн-сообщество, объединяющее интерес к аниме, играм и общению. Вокруг сообщества развиваются собственные цифровые продукты: Telegram-бот, веб-инструменты и мобильное приложение. Они создаются как части одной экосистемы и дополняют общую площадку.</p>
+                        <div class="about-action-row">
+                            <a class="about-action-primary" href="https://t.me/Anireil_Bot" target="_blank" rel="noopener noreferrer">Открыть Anireil Bot</a>
+                            <button class="about-action-secondary" type="button" onclick="switchSection('contacts')">Официальные площадки</button>
                         </div>
-
-                        <!-- Карточка 2 -->
-                        <div class="meme-card" style="--glow-color: rgba(235, 150, 165, 0.45); --border-color: #634866;">
-                            <div class="meme-img-wrapper">
-                                <img src="memes/cho.webp" class="meme-img" alt="Meme">
-                            </div>
-                            <div class="meme-info">
-                                <div class="meme-header">
-                                    <span class="meme-title">Чо</span>
-                                    <span class="meme-author">by Мегумин</span>
-                                </div>
-                                <p class="meme-desc">Чо</p>
-                            </div>
-                        </div>
-
                     </div>
-                </div>
-            </div>
-        </section>
 
-        <section id="about" class="content-section">
-            <div class="grid-2col">
-                <div class="hero-text fade-in-element">
-                    <h1>Что такое Anireil?</h1>
-                    <p>Мы создали это комьюнити как безопасную зону для геймеров и любителей аниме. Здесь не нужно притворяться кем-то другим — будь собой.</p>
+                    <aside class="hero-card about-summary-card fade-in-element">
+                        <h3>Основные направления</h3>
+                        <ul>
+                            <li>Сообщество для общения, обсуждения аниме и игр.</li>
+                            <li>Собственные цифровые инструменты и веб-сервисы.</li>
+                            <li>Мобильные и игровые направления, которые развиваются поэтапно.</li>
+                        </ul>
+                    </aside>
                 </div>
-                <div class="hero-card fade-in-element" style="border-color: var(--neon-glow);">
-                    <h3 style="color: var(--neon-color);">Наши интересы</h3>
-                    <ul>
-                        <li>Стримы и обсуждение сезонных онгоингов</li>
-                        <li>Поиск друзей</li>
-                        <li>Собственные проекты и боты</li>
-                    </ul>
-                </div>
+
+                <section class="about-block" aria-labelledby="about-products-title">
+                    <div class="about-section-heading">
+                        <div class="about-section-kicker">ANIREIL ECOSYSTEM</div>
+                        <h2 id="about-products-title">Проекты и продукты</h2>
+                        <p>В экосистему входят действующие сервисы и направления, которые ещё находятся в разработке или планировании.</p>
+                    </div>
+
+                    <div class="about-products-grid">
+                        <article class="about-product-card fade-in-element">
+                            <div class="about-product-top">
+                                <span class="about-product-mark">AB</span>
+                                <span class="about-product-status is-active">Активен</span>
+                            </div>
+                            <h3>Anireil Bot</h3>
+                            <p>Telegram-бот сообщества: профили участников, команды, активности и инструменты для повседневного общения.</p>
+                            <a class="about-product-link" href="https://t.me/Anireil_Bot" target="_blank" rel="noopener noreferrer">Открыть бота ↗</a>
+                        </article>
+
+                        <article class="about-product-card fade-in-element">
+                            <div class="about-product-top">
+                                <span class="about-product-mark">AC</span>
+                                <span class="about-product-status is-available">Доступен</span>
+                            </div>
+                            <h3>Anireil Commands</h3>
+                            <p>Веб-каталог команд Anireil Bot с описаниями возможностей и интерфейсом для знакомства с командами.</p>
+                            <a class="about-product-link" href="https://anireil-bot-0ygc.onrender.com/commands" target="_blank" rel="noopener noreferrer">Открыть каталог ↗</a>
+                        </article>
+
+                        <article class="about-product-card fade-in-element">
+                            <div class="about-product-top">
+                                <span class="about-product-mark">AR</span>
+                                <span class="about-product-status is-available">Доступен</span>
+                            </div>
+                            <h3>Anireil Rules</h3>
+                            <p>Официальная база правил Anireil: нормы сообщества, пояснения и условия участия.</p>
+                            <a class="about-product-link" href="https://anireilst.github.io/Anireil-Rules/" target="_blank" rel="noopener noreferrer">Открыть базу правил ↗</a>
+                        </article>
+
+                        <article class="about-product-card fade-in-element">
+                            <div class="about-product-top">
+                                <span class="about-product-mark">AA</span>
+                                <span class="about-product-status is-developing">Разрабатывается</span>
+                            </div>
+                            <h3>Anireil Android</h3>
+                            <p>Мобильное приложение Anireil для Android, которое развивается как отдельный клиент общей экосистемы.</p>
+                        </article>
+
+                        <article class="about-product-card fade-in-element">
+                            <div class="about-product-top">
+                                <span class="about-product-mark">AM</span>
+                                <span class="about-product-status is-planned">В планах</span>
+                            </div>
+                            <h3>Anireil Minecraft</h3>
+                            <p>Направление собственного Minecraft-сервера. Сайт проекта доступен, сам игровой сервер пока не запущен.</p>
+                            <a class="about-product-link" href="https://anireilmine.github.io/" target="_blank" rel="noopener noreferrer">Сайт проекта ↗</a>
+                        </article>
+
+                        <article class="about-product-card fade-in-element">
+                            <div class="about-product-top">
+                                <span class="about-product-mark">AG</span>
+                                <span class="about-product-status is-planned">В планах</span>
+                            </div>
+                            <h3>Anireil Games</h3>
+                            <p>Будущая площадка с игровыми рекомендациями и подборками для участников сообщества.</p>
+                        </article>
+                    </div>
+                    <p class="about-status-note">Статусы показывают текущее состояние направлений. Проекты со статусом «В планах» не являются запущенными сервисами.</p>
+                </section>
+
+                <section class="about-block" aria-labelledby="about-principles-title">
+                    <div class="about-section-heading">
+                        <div class="about-section-kicker">OUR APPROACH</div>
+                        <h2 id="about-principles-title">Подход к развитию</h2>
+                        <p>Новые направления дополняют сообщество, сохраняя общую идентичность проекта.</p>
+                    </div>
+                    <div class="about-principles-grid">
+                        <article class="about-principle-card fade-in-element">
+                            <h3>Сообщество</h3>
+                            <p>В центре Anireil остаются общение, общие интересы и комфортная атмосфера для участников.</p>
+                        </article>
+                        <article class="about-principle-card fade-in-element">
+                            <h3>Собственная разработка</h3>
+                            <p>Бот, веб-инструменты и приложение создаются как отдельные продукты, связанные с Anireil.</p>
+                        </article>
+                        <article class="about-principle-card fade-in-element">
+                            <h3>Постепенное развитие</h3>
+                            <p>Возможности появляются поэтапно, а готовые продукты отделяются от идей и будущих планов.</p>
+                        </article>
+                    </div>
+                </section>
             </div>
         </section>
 

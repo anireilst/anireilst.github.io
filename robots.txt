@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://anireilst.github.io/sitemap.xml

@@ -14,13 +14,13 @@
     <meta property="og:description" content="Anireil — онлайн-сообщество об аниме, играх и общении. Telegram-бот, веб-сервисы и мобильное приложение в единой экосистеме.">
     <meta property="og:url" content="https://anireilst.github.io/">
     <meta property="og:locale" content="ru_RU">
-    <meta property="og:image" content="https://anireilst.github.io/avatars/flood.png">
+    <meta property="og:image" content="https://anireilst.github.io/logos/Anireil.jpg">
     <meta property="og:image:alt" content="Логотип Anireil">
 
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Anireil — сообщество и цифровые проекты">
     <meta name="twitter:description" content="Anireil — онлайн-сообщество об аниме, играх и общении. Telegram-бот, веб-сервисы и мобильное приложение в единой экосистеме.">
-    <link rel="icon" type="image/png" href="/avatars/flood.png">
+    <link rel="icon" type="image/jpeg" href="logos/Anireil.jpg">
     <script>
         // Paint the last known site theme before the first render to prevent a theme flash.
         (function () {
@@ -1470,7 +1470,7 @@
           "description": "Anireil — онлайн-сообщество об аниме, играх и общении. Telegram-бот, веб-сервисы и мобильное приложение в единой экосистеме.",
           "logo": {
             "@type": "ImageObject",
-            "url": "https://anireilst.github.io/avatars/flood.png"
+            "url": "https://anireilst.github.io/logos/Anireil.jpg"
           },
           "sameAs": [
             "https://discord.gg/QyjJCbxjMx",
@@ -1611,7 +1611,7 @@
     <header style="display: flex; align-items: center; justify-content: space-between; padding: 10px 30px; background: rgba(20, 18, 31, 0.6); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 255, 255, 0.05); position: sticky; top: 0; z-index: 1000;">
         
         <div class="logo-block" style="display: flex; align-items: center; gap: 12px; margin: 0;">
-            <img src="avatars/flood.png" class="avatar-logo" alt="Logo">
+            <img src="logos/Anireil.jpg" class="avatar-logo" alt="Logo">
             <div class="logo" style="font-weight: 700; font-size: 1.2rem; letter-spacing: 0.5px;">Anireil</div>
         </div>
                             
@@ -1710,7 +1710,7 @@
                     title="Открыть мой профиль"
                     style="display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 6px 10px; border-radius: 9px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: 0.2s;"
                 >
-                    <img id="user-avatar" src="avatars/flood.png" alt="" style="width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(255,255,255,0.18);">
+                    <img id="user-avatar" src="logos/Anireil.jpg" alt="" style="width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(255,255,255,0.18);">
                     <span id="user-name">Профиль</span>
                 </button>
 
@@ -1842,7 +1842,7 @@
 
         <div class="projects-grid">
             <a class="project-card project-card-bot" href="https://t.me/Anireil_Bot" target="_blank" rel="noopener noreferrer" aria-label="Открыть Anireil Bot">
-                <span class="project-mark project-mark-bot" aria-hidden="true"><img src="avatars/flood.png" alt=""></span>
+                <span class="project-mark project-mark-bot" aria-hidden="true"><img src="logos/Anireil.jpg" alt=""></span>
                 <span class="project-copy">
                     <strong class="project-name">Anireil Bot</strong>
                     <small class="project-description">Telegram-бот сообщества: профили участников, команды, активности и инструменты для повседневного общения.</small>
@@ -2163,7 +2163,7 @@
 
                 <div class="p-wow-avatar-wrap">
                     <div class="p-wow-avatar-ring"></div>
-                    <img src="avatars/flood.png" class="p-avatar p-wow-avatar" id="modal-avatar" alt="Аватар профиля">
+                    <img src="logos/Anireil.jpg" class="p-avatar p-wow-avatar" id="modal-avatar" alt="Аватар профиля">
                     <span class="p-wow-online-dot" title="Профиль открыт"></span>
                 </div>
 
@@ -2456,7 +2456,7 @@ const API_BASE = window.location.hostname === 'localhost'
                     row.className = 'p-wow-account-row';
 
                     const avatar = document.createElement('img');
-                    avatar.src = account.picture || 'avatars/flood.png';
+                    avatar.src = account.picture || 'logos/Anireil.jpg';
                     avatar.alt = '';
 
                     const main = document.createElement('div');
@@ -2672,7 +2672,7 @@ const API_BASE = window.location.hostname === 'localhost'
 
                     syncAnalyticsAdminPanel();
     if (userAvatar) {
-                userAvatar.src = currentSiteUser.photoUrl || 'avatars/flood.png';
+                userAvatar.src = currentSiteUser.photoUrl || 'logos/Anireil.jpg';
             }
 
             updateWinterAdminUI();
@@ -2976,7 +2976,7 @@ const API_BASE = window.location.hostname === 'localhost'
             const avatar = document.getElementById('modal-avatar');
 
             if (avatar) {
-                avatar.src = user.photoUrl || 'avatars/flood.png';
+                avatar.src = user.photoUrl || 'logos/Anireil.jpg';
             }
 
             const profileModal = document.getElementById('profile-modal');
@@ -3690,7 +3690,7 @@ async function loadAdminAccounts() {
 
             return `
                 <div class="analytics-account-row">
-                    <img src="${escapeHtml(account.picture || 'avatars/flood.png')}" alt="">
+                    <img src="${escapeHtml(account.picture || 'logos/Anireil.jpg')}" alt="">
                     <div class="analytics-account-main">
                         <div class="analytics-account-name">${escapeHtml(account.name || 'Пользователь Google')}</div>
                         <div class="analytics-account-email">${escapeHtml(account.email || 'Email не указан')}</div>

@@ -1265,9 +1265,14 @@
         .music-stop-button:hover { border-color: rgba(255,255,255,.16); background: rgba(255,255,255,.09); color: #fff; }
         @media (max-width: 768px) {
             .music-player-menu {
-                right: 50%;
-                transform: translateX(50%);
+                left: 50%;
+                right: auto;
                 transform-origin: top center;
+                animation-name: musicPanelInMobile;
+            }
+            @keyframes musicPanelInMobile {
+                from { opacity: 0; transform: translate(-50%, -6px) scale(.98); }
+                to { opacity: 1; transform: translate(-50%, 0) scale(1); }
             }
         }
         @media (max-width: 380px) {
@@ -2131,7 +2136,7 @@
                         <div class="music-track-copy">
                             <strong>Anireil</strong>
                             <span>Музыкальная композиция</span>
-                            <small class="music-track-meta">ANIREIL · ORIGINAL</small>
+                            <small class="music-track-meta">ANIREIL · MUSIC</small>
                         </div>
                         <button id="music-track-play" class="music-play-button" type="button" onclick="toggleAnireilTrack()" aria-label="Воспроизвести Anireil" title="Воспроизвести">▶</button>
                     </div>

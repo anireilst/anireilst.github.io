@@ -314,7 +314,7 @@
 </style>
 </head>
 <body>
-    <iframe id="site-preview" src="https://anireilst.github.io/" title="Основной сайт Anireil"></iframe>
+    <iframe id="site-preview" onload="window.__anireilPreviewFrameReady = true;" src="https://anireilst.github.io/" title="Основной сайт Anireil"></iframe>
     <section class="boot-screen" id="anireil-loader" aria-label="Загрузка сайта Anireil">
         <div class="winter-layer" aria-hidden="true"></div>
         <div class="snow-container" id="loader-snow-box" aria-hidden="true"></div>
@@ -334,7 +334,7 @@
             <p class="eyebrow">SYSTEM INITIALIZATION / 01</p>
             <h1>Подготавливаем<br><span>пространство Anireil.</span></h1>
             <div class="log-feed" id="log-feed" role="log" aria-live="polite" aria-relevant="additions">
-                <!-- Demo log lines are inserted here by the script. -->
+                <!-- Log rows appear after the live site has loaded. -->
             </div>
         </div>
 
@@ -343,7 +343,7 @@
                 <span>CORE STATUS</span>
                 <span id="core-status">INITIALIZING</span>
             </div>
-            <div class="progress-area" aria-label="Ход демонстрации загрузки">
+            <div class="progress-area" aria-label="Ход загрузки сайта">
                 <div class="progress-track">
                     <div class="progress-fill" id="progress-fill"></div>
                 </div>
@@ -495,6 +495,11 @@
     if (typeof start !== "function" || !frame) return;
 
     const fallback = window.setTimeout(start, 12000);
+    if (window.__anireilPreviewFrameReady) {
+        window.clearTimeout(fallback);
+        start();
+        return;
+    }
     frame.addEventListener("load", () => {
         window.clearTimeout(fallback);
         start();

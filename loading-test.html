@@ -9,13 +9,13 @@
     <style>
         :root {
             color-scheme: dark;
-            --bg: #0b0d14;
-            --text: #eef0f8;
-            --muted: #777d91;
-            --line: rgba(202, 207, 232, 0.12);
-            --violet: #b99aff;
-            --blue: #8eb8ff;
-            --green: #9bd9c0;
+            --bg: #0b1422;
+            --text: #eaf3ff;
+            --muted: #8194ad;
+            --line: rgba(147, 197, 253, 0.15);
+            --violet: #a5b4fc;
+            --blue: #93c5fd;
+            --green: #a7dfd1;
             --page-x: clamp(22px, 5.2vw, 88px);
         }
         * { box-sizing: border-box; }
@@ -39,9 +39,9 @@
             overflow: hidden;
             isolation: isolate;
             background:
-                radial-gradient(ellipse at 13% 7%, rgba(91, 113, 190, 0.16), transparent 36%),
-                radial-gradient(ellipse at 86% 88%, rgba(139, 96, 196, 0.14), transparent 38%),
-                linear-gradient(135deg, #0d101a 0%, #0b0d14 54%, #10101b 100%);
+                radial-gradient(circle at 17% 18%, rgba(147, 197, 253, 0.15), transparent 36%),
+                radial-gradient(circle at 84% 76%, rgba(129, 140, 248, 0.15), transparent 40%),
+                linear-gradient(145deg, #0d1b2d 0%, #0b1422 54%, #101b30 100%);
             opacity: 1;
             transition: opacity 1s cubic-bezier(.22, 1, .36, 1);
         }
@@ -53,18 +53,70 @@
             content: "";
             opacity: .2;
             background-image:
-                linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+                linear-gradient(rgba(219, 239, 255, .025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(219, 239, 255, .025) 1px, transparent 1px);
             background-size: 72px 72px;
             mask-image: linear-gradient(to bottom, black, transparent 92%);
         }
         .boot-screen.is-leaving { opacity: 0; pointer-events: none; }
+        .winter-layer, .snow-container {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .winter-layer {
+            z-index: 0;
+            background:
+                radial-gradient(circle at 18% 26%, rgba(96, 165, 250, .16), transparent 40%),
+                radial-gradient(circle at 80% 72%, rgba(165, 180, 252, .16), transparent 43%),
+                linear-gradient(180deg, rgba(15, 35, 58, .10), rgba(12, 28, 49, .16));
+        }
+        .snow-container {
+            z-index: 1;
+            opacity: .86;
+            transition: opacity .6s ease;
+        }
+        .snowflake {
+            position: absolute;
+            top: -12vh;
+            width: var(--snow-size, 3px);
+            height: var(--snow-size, 3px);
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #fff, rgba(219, 239, 255, .72));
+            box-shadow: 0 0 7px rgba(219, 239, 255, .42);
+            opacity: 0;
+            filter: blur(var(--snow-blur, 0px));
+            animation: snowfall var(--snow-duration, 14s) linear infinite;
+            animation-delay: var(--snow-delay, 0s);
+        }
+        @keyframes snowfall {
+            0% { transform: translate3d(0, -12vh, 0); opacity: 0; }
+            10% { opacity: var(--snow-opacity, .76); }
+            55% { transform: translate3d(var(--snow-sway, 3vw), 54vh, 0); }
+            100% { transform: translate3d(var(--snow-drift, 5vw), 112vh, 0); opacity: 0; }
+        }
         .topbar, .bottombar {
+            position: relative;
+            z-index: 2;
             display: flex;
             align-items: center;
             justify-content: space-between;
             min-height: 62px;
+            margin-inline: calc(var(--page-x) * -1);
+            padding-inline: var(--page-x);
+            background: rgba(12, 22, 38, .68);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(147, 197, 253, .18);
+            box-shadow: 0 12px 38px rgba(0, 0, 0, .20);
         }
+        .bottombar {
+            border-top: 1px solid rgba(147, 197, 253, .18);
+            border-bottom: 0;
+            box-shadow: 0 -12px 38px rgba(0, 0, 0, .14);
+        }
+        .boot-content { position: relative; z-index: 2; }
         .brand {
             display: inline-flex;
             align-items: center;
@@ -79,12 +131,13 @@
             width: 28px;
             height: 28px;
             place-items: center;
-            border: 1px solid rgba(185, 154, 255, .58);
+            border: 1px solid rgba(147, 197, 253, .52);
             border-radius: 9px;
-            color: #d5c3ff;
+            color: #dbeafe;
             font-size: 13px;
             font-weight: 750;
-            box-shadow: 0 0 24px rgba(158, 125, 229, .12);
+            background: linear-gradient(145deg, rgba(147, 197, 253, .13), rgba(165, 180, 252, .10));
+            box-shadow: 0 0 24px rgba(147, 197, 253, .16), inset 0 1px rgba(255, 255, 255, .10);
         }
         .top-meta, .bottom-meta {
             color: var(--muted);
@@ -105,8 +158,8 @@
             width: 6px;
             height: 6px;
             border-radius: 50%;
-            background: var(--green);
-            box-shadow: 0 0 12px rgba(155, 217, 192, .65);
+            background: #bfdbfe;
+            box-shadow: 0 0 12px rgba(147, 197, 253, .72);
             animation: pulse 1.5s ease-in-out infinite;
         }
         .boot-content {
@@ -132,8 +185,19 @@
             letter-spacing: -.045em;
             line-height: 1.08;
         }
-        h1 span { color: #a9a2c7; font-weight: 400; }
-        .log-feed { width: 100%; border-bottom: 1px solid var(--line); }
+        h1 span {
+            color: #c7d2fe;
+            font-weight: 400;
+            background: linear-gradient(100deg, #bfdbfe 0%, #c7d2fe 52%, #e0e7ff 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .log-feed {
+            width: 100%;
+            border-bottom: 1px solid var(--line);
+            background: linear-gradient(90deg, rgba(147, 197, 253, .035), rgba(165, 180, 252, .012) 55%, transparent);
+        }
         .log-row {
             display: grid;
             grid-template-columns: minmax(112px, 13%) minmax(112px, 15%) minmax(0, 1fr) minmax(76px, 8%);
@@ -154,7 +218,7 @@
             white-space: nowrap;
         }
         .log-time { color: #687086; }
-        .log-source { color: #aaa0c8; }
+        .log-source { color: #a9c7ec; }
         .log-message {
             min-width: 0;
             overflow: hidden;
@@ -177,8 +241,8 @@
         .progress-fill {
             width: 0%;
             height: 100%;
-            background: linear-gradient(90deg, var(--blue), var(--violet));
-            box-shadow: 0 0 14px rgba(185, 154, 255, .55);
+            background: linear-gradient(90deg, #93c5fd, #a5b4fc, #dbeafe);
+            box-shadow: 0 0 14px rgba(147, 197, 253, .58);
             transition: width .6s cubic-bezier(.22, 1, .36, 1);
         }
         .progress-value {
@@ -244,6 +308,8 @@
 </head>
 <body>
     <section class="boot-screen" id="boot-screen" aria-label="Демонстрация загрузки Anireil">
+        <div class="winter-layer" aria-hidden="true"></div>
+        <div class="snow-container" id="snow-box" aria-hidden="true"></div>
         <header class="topbar">
             <div class="brand">
                 <span class="brand-mark" aria-hidden="true">A</span>
@@ -251,7 +317,7 @@
             </div>
             <div class="top-meta">
                 <span class="live-dot" aria-hidden="true"></span>
-                <span>BOOT SEQUENCE</span>
+                <span>WINTER BOOT SEQUENCE</span>
                 <span class="meta-detail" id="local-zone">LOCAL TIME</span><span class="live-clock" id="live-clock">--:--:--</span>
             </div>
         </header>
@@ -286,8 +352,34 @@
             const progressFill = document.getElementById("progress-fill");
             const progressValue = document.getElementById("progress-value");
             const coreStatus = document.getElementById("core-status");
+            const snowBox = document.getElementById("snow-box");
             const liveClock = document.getElementById("live-clock");
             const localZone = document.getElementById("local-zone");
+
+            function createWinterAtmosphere() {
+                if (!snowBox || snowBox.children.length > 0) return;
+
+                const snowCount = Math.min(76, Math.max(42, Math.floor(window.innerWidth / 20)));
+
+                for (let i = 0; i < snowCount; i++) {
+                    const flake = document.createElement("span");
+                    const size = Math.random() > 0.82
+                        ? 4 + Math.random() * 2.2
+                        : 1.8 + Math.random() * 2.1;
+
+                    flake.className = "snowflake";
+                    flake.style.left = (Math.random() * 110 - 5) + "vw";
+                    flake.style.setProperty("--snow-size", size.toFixed(1) + "px");
+                    flake.style.setProperty("--snow-duration", (11 + Math.random() * 10).toFixed(1) + "s");
+                    flake.style.setProperty("--snow-delay", (-Math.random() * 20).toFixed(1) + "s");
+                    flake.style.setProperty("--snow-sway", (-4 + Math.random() * 8).toFixed(1) + "vw");
+                    flake.style.setProperty("--snow-drift", (-7 + Math.random() * 14).toFixed(1) + "vw");
+                    flake.style.setProperty("--snow-opacity", (0.38 + Math.random() * 0.48).toFixed(2));
+                    snowBox.appendChild(flake);
+                }
+            }
+
+            createWinterAtmosphere();
 
             const steps = [
                 { source: "CORE / BOOT", message: "Запуск загрузочной последовательности" },

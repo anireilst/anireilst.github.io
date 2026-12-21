@@ -90,36 +90,249 @@
             100% { transform: translateY(105vh) translateX(-100px) scale(0.3); opacity: 0; }
         }
 
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 8%;
-            background: rgba(13, 14, 21, 0.85);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        .site-header {
             position: sticky;
             top: 0;
-            z-index: 100;
+            z-index: 1000;
+            display: grid;
+            grid-template-columns: minmax(165px, 1fr) auto minmax(190px, 1fr);
+            align-items: center;
+            gap: clamp(12px, 1.8vw, 26px);
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px clamp(20px, 4.2vw, 64px);
+            border-bottom: 1px solid rgba(186, 198, 229, .10);
+            background: linear-gradient(180deg, rgba(17, 19, 31, .88), rgba(13, 14, 21, .78));
+            box-shadow: 0 10px 34px rgba(0, 0, 0, .13);
+            backdrop-filter: blur(22px) saturate(145%);
+            -webkit-backdrop-filter: blur(22px) saturate(145%);
+            isolation: isolate;
+        }
+        .site-header::after {
+            position: absolute;
+            right: 5%;
+            bottom: -1px;
+            left: 5%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(147, 197, 253, .20), rgba(192, 132, 252, .18), transparent);
+            content: "";
+            pointer-events: none;
         }
 
-        .logo-block { display: flex; align-items: center; gap: 10px; }
+        .logo-block {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            min-width: 0;
+            justify-self: start;
+            text-decoration: none;
+        }
         .avatar-logo {
-            width: 35px;
-            height: 35px;
-            border-radius: 50%;
-            border: 2px solid #60a5fa;
-            box-shadow: 0 0 10px rgba(96, 165, 250, 0.5);
+            display: block;
+            width: 40px;
+            height: 40px;
+            flex: 0 0 40px;
+            box-sizing: border-box;
+            border: 1px solid rgba(191, 219, 254, .35);
+            border-radius: 14px;
+            object-fit: cover;
+            box-shadow: 0 5px 18px rgba(96, 165, 250, .17), inset 0 1px 0 rgba(255,255,255,.12);
         }
-
+        .brand-copy { display: grid; min-width: 0; gap: 3px; }
         .logo {
-            font-size: 1.4rem;
-            font-weight: 700;
-            letter-spacing: 1px;
-            background: linear-gradient(45deg, #60a5fa, var(--neon-color));
-            background-clip: border-box;
+            color: #f8fafc;
+            font-size: 1.24rem;
+            font-weight: 800;
+            letter-spacing: .035em;
+            line-height: 1;
+            background: linear-gradient(100deg, #e0f2fe 0%, #c4b5fd 92%);
+            background-clip: text;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+        }
+        .brand-caption {
+            overflow: hidden;
+            color: #78869e;
+            font-size: 8px;
+            font-weight: 750;
+            letter-spacing: .15em;
+            line-height: 1.2;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            justify-self: center;
+            gap: 3px;
+            min-width: 0;
+            padding: 5px;
+            border: 1px solid rgba(148, 163, 184, .14);
+            border-radius: 17px;
+            background: linear-gradient(135deg, rgba(24, 30, 47, .78), rgba(19, 21, 34, .72));
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .055), 0 8px 24px rgba(0, 0, 0, .12);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .nav-link {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 39px;
+            padding: 0 13px;
+            border: 1px solid transparent;
+            border-radius: 12px;
+            background: transparent;
+            color: #9ba8bd;
+            font-size: .84rem;
+            font-weight: 650;
+            letter-spacing: .005em;
+            white-space: nowrap;
+            cursor: pointer;
+            box-shadow: none;
+            text-shadow: none;
+            transform: translateY(0);
+            -webkit-tap-highlight-color: transparent;
+            transition: color .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+        }
+        .nav-link:hover:not(.active) {
+            border-color: rgba(165, 180, 252, .10);
+            background: rgba(148, 163, 184, .075);
+            color: #edf3ff;
+            transform: translateY(-1px);
+        }
+        .nav-link.active {
+            border-color: rgba(165, 180, 252, .22);
+            background: linear-gradient(135deg, rgba(96, 165, 250, .19), rgba(167, 139, 250, .17));
+            color: #f7f8ff;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .09), 0 4px 14px rgba(0, 0, 0, .12);
+            animation: none !important;
+        }
+        .nav-link.active::after {
+            position: absolute;
+            right: 50%;
+            bottom: 4px;
+            width: 15px;
+            height: 2px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #93c5fd, #c4b5fd);
+            box-shadow: 0 0 9px rgba(165, 180, 252, .45);
+            content: "";
+            transform: translateX(50%);
+        }
+        .nav-link:focus:not(:focus-visible) { outline: none; }
+        .nav-link:focus-visible,
+        .site-user-profile-button:focus-visible,
+        .header-logout-button:focus-visible {
+            outline: 2px solid rgba(147, 197, 253, .78);
+            outline-offset: 3px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            justify-self: end;
+            gap: 11px;
+            min-width: 0;
+        }
+        .header-auth {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            min-width: 0;
+            margin: 0;
+        }
+        #google-auth-container { display: flex; align-items: center; min-width: 0; }
+        .site-user-profile-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 40px;
+            max-width: 150px;
+            padding: 4px 11px 4px 5px;
+            border: 1px solid rgba(148, 163, 184, .16);
+            border-radius: 13px;
+            background: rgba(255, 255, 255, .045);
+            color: #f3f6ff;
+            font-size: .82rem;
+            font-weight: 650;
+            cursor: pointer;
+            transition: background .2s ease, border-color .2s ease;
+        }
+        .site-user-profile-button:hover {
+            border-color: rgba(165, 180, 252, .28);
+            background: rgba(255, 255, 255, .075);
+        }
+        .site-user-profile-button img {
+            display: block;
+            width: 30px;
+            height: 30px;
+            flex: 0 0 30px;
+            border: 1px solid rgba(255, 255, 255, .16);
+            border-radius: 10px;
+            object-fit: cover;
+        }
+        .site-user-profile-button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .header-logout-button {
+            min-height: 36px;
+            padding: 0 10px;
+            border: 1px solid rgba(248, 113, 113, .18);
+            border-radius: 11px;
+            background: rgba(248, 113, 113, .075);
+            color: #fca5a5;
+            font-size: .75rem;
+            font-weight: 650;
+            cursor: pointer;
+            transition: background .2s ease, border-color .2s ease;
+        }
+        .header-logout-button:hover {
+            border-color: rgba(248, 113, 113, .35);
+            background: rgba(248, 113, 113, .13);
+        }
+
+        @media (max-width: 1180px) {
+            .site-header {
+                grid-template-columns: minmax(0, 1fr) auto;
+                grid-template-areas: "brand actions" "navigation navigation";
+                row-gap: 10px;
+                padding-top: 10px;
+                padding-bottom: 10px;
+            }
+            .logo-block { grid-area: brand; }
+            .nav-links { grid-area: navigation; }
+            .header-actions { grid-area: actions; }
+        }
+        @media (max-width: 768px) {
+            .site-header { gap: 9px; padding: 9px 14px 11px; }
+            .avatar-logo { width: 37px; height: 37px; flex-basis: 37px; }
+            .brand-caption { display: none; }
+            .nav-links {
+                width: 100%;
+                max-width: 100%;
+                box-sizing: border-box;
+                justify-content: flex-start;
+                gap: 3px;
+                overflow-x: auto;
+                padding: 4px;
+                border-radius: 14px;
+                scrollbar-width: none;
+            }
+            .nav-links::-webkit-scrollbar { display: none; }
+            .nav-link { min-height: 37px; padding: 0 12px; font-size: .79rem; }
+            .header-actions { flex-direction: row-reverse; gap: 7px; }
+            .site-user-profile-button { min-height: 38px; padding: 3px 8px 3px 4px; }
+            .site-user-profile-button img { width: 29px; height: 29px; flex-basis: 29px; }
+        }
+        @media (max-width: 420px) {
+            .site-header { padding-right: 11px; padding-left: 11px; }
+            .header-actions { gap: 5px; }
+            .site-user-profile-button span { display: none; }
+            .site-user-profile-button { width: 37px; justify-content: center; padding: 3px; }
+            .site-user-profile-button img { width: 28px; height: 28px; flex-basis: 28px; }
+            .header-logout-button { min-height: 32px; padding: 0 7px; font-size: 9px; }
         }
 
         .fade-in-element {
@@ -135,70 +348,6 @@
             opacity: 1;
             transform: translateY(0);
             filter: blur(0);
-        }
-
-        .nav-container { display: flex; align-items: center; gap: 30px; }
-        .nav-links {
-            display: flex;
-            gap: 6px;
-            align-items: center;
-            padding: 6px;
-            border: 1px solid rgba(147, 197, 253, 0.10);
-            border-radius: 999px;
-            background: rgba(7, 16, 29, 0.30);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
-        }
-
-        .nav-link {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 36px;
-            padding: 0 13px;
-            border: 1px solid transparent;
-            border-radius: 999px;
-            background: transparent;
-            color: #94a3b8;
-            font-size: 0.92rem;
-            font-weight: 550;
-            cursor: pointer;
-            position: relative;
-            overflow: visible;
-            box-shadow: none;
-            text-shadow: none;
-            transform: translateY(0);
-            -webkit-tap-highlight-color: transparent;
-            transition: color 0.22s ease, background 0.22s ease, border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
-        }
-
-        .nav-link:hover:not(.active) {
-            color: #f8fafc;
-            background: rgba(147, 197, 253, 0.075);
-            border-color: rgba(147, 197, 253, 0.12);
-            transform: translateY(-1px);
-            box-shadow: none;
-            text-shadow: none;
-        }
-
-        .nav-link.active {
-            color: #f8fbff;
-            background: linear-gradient(135deg, rgba(96, 165, 250, 0.20), rgba(165, 180, 252, 0.17));
-            border-color: rgba(147, 197, 253, 0.28);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 16px rgba(5, 18, 35, 0.20);
-            animation: none !important;
-        }
-
-        .nav-link.active::after { display: none; }
-
-        .nav-link:focus:not(:focus-visible) { outline: none; }
-        .nav-link:focus-visible {
-            outline: 2px solid rgba(147, 197, 253, 0.72);
-            outline-offset: 3px;
-        }
-
-        @media (max-width: 768px) {
-            .nav-links { justify-content: center; flex-wrap: wrap; }
-            .nav-link { min-height: 34px; padding-inline: 11px; font-size: 0.86rem; }
         }
 
         main { flex: 1; display: flex; justify-content: center; align-items: center; padding: 40px 8%; }
@@ -291,9 +440,6 @@
         @keyframes sectionAppear { to { opacity: 1; transform: translateY(0); } }
 
         @media (max-width: 768px) {
-            header { flex-direction: column; gap: 15px; padding: 15px 20px; }
-            .nav-container { flex-direction: column; gap: 15px; width: 100%; }
-            .nav-links { gap: 20px; flex-wrap: wrap; justify-content: center; }
             main { padding: 30px 20px; }
             .grid-2col { grid-template-columns: 1fr; gap: 35px; text-align: center; }
             .hero-text h1 { font-size: 2.3rem; }
@@ -1266,14 +1412,11 @@
         .music-stop-button:hover { border-color: rgba(255,255,255,.16); background: rgba(255,255,255,.09); color: #fff; }
         @media (max-width: 768px) {
             .music-player-menu {
-                left: 50%;
-                right: auto;
-                transform-origin: top center;
-                animation-name: musicPanelInMobile;
-            }
-            @keyframes musicPanelInMobile {
-                from { opacity: 0; transform: translate(-50%, -6px) scale(.98); }
-                to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+                left: auto;
+                right: 0;
+                width: min(360px, calc(100vw - 24px));
+                transform-origin: top right;
+                animation-name: musicPanelIn;
             }
         }
         @media (max-width: 380px) {
@@ -2098,19 +2241,24 @@
         </div>
     </div>
 
-    <header style="display: flex; align-items: center; justify-content: space-between; padding: 10px 30px; background: rgba(20, 18, 31, 0.6); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 255, 255, 0.05); position: sticky; top: 0; z-index: 1000;">
-        
-        <div class="logo-block" style="display: flex; align-items: center; gap: 12px; margin: 0;">
-            <img src="logos/Anireil.jpg" class="avatar-logo" alt="Logo" fetchpriority="high" decoding="async" data-home-critical="true">
-            <div class="logo" style="font-weight: 700; font-size: 1.2rem; letter-spacing: 0.5px;">Anireil</div>
+    <header class="site-header">
+        <div class="logo-block">
+            <img src="logos/Anireil.jpg" class="avatar-logo" alt="" fetchpriority="high" decoding="async" data-home-critical="true">
+            <div class="brand-copy">
+                <span class="logo">Anireil</span>
+                <span class="brand-caption">COMMUNITY &amp; DIGITAL SPACE</span>
+            </div>
         </div>
-                            
-        <nav class="nav-links" style="display: flex; gap: 6px; align-items: center; margin: 0 auto;">
+
+        <nav class="nav-links" aria-label="Основная навигация">
             <button class="nav-link active" onclick="switchSection('home', this)">Главная</button>
             <button id="analytics-nav" class="nav-link" onclick="switchSection('analytics', this)">Аналитика</button>
             <button class="nav-link" onclick="switchSection('wall', this)">Цитаты сообщества</button>
             <button class="nav-link" onclick="switchSection('about', this)">О нас</button>
-            <button class="nav-link" onclick="switchSection('contacts', this)">Контакты</button>            
+            <button class="nav-link" onclick="switchSection('contacts', this)">Контакты</button>
+        </nav>
+
+        <div class="header-actions">
             <div class="player-container" id="music-player">
                 <button id="music-btn" class="music-trigger" type="button" onclick="toggleMusicMenu()" aria-expanded="false" aria-controls="music-menu" aria-label="Открыть музыкальный плеер">
                     <span class="music-trigger-icon" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -2143,18 +2291,7 @@
                     </div>
 
                     <div class="player-controls-box">
-                        <input
-                            type="range"
-                            class="music-progress-slider"
-                            id="music-progress"
-                            min="0"
-                            max="1000"
-                            step="1"
-                            value="0"
-                            aria-label="Позиция воспроизведения"
-                            aria-valuetext="0:00 из --:--"
-                            oninput="seekAudio(this.value)"
-                        >
+                        <input type="range" class="music-progress-slider" id="music-progress" min="0" max="1000" step="1" value="0" aria-label="Позиция воспроизведения" aria-valuetext="0:00 из --:--" oninput="seekAudio(this.value)">
                         <div class="music-time-row">
                             <span id="music-current-time">0:00</span>
                             <span id="music-duration">--:--</span>
@@ -2173,35 +2310,20 @@
                     </div>
                 </div>
             </div>
-
             <audio id="global-audio" loop preload="none"></audio>
-        </nav>
 
-        <div id="auth-block" style="display: flex; align-items: center; margin: 0;">
-            <div id="google-auth-container"></div>
-
-            <div id="user-profile" style="display: none; align-items: center; gap: 8px;">
-                <button
-                    id="user-profile-button"
-                    class="site-user-profile-button"
-                    type="button"
-                    onclick="openMyProfile()"
-                    title="Открыть мой профиль"
-                    style="display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 6px 10px; border-radius: 9px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: 0.2s;"
-                >
-                    <img id="user-avatar" src="logos/Anireil.jpg" alt="" style="width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(255,255,255,0.18);">
-                    <span id="user-name">Профиль</span>
-                </button>
-
-                <button
-                    type="button"
-                    onclick="logoutGoogle()"
-                    style="background: rgba(255, 75, 75, 0.15); border: 1px solid rgba(255, 75, 75, 0.3); color: #ff4b4b; padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; font-weight: 500; transition: 0.2s;"
-                >
-                    Выйти
-                </button>
+            <div id="auth-block" class="header-auth">
+                <div id="google-auth-container"></div>
+                <div id="user-profile" style="display:none; align-items:center; gap:8px;">
+                    <button id="user-profile-button" class="site-user-profile-button" type="button" onclick="openMyProfile()" title="Открыть мой профиль">
+                        <img id="user-avatar" src="logos/Anireil.jpg" alt="">
+                        <span id="user-name">Профиль</span>
+                    </button>
+                    <button class="header-logout-button" type="button" onclick="logoutGoogle()">Выйти</button>
+                </div>
             </div>
-        </div></header>
+        </div>
+    </header>
 
     <main>
         

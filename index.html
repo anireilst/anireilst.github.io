@@ -1920,12 +1920,12 @@
         </div>
                             
         <nav class="nav-links" style="display: flex; gap: 6px; align-items: center; margin: 0 auto;">
-            <button class="nav-link active" onclick="switchSection('home')">Главная</button>
-            <button class="nav-link" onclick="switchSection('stats')">Проекты</button>
-            <button id="analytics-nav" class="nav-link" onclick="switchSection('analytics')">Аналитика</button>
-            <button class="nav-link" onclick="switchSection('wall')">Цитаты сообщества</button>
-            <button class="nav-link" onclick="switchSection('about')">О нас</button>
-            <button class="nav-link" onclick="switchSection('contacts')">Контакты</button>            
+            <button class="nav-link active" onclick="switchSection('home', this)">Главная</button>
+            <button class="nav-link" onclick="switchSection('stats', this)">Проекты</button>
+            <button id="analytics-nav" class="nav-link" onclick="switchSection('analytics', this)">Аналитика</button>
+            <button class="nav-link" onclick="switchSection('wall', this)">Цитаты сообщества</button>
+            <button class="nav-link" onclick="switchSection('about', this)">О нас</button>
+            <button class="nav-link" onclick="switchSection('contacts', this)">Контакты</button>            
             <div class="player-container" style="position: relative; display: inline-block;">
                 <button id="music-btn" onclick="toggleMusicMenu()" style="
                     background: var(--neon-glow);
@@ -2136,299 +2136,27 @@
             </div>
         </section>
 
-        <section id="stats" class="content-section" aria-labelledby="projects-title">
-    <div class="projects-shell">
-        <div class="projects-intro">
-            <div class="projects-kicker">ANIREIL · PROJECTS</div>
-            <h2 id="projects-title" class="section-title projects-title">Проекты Anireil</h2>
-            <p class="projects-description">Anireil — это не только сообщество. Мы создаём собственные инструменты, игровые пространства и небольшие проекты, которые постепенно становятся частью одной экосистемы.</p>
-        </div>
+        
 
-        <div class="projects-grid">
-            <a class="project-card project-card-bot" href="https://t.me/Anireil_Bot" target="_blank" rel="noopener noreferrer" aria-label="Открыть Anireil Bot">
-                <span class="project-mark project-mark-bot" aria-hidden="true"><img data-src="logos/Anireil_Bot.png" alt="" loading="lazy" decoding="async"></span>
-                <span class="project-copy">
-                    <strong class="project-name">Anireil Bot</strong>
-                    <small class="project-description">Telegram-бот сообщества: профили участников, команды, активности и инструменты для повседневного общения.</small>
-                </span>
-                <span class="project-status project-status-active">Активен</span>
-                <span class="project-arrow" aria-hidden="true">↗</span>
-            </a>
 
-            <a class="project-card project-card-commands" href="https://anireil-bot-0ygc.onrender.com/commands" target="_blank" rel="noopener noreferrer" aria-label="Открыть Anireil Commands">
-                <span class="project-mark" aria-hidden="true">AC</span>
-                <span class="project-copy">
-                    <strong class="project-name">Anireil Commands</strong>
-                    <small class="project-description">Веб-каталог команд Anireil Bot с описаниями возможностей и удобным интерфейсом для работы с командами.</small>
-                </span>
-                <span class="project-status project-status-available">Доступен</span>
-                <span class="project-arrow" aria-hidden="true">↗</span>
-            </a>
-
-            <a class="project-card project-card-rules" href="https://anireilst.github.io/Anireil-Rules/" target="_blank" rel="noopener noreferrer" aria-label="Открыть Anireil Rules">
-                <span class="project-mark" aria-hidden="true">AR</span>
-                <span class="project-copy">
-                    <strong class="project-name">Anireil Rules</strong>
-                    <small class="project-description">Официальная база правил Anireil: нормы сообщества, пояснения и условия участия.</small>
-                </span>
-                <span class="project-status project-status-available">Доступен</span>
-                <span class="project-arrow" aria-hidden="true">↗</span>
-            </a>
-
-            <a class="project-card project-card-minecraft" href="https://anireilmine.github.io/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт Anireil Minecraft">
-                <span class="project-mark" aria-hidden="true"><img data-src="logos/minecraft.jpg" alt="" loading="lazy" decoding="async"></span>
-                <span class="project-copy">
-                    <strong class="project-name">Anireil Minecraft</strong>
-                    <small class="project-description">Идея собственного Minecraft-сервера Anireil. Сайт проекта уже существует, но сам сервер пока не запущен и остаётся в планах.</small>
-                </span>
-                <span class="project-status project-status-planned">В планах</span>
-                <span class="project-arrow" aria-hidden="true">↗</span>
-            </a>
-
-            <article class="project-card project-card-games project-card-static" aria-label="Anireil Games — проект в планах">
-                <span class="project-mark" aria-hidden="true">AG</span>
-                <span class="project-copy">
-                    <strong class="project-name">Anireil Games</strong>
-                    <small class="project-description">Будущая площадка с игровыми рекомендациями и подборками, чтобы находить интересные игры и делиться ими с сообществом.</small>
-                    <small class="project-note">Проект готовится</small>
-                </span>
-                <span class="project-status project-status-planned">В планах</span>
-            </article>
-        </div>
-    </div>
-</section>
 
         
-<section id="analytics" class="content-section">
-            <div class="analytics-shell">
-                <div class="analytics-hero">
-                    <div>
-                        <div class="analytics-kicker">🌐 PUBLIC ANALYTICS · ANIREIL</div>
-                        <h2>Центр аналитики</h2>
-                        <p>Общие показатели аудитории, активности и роста Anireil — доступны всем посетителям без регистрации.</p>
-                    </div>
-                    <div class="analytics-actions">
-                        <span id="analytics-status" class="analytics-status">● Готово</span>
-                        <button class="analytics-refresh" type="button" onclick="loadAdminAnalytics()">↻ Обновить</button>
-                    </div>
-                </div>
-
-                <div class="analytics-kpi-grid">
-                    <div class="analytics-kpi" style="--kpi-glow:rgba(96,165,250,.16)"><div class="analytics-kpi-label">Пользователей в базе</div><div id="analytics-total-users" class="analytics-kpi-value">—</div><div class="analytics-kpi-sub">все известные аккаунты</div></div>
-                    <div class="analytics-kpi" style="--kpi-glow:rgba(34,197,94,.15)"><div class="analytics-kpi-label">Сейчас в чате</div><div id="analytics-current-members" class="analytics-kpi-value">—</div><div id="analytics-telegram-count" class="analytics-kpi-sub">Telegram: —</div></div>
-                    <div class="analytics-kpi" style="--kpi-glow:rgba(168,85,247,.15)"><div class="analytics-kpi-label">Активны за 24 часа</div><div id="analytics-active-24h" class="analytics-kpi-value">—</div><div class="analytics-kpi-sub">по последней активности</div></div>
-                    <div class="analytics-kpi" style="--kpi-glow:rgba(245,158,11,.15)"><div class="analytics-kpi-label">Сообщений за 24 часа</div><div id="analytics-messages-24h" class="analytics-kpi-value">—</div><div class="analytics-kpi-sub">из журнала сообщений</div></div>
-                    <div class="analytics-kpi" style="--kpi-glow:rgba(96,165,250,.12)"><div class="analytics-kpi-label">Активны за 7 дней</div><div id="analytics-active-7d" class="analytics-kpi-value">—</div><div class="analytics-kpi-sub">уникальная аудитория</div></div>
-                    <div class="analytics-kpi" style="--kpi-glow:rgba(34,197,94,.13)"><div class="analytics-kpi-label">Новых за 30 дней</div><div id="analytics-joins-30d" class="analytics-kpi-value">—</div><div class="analytics-kpi-sub">по дате вступления</div></div>
-                    <div class="analytics-kpi" style="--kpi-glow:rgba(239,68,68,.13)"><div class="analytics-kpi-label">Ушли за 30 дней</div><div id="analytics-leaves-30d" class="analytics-kpi-value">—</div><div class="analytics-kpi-sub">по истории выхода</div></div>
-                    <div class="analytics-kpi" style="--kpi-glow:rgba(192,132,252,.16)"><div class="analytics-kpi-label">В чёрном списке</div><div id="analytics-blacklist" class="analytics-kpi-value">—</div><div class="analytics-kpi-sub">ограниченных аккаунтов</div></div>
-                </div>
-
-                <div class="analytics-grid">
-                    <div class="analytics-card">
-                        <div class="analytics-card-head"><div><h3>Активность за 7 дней</h3><span>сообщения и уникальные активные пользователи</span></div><span id="analytics-updated" class="analytics-updated">—</span></div>
-                        <div class="analytics-chart-box"><canvas id="analyticsActivityChart"></canvas></div>
-                    </div>
-                    <div class="analytics-card">
-                        <div class="analytics-card-head"><div><h3>Самые активные за 7 дней</h3><span>по журналу сообщений</span></div></div>
-                        <div id="analytics-top-users" class="analytics-list"></div>
-                    </div>
-                </div>
-
-                <div class="analytics-card" style="margin-bottom:18px">
-                    <div class="analytics-card-head"><div><h3>Рост аудитории за 30 дней</h3><span>вступления против выходов</span></div></div>
-                    <div class="analytics-chart-box"><canvas id="analyticsGrowthChart"></canvas></div>
-                </div>
-
-                <div class="analytics-bottom-grid">
-                    <div class="analytics-card">
-                        <div class="analytics-card-head"><div><h3>Популярные команды</h3><span>slash-команды за 7 дней</span></div></div>
-                        <div id="analytics-commands" class="analytics-list"></div>
-                    </div>
-                    <div class="analytics-card">
-                        <div class="analytics-card-head"><div><h3>Типы активности</h3><span>накопительные счётчики</span></div></div>
-                        <div class="analytics-chart-box" style="height:260px"><canvas id="analyticsMediaChart"></canvas></div>
-                    </div>
-                    <div class="analytics-card">
-                        <div class="analytics-card-head"><div><h3>Удержание базы</h3><span>текущая доля оставшихся</span></div></div>
-                        <div id="analytics-retention" class="analytics-retention"></div>
-                        <div class="analytics-note">Операционный показатель по текущей базе, не классический cohort-retention.</div>
-                    </div>
-                </div>
-
-                <div class="analytics-card" style="margin-top:18px">
-                    <div class="analytics-card-head"><div><h3>Топ за всё время</h3><span>по накопленному счётчику сообщений</span></div></div>
-                    <div id="analytics-lifetime-top" class="analytics-list"></div>
-                </div>
 
 
-                
-
-                <div class="analytics-note">Оперативная история сообщений хранится 7 дней; рост пользователей и накопительная статистика доступны дольше.</div>
-            </div>
-        </section>
 
 
-        <section id="wall" class="content-section">
-            <h2 class="section-title">Цитаты сообщества</h2>
-            <p style="text-align: center; color: #94a3b8; margin-top: -20px; margin-bottom: 40px;">Здесь собраны легендарные цитаты, мнения и атмосфера нашего комьюнити.</p>
-            <div class="quotes-grid">
-                <div class="quote-card fade-in-element" style="border-color: var(--neon-color);">
-                    <p class="quote-text">«Мы создаем это место не для всех, а для тех, кто ищет свой уголок среди бесконечного хаоса.»</p>
-                    <p class="quote-author">Mitsukii_Sempai <span>(Владелец Anireil)</span></p>
-                </div>
-                <div class="quote-card fade-in-element" style="border-color: #22c55e;">
-                    <p class="quote-text">«’t komt goed. Misschien niet today, maar wel een kali.»</p>
-                    <p class="quote-author">Мем-Чо <span>Цитата</span></p>
-                </div>
-                <div class="quote-card fade-in-element" style="border-color: #4a00c2;">
-                    <p class="quote-text">«Любовь переданная в письме опасна,не говоря уже о её бесполезности.»</p>
-                    <p class="quote-author">Ко Ямори <span>Цитата</span></p>
-                </div>
-            </div>
-        </section>
 
-        <section id="about" class="content-section" aria-labelledby="about-title">
-            <div class="about-section-shell">
-                <div class="about-hero-layout">
-                    <div class="hero-text about-lead fade-in-element">
-                        <div class="about-kicker">ANIREIL · COMMUNITY &amp; PROJECTS</div>
-                        <h1 id="about-title">О проекте Anireil</h1>
-                        <p>Anireil — онлайн-сообщество, объединяющее интерес к аниме, играм и общению. Вокруг сообщества развиваются собственные цифровые продукты: Telegram-бот, веб-инструменты и мобильное приложение. Они создаются как части одной экосистемы и дополняют общую площадку.</p>
-                        <div class="about-action-row">
-                            <a class="about-action-primary" href="https://t.me/Anireil_Bot" target="_blank" rel="noopener noreferrer">Открыть Anireil Bot</a>
-                            <button class="about-action-secondary" type="button" onclick="switchSection('contacts')">Официальные площадки</button>
-                        </div>
-                    </div>
+        
 
-                    <aside class="hero-card about-summary-card fade-in-element">
-                        <h3>Основные направления</h3>
-                        <ul>
-                            <li>Сообщество для общения, обсуждения аниме и игр.</li>
-                            <li>Собственные цифровые инструменты и веб-сервисы.</li>
-                            <li>Мобильные и игровые направления, которые развиваются поэтапно.</li>
-                        </ul>
-                    </aside>
-                </div>
 
-                <section class="about-block" aria-labelledby="about-products-title">
-                    <div class="about-section-heading">
-                        <div class="about-section-kicker">ANIREIL ECOSYSTEM</div>
-                        <h2 id="about-products-title">Проекты и продукты</h2>
-                        <p>В экосистему входят действующие сервисы и направления, которые ещё находятся в разработке или планировании.</p>
-                    </div>
 
-                    <div class="about-products-grid">
-                        <article class="about-product-card fade-in-element">
-                            <div class="about-product-top">
-                                <span class="about-product-mark">AB</span>
-                                <span class="about-product-status is-active">Активен</span>
-                            </div>
-                            <h3>Anireil Bot</h3>
-                            <p>Telegram-бот сообщества: профили участников, команды, активности и инструменты для повседневного общения.</p>
-                            <a class="about-product-link" href="https://t.me/Anireil_Bot" target="_blank" rel="noopener noreferrer">Открыть бота ↗</a>
-                        </article>
+        
 
-                        <article class="about-product-card fade-in-element">
-                            <div class="about-product-top">
-                                <span class="about-product-mark">AC</span>
-                                <span class="about-product-status is-available">Доступен</span>
-                            </div>
-                            <h3>Anireil Commands</h3>
-                            <p>Веб-каталог команд Anireil Bot с описаниями возможностей и интерфейсом для знакомства с командами.</p>
-                            <a class="about-product-link" href="https://anireil-bot-0ygc.onrender.com/commands" target="_blank" rel="noopener noreferrer">Открыть каталог ↗</a>
-                        </article>
 
-                        <article class="about-product-card fade-in-element">
-                            <div class="about-product-top">
-                                <span class="about-product-mark">AR</span>
-                                <span class="about-product-status is-available">Доступен</span>
-                            </div>
-                            <h3>Anireil Rules</h3>
-                            <p>Официальная база правил Anireil: нормы сообщества, пояснения и условия участия.</p>
-                            <a class="about-product-link" href="https://anireilst.github.io/Anireil-Rules/" target="_blank" rel="noopener noreferrer">Открыть базу правил ↗</a>
-                        </article>
 
-                        <article class="about-product-card fade-in-element">
-                            <div class="about-product-top">
-                                <span class="about-product-mark">AA</span>
-                                <span class="about-product-status is-developing">Разрабатывается</span>
-                            </div>
-                            <h3>Anireil Android</h3>
-                            <p>Мобильное приложение Anireil для Android, которое развивается как отдельный клиент общей экосистемы.</p>
-                        </article>
+        
 
-                        <article class="about-product-card fade-in-element">
-                            <div class="about-product-top">
-                                <span class="about-product-mark">AM</span>
-                                <span class="about-product-status is-planned">В планах</span>
-                            </div>
-                            <h3>Anireil Minecraft</h3>
-                            <p>Направление собственного Minecraft-сервера. Сайт проекта доступен, сам игровой сервер пока не запущен.</p>
-                            <a class="about-product-link" href="https://anireilmine.github.io/" target="_blank" rel="noopener noreferrer">Сайт проекта ↗</a>
-                        </article>
 
-                        <article class="about-product-card fade-in-element">
-                            <div class="about-product-top">
-                                <span class="about-product-mark">AG</span>
-                                <span class="about-product-status is-planned">В планах</span>
-                            </div>
-                            <h3>Anireil Games</h3>
-                            <p>Будущая площадка с игровыми рекомендациями и подборками для участников сообщества.</p>
-                        </article>
-                    </div>
-                    <p class="about-status-note">Статусы показывают текущее состояние направлений. Проекты со статусом «В планах» не являются запущенными сервисами.</p>
-                </section>
-
-                <section class="about-block" aria-labelledby="about-principles-title">
-                    <div class="about-section-heading">
-                        <div class="about-section-kicker">OUR APPROACH</div>
-                        <h2 id="about-principles-title">Подход к развитию</h2>
-                        <p>Новые направления дополняют сообщество, сохраняя общую идентичность проекта.</p>
-                    </div>
-                    <div class="about-principles-grid">
-                        <article class="about-principle-card fade-in-element">
-                            <h3>Сообщество</h3>
-                            <p>В центре Anireil остаются общение, общие интересы и комфортная атмосфера для участников.</p>
-                        </article>
-                        <article class="about-principle-card fade-in-element">
-                            <h3>Собственная разработка</h3>
-                            <p>Бот, веб-инструменты и приложение создаются как отдельные продукты, связанные с Anireil.</p>
-                        </article>
-                        <article class="about-principle-card fade-in-element">
-                            <h3>Постепенное развитие</h3>
-                            <p>Возможности появляются поэтапно, а готовые продукты отделяются от идей и будущих планов.</p>
-                        </article>
-                    </div>
-                </section>
-            </div>
-        </section>
-
-        <section id="contacts" class="content-section">
-            <div class="contact-community-card fade-in-element">
-                <div class="contact-eyebrow">🍂 <span></span> ANIREIL COMMUNITY</div>
-                <h1>Мы на связи</h1>
-                <p class="contact-intro">Новости, видео и общение — выбирай удобную площадку.</p>
-                <div class="contact-social-grid">
-                    <a class="contact-social-link contact-discord" href="https://discord.gg/QyjJCbxjMx" target="_blank" rel="noopener noreferrer">
-                        <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.7 5.2A18.5 18.5 0 0 0 15.1 3.8l-.6 1.2a17 17 0 0 0-5 0l-.6-1.2a18.5 18.5 0 0 0-4.6 1.4C1.4 9.5.6 13.7 1 17.9a18.7 18.7 0 0 0 5.7 2.9l1.2-2a12 12 0 0 1-1.9-.9l.5-.4a13.4 13.4 0 0 0 11 0l.5.4a12 12 0 0 1-1.9.9l1.2 2a18.7 18.7 0 0 0 5.7-2.9c.5-4.9-.8-9-3.3-12.7ZM8.7 15.5c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Zm6.6 0c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Z"/></svg></span><span class="contact-copy"><strong>Discord</strong><small>Наш сервер и общение</small></span><span class="contact-arrow" aria-hidden="true">↗</span>
-                    </a>
-                    <a class="contact-social-link contact-tiktok" href="https://www.tiktok.com/@anireil_official" target="_blank" rel="noopener noreferrer">
-                        <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.3 2.6 1.8 4.2 4.4 4.4v4a10.1 10.1 0 0 1-4.4-1.3v6.7a7 7 0 1 1-7-7c.5 0 1 0 1.5.2v4.2a3 3 0 1 0 1.5 2.6V3h4Z"/></svg></span><span class="contact-copy"><strong>TikTok</strong><small>Короткие видео</small></span><span class="contact-arrow" aria-hidden="true">↗</span>
-                    </a>
-                    <a class="contact-social-link contact-youtube" href="https://youtube.com/@anireil?si=stAGiMyXwHWg8j1N" target="_blank" rel="noopener noreferrer">
-                        <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.6 3.6 12 3.6 12 3.6s-7.6 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.8.5 9.4.5 9.4.5s7.6 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.8v-7.6l6.3 3.8-6.3 3.8Z"/></svg></span><span class="contact-copy"><strong>YouTube</strong><small>Видео и обновления</small></span><span class="contact-arrow" aria-hidden="true">↗</span>
-                    </a>
-                    <a class="contact-social-link contact-github" href="https://github.com/anireilst" target="_blank" rel="noopener noreferrer">
-                        <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .8a11.2 11.2 0 0 0-3.5 21.8c.6.1.8-.3.8-.6v-2.1c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 .1.7 2.5 3.7 1.8.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.3-5.1-5.5 0-1.2.4-2.1 1.1-2.9-.1-.3-.5-1.4.1-2.9 0 0 .9-.3 3 1.1a10.4 10.4 0 0 1 5.5 0c2.1-1.4 3-1.1 3-1.1.6 1.5.2 2.6.1 2.9.7.8 1.1 1.7 1.1 2.9 0 4.2-2.6 5.2-5.1 5.5.4.3.8 1 .8 2v2.9c0 .3.2.7.8.6A11.2 11.2 0 0 0 12 .8Z"/></svg></span><span class="contact-copy"><strong>GitHub</strong><small>Наши проекты</small></span><span class="contact-arrow" aria-hidden="true">↗</span>
-                    </a>
-                    <div class="contact-social-link contact-minecraft contact-coming-soon" aria-label="Minecraft сервер — В планах">
-                        <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1 22 6.5v11L12 23 2 17.5v-11L12 1Zm0 2.3L4.5 7.4v8.9l6.5 3.6v-7l-6.2-3.4 1.1-2 6.1 3.4 6.1-3.4 1.1 2-6.2 3.4v7l6.5-3.6V7.4L12 3.3Z"/></svg></span><span class="contact-copy"><strong>Minecraft</strong><small>Игровой сервер</small></span><span class="contact-soon">В планах</span>
-                    </div>
-                </div>
-                <p class="contact-footer-note">Присоединяйся к Anireil 💜</p>
-            </div>
-        </section>
 
     </main>
 
@@ -3407,6 +3135,37 @@ const API_BASE = window.location.hostname === 'localhost'
         });
 
         let analyticsLoadStarted = false;
+        const sectionLoadPromises = new Map();
+        let sectionNavigationToken = 0;
+
+        const lazySectionFiles = {
+            stats: 'sections/projects.html',
+            analytics: 'sections/analytics.html',
+            wall: 'sections/wall.html',
+            about: 'sections/about.html',
+            contacts: 'sections/contacts.html'
+        };
+
+        function observeSectionAnimations(section) {
+            if (!section) return;
+            const elements = section.querySelectorAll('.fade-in-element');
+            if (!elements.length) return;
+
+            if (!('IntersectionObserver' in window)) {
+                elements.forEach(element => element.classList.add('visible'));
+                return;
+            }
+
+            const observer = new IntersectionObserver((entries, observerRef) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('visible');
+                    observerRef.unobserve(entry.target);
+                });
+            }, { threshold: 0.05 });
+
+            elements.forEach(element => observer.observe(element));
+        }
 
         function loadAnalyticsSection() {
             if (analyticsLoadStarted) return;
@@ -3425,25 +3184,74 @@ const API_BASE = window.location.hostname === 'localhost'
             });
         }
 
-        function switchSection(sectionId) {
-            document.querySelectorAll('.content-section').forEach(sec => sec.classList.remove('active'));
-            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+        async function ensureSectionLoaded(sectionId) {
+            const existingSection = document.getElementById(sectionId);
+            if (existingSection) return existingSection;
 
-            const targetSection = document.getElementById(sectionId);
-            if (targetSection) {
-                targetSection.classList.add('active');
-                loadDeferredSectionAssets(targetSection);
+            const file = lazySectionFiles[sectionId];
+            if (!file) throw new Error('Неизвестный раздел: ' + sectionId);
+
+            if (!sectionLoadPromises.has(sectionId)) {
+                const loadPromise = fetch(file, { cache: 'default' })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error('HTTP ' + response.status + ' при загрузке ' + file);
+                        }
+                        return response.text();
+                    })
+                    .then(markup => {
+                        const template = document.createElement('template');
+                        template.innerHTML = markup.trim();
+
+                        const section = template.content.firstElementChild;
+                        if (
+                            !section ||
+                            section.id !== sectionId ||
+                            !section.classList.contains('content-section')
+                        ) {
+                            throw new Error('Некорректная структура раздела: ' + sectionId);
+                        }
+
+                        document.querySelector('main').appendChild(section);
+                        observeSectionAnimations(section);
+                        loadDeferredSectionAssets(section);
+                        return section;
+                    })
+                    .catch(error => {
+                        sectionLoadPromises.delete(sectionId);
+                        throw error;
+                    });
+
+                sectionLoadPromises.set(sectionId, loadPromise);
             }
+
+            return sectionLoadPromises.get(sectionId);
+        }
+
+        async function switchSection(sectionId, triggerButton = null) {
+            const navigationToken = ++sectionNavigationToken;
+            const targetButton = triggerButton || Array.from(document.querySelectorAll('.nav-link'))
+                .find(button => button.getAttribute('onclick')?.includes(sectionId));
+
+            let targetSection;
+            try {
+                targetSection = await ensureSectionLoaded(sectionId);
+            } catch (error) {
+                console.error('Не удалось загрузить раздел ' + sectionId + ':', error);
+                showToast('Не удалось загрузить раздел. Проверьте соединение и повторите попытку.');
+                return;
+            }
+
+            if (!targetSection || navigationToken !== sectionNavigationToken) return;
+
+            document.querySelectorAll('.content-section').forEach(section => section.classList.remove('active'));
+            document.querySelectorAll('.nav-link').forEach(button => button.classList.remove('active'));
+
+            targetSection.classList.add('active');
+            if (targetButton) targetButton.classList.add('active');
 
             if (sectionId === 'analytics') {
                 loadAnalyticsSection();
-            }
-
-            if (window.event && window.event.currentTarget) {
-                window.event.currentTarget.classList.add('active');
-            } else {
-                const targetBtn = Array.from(document.querySelectorAll('.nav-link')).find(btn => btn.getAttribute('onclick') && btn.getAttribute('onclick').includes(sectionId));
-                if (targetBtn) targetBtn.classList.add('active');
             }
         }
 
@@ -3512,15 +3320,7 @@ const API_BASE = window.location.hostname === 'localhost'
                 .catch(error => console.warn('Не удалось обновить тему сайта:', error));
 
             // Reveal content before waiting for any network-dependent authentication.
-            const animatedElements = document.querySelectorAll('.fade-in-element');
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                    }
-                });
-            }, { threshold: 0.05 });
-            animatedElements.forEach(el => observer.observe(el));
+            observeSectionAnimations(document.getElementById('home'));
 
             restoreSiteSession()
                 .then(() => {
@@ -3551,9 +3351,17 @@ const API_BASE = window.location.hostname === 'localhost'
                 }
             });
             
-            document.querySelectorAll('a, button, .user-card, .game-card, .track-item, .progress-bar-container').forEach(link => {
-                link.addEventListener('mouseenter', () => cursor && cursor.classList.add('hover'));
-                link.addEventListener('mouseleave', () => cursor && cursor.classList.remove('hover'));
+            const cursorInteractiveSelector = 'a, button, .user-card, .game-card, .track-item, .progress-bar-container';
+            document.addEventListener('mouseover', event => {
+                if (event.target.closest(cursorInteractiveSelector)) cursor?.classList.add('hover');
+            });
+            document.addEventListener('mouseout', event => {
+                if (
+                    event.target.closest(cursorInteractiveSelector) &&
+                    (!event.relatedTarget || !event.relatedTarget.closest(cursorInteractiveSelector))
+                ) {
+                    cursor?.classList.remove('hover');
+                }
             });
 
             document.querySelectorAll('.user-card, .game-card').forEach(card => {
@@ -3569,14 +3377,15 @@ const API_BASE = window.location.hostname === 'localhost'
                 });
             });
 
-            document.querySelectorAll('.meme-img').forEach(img => {
-                img.addEventListener('click', () => {
-                    const modal = document.createElement('div');
-                    modal.style = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);display:flex;align-items:center;justify-content:center;z-index:20000;cursor:pointer;';
-                    modal.innerHTML = `<img src="${img.src}" style="max-width:90%;max-height:90%;border-radius:12px;box-shadow:0 0 30px var(--neon-color)">`;
-                    modal.onclick = () => modal.remove();
-                    document.body.appendChild(modal);
-                });
+            document.addEventListener('click', event => {
+                const img = event.target.closest('.meme-img');
+                if (!img) return;
+
+                const modal = document.createElement('div');
+                modal.style = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);display:flex;align-items:center;justify-content:center;z-index:20000;cursor:pointer;';
+                modal.innerHTML = `<img src="${img.src}" style="max-width:90%;max-height:90%;border-radius:12px;box-shadow:0 0 30px var(--neon-color)">`;
+                modal.onclick = () => modal.remove();
+                document.body.appendChild(modal);
             });
             window.__anireilSiteReady = true;
             window.dispatchEvent(new Event('anireil:site-ready'));

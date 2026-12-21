@@ -1615,7 +1615,7 @@
             mask-image: linear-gradient(to bottom, black, transparent 92%);
         }
         #anireil-loader.is-leaving { opacity: 0; pointer-events: none; }
-        #anireil-loader #anireil-loader .winter-layer, #anireil-loader #anireil-loader .snow-container {
+        #anireil-loader .winter-layer, #anireil-loader .snow-container {
             position: absolute;
             inset: 0;
             overflow: hidden;
@@ -1652,7 +1652,8 @@
             55% { transform: translate3d(var(--snow-sway, 3vw), 54vh, 0); }
             100% { transform: translate3d(var(--snow-drift, 5vw), 112vh, 0); opacity: 0; }
         }
-        #anireil-loader #anireil-loader .topbar, #anireil-loader #anireil-loader .bottombar {
+        #anireil-loader .topbar, #anireil-loader .bottombar {
+            padding-block: 0;
             position: relative;
             z-index: 2;
             display: flex;
@@ -1682,7 +1683,7 @@
             font-weight: 650;
             letter-spacing: .08em;
         }
-        #anireil-loader #anireil-loader .brand-mark {
+        #anireil-loader .brand-mark {
             display: grid;
             width: 28px;
             height: 28px;
@@ -1695,7 +1696,7 @@
             background: linear-gradient(145deg, rgba(147, 197, 253, .13), rgba(165, 180, 252, .10));
             box-shadow: 0 0 24px rgba(147, 197, 253, .16), inset 0 1px rgba(255, 255, 255, .10);
         }
-        #anireil-loader #anireil-loader .top-meta, #anireil-loader #anireil-loader .bottom-meta {
+        #anireil-loader .top-meta, #anireil-loader .bottom-meta {
             color: var(--muted);
             font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
             font-size: 10px;
@@ -1741,7 +1742,7 @@
             letter-spacing: -.045em;
             line-height: 1.08;
         }
-        #anireil-loader #anireil-loader h1 span {
+        #anireil-loader h1 span {
             color: #c7d2fe;
             font-weight: 400;
             background: linear-gradient(100deg, #bfdbfe 0%, #c7d2fe 52%, #e0e7ff 100%);
@@ -1770,12 +1771,12 @@
                 transform .96s cubic-bezier(.16, 1, .3, 1),
                 filter .88s cubic-bezier(.22, 1, .36, 1);
         }
-        #anireil-loader #anireil-loader .log-row.is-visible {
+        #anireil-loader .log-row.is-visible {
             opacity: 1;
             transform: translate3d(0, 0, 0) scale(1);
             filter: blur(0);
         }
-        #anireil-loader #anireil-loader .log-time, #anireil-loader #anireil-loader .log-source, #anireil-loader #anireil-loader .log-status {
+        #anireil-loader .log-time, #anireil-loader .log-source, #anireil-loader .log-status {
             font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
             font-size: clamp(9px, .75vw, 11px);
             letter-spacing: .035em;
@@ -1797,7 +1798,7 @@
             letter-spacing: .12em;
             text-transform: uppercase;
         }
-        #anireil-loader #anireil-loader .log-status::before { content: "•"; margin-right: 7px; color: var(--green); }
+        #anireil-loader .log-status::before { content: "•"; margin-right: 7px; color: var(--green); }
         #anireil-loader .bottombar { gap: 30px; min-height: 62px; border-top: 1px solid var(--line); }
         #anireil-loader .bottom-meta { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
         #anireil-loader .progress-area { display: flex; flex: 1; align-items: center; gap: 18px; max-width: 440px; }
@@ -1822,10 +1823,10 @@
         }
         @media (max-width: 650px) {
             #anireil-loader { --page-x: 20px; }
-            #anireil-loader #anireil-loader .topbar, #anireil-loader #anireil-loader .bottombar { min-height: 52px; }
+            #anireil-loader .topbar, #anireil-loader .bottombar { min-height: 52px; }
             #anireil-loader .top-meta { font-size: 8px; letter-spacing: .1em; }
             #anireil-loader .brand { gap: 9px; font-size: 13px; }
-            #anireil-loader #anireil-loader .brand-mark { width: 25px; height: 25px; }
+            #anireil-loader .brand-mark { width: 25px; height: 25px; }
             #anireil-loader .boot-content { padding: 28px 0; }
             #anireil-loader h1 { margin-bottom: 32px; font-size: clamp(30px, 8vw, 42px); }
             #anireil-loader .log-row {
@@ -1833,20 +1834,20 @@
                 gap: 8px;
                 min-height: 27px;
             }
-            #anireil-loader #anireil-loader .log-time, #anireil-loader #anireil-loader .log-source, #anireil-loader #anireil-loader .log-status { font-size: 8px; }
+            #anireil-loader .log-time, #anireil-loader .log-source, #anireil-loader .log-status { font-size: 8px; }
             #anireil-loader .log-message { font-size: 11px; }
             #anireil-loader .log-status { letter-spacing: .04em; }
-            #anireil-loader #anireil-loader .log-status::before { margin-right: 3px; }
+            #anireil-loader .log-status::before { margin-right: 3px; }
             #anireil-loader .bottombar { gap: 16px; }
             #anireil-loader .bottom-meta { font-size: 8px; letter-spacing: .08em; }
             #anireil-loader .progress-area { gap: 9px; }
         }
         @media (max-width: 390px) {
             #anireil-loader .log-row { grid-template-columns: 61px minmax(0, 1fr) 38px; }
-            #anireil-loader #anireil-loader .log-source, #anireil-loader #anireil-loader .top-meta .meta-detail { display: none; }
+            #anireil-loader .log-source, #anireil-loader .top-meta .meta-detail { display: none; }
         }
         @media (max-height: 720px) {
-            #anireil-loader #anireil-loader .topbar, #anireil-loader #anireil-loader .bottombar { min-height: 46px; }
+            #anireil-loader .topbar, #anireil-loader .bottombar { min-height: 46px; }
             #anireil-loader .boot-content { padding: 4px 0; }
             #anireil-loader h1 { margin-bottom: 12px; font-size: clamp(25px, 3.5vh, 32px); }
             #anireil-loader .eyebrow { margin-bottom: 6px; font-size: 9px; }
@@ -1854,7 +1855,7 @@
         }
 
         @media (max-height: 650px) {
-            #anireil-loader #anireil-loader .topbar, #anireil-loader #anireil-loader .bottombar { min-height: 44px; }
+            #anireil-loader .topbar, #anireil-loader .bottombar { min-height: 44px; }
             #anireil-loader .boot-content { padding: 2px 0; }
             #anireil-loader h1 { margin-bottom: 10px; font-size: clamp(24px, 3.4vh, 30px); }
             #anireil-loader .eyebrow { margin-bottom: 5px; font-size: 9px; }
@@ -1873,8 +1874,8 @@
 <body>
 <section class="boot-screen" id="anireil-loader" aria-label="Загрузка сайта Anireil">
         <div class="winter-layer" aria-hidden="true"></div>
-        <div class="snow-container" id="snow-box" aria-hidden="true"></div>
-        <header class="topbar">
+        <div class="snow-container" id="loader-snow-box" aria-hidden="true"></div>
+        <div class="topbar" role="banner">
             <div class="brand">
                 <span class="brand-mark" aria-hidden="true">A</span>
                 <span>ANIREIL</span>
@@ -1884,17 +1885,17 @@
                 <span>WINTER BOOT SEQUENCE</span>
                 <span class="meta-detail" id="local-zone">LOCAL TIME</span><span class="live-clock" id="live-clock">--:--:--</span>
             </div>
-        </header>
+        </div>
 
-        <main class="boot-content">
+        <div class="boot-content">
             <p class="eyebrow">SYSTEM INITIALIZATION / 01</p>
             <h1>Подготавливаем<br><span>пространство Anireil.</span></h1>
             <div class="log-feed" id="log-feed" role="log" aria-live="polite" aria-relevant="additions">
                 <!-- Demo log lines are inserted here by the script. -->
             </div>
-        </main>
+        </div>
 
-        <footer class="bottombar">
+        <div class="bottombar" role="contentinfo">
             <div class="bottom-meta">
                 <span>CORE STATUS</span>
                 <span id="core-status">INITIALIZING</span>
@@ -1905,7 +1906,7 @@
                 </div>
                 <span class="progress-value" id="progress-value">00%</span>
             </div>
-        </footer>
+        </div>
     </section>
 
 
@@ -4219,7 +4220,7 @@ if (savedColor && savedGlow) {
     const progressFill = document.getElementById("progress-fill");
     const progressValue = document.getElementById("progress-value");
     const coreStatus = document.getElementById("core-status");
-    const snowBox = document.getElementById("snow-box");
+    const snowBox = document.getElementById("loader-snow-box");
     const liveClock = document.getElementById("live-clock");
     const localZone = document.getElementById("local-zone");
 

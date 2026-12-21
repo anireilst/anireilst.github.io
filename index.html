@@ -138,24 +138,67 @@
         }
 
         .nav-container { display: flex; align-items: center; gap: 30px; }
-        .nav-links { display: flex; gap: 25px; align-items: center; }
-
-        .nav-link {
-            background: none;
-            border: none;
-            color: #94a3b8;
-            font-size: 0.95rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: color 0.3s ease;
-            padding: 5px 0;
-            position: relative;
+        .nav-links {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            padding: 6px;
+            border: 1px solid rgba(147, 197, 253, 0.10);
+            border-radius: 999px;
+            background: rgba(7, 16, 29, 0.30);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
         }
 
-        .nav-link:hover, .nav-link.active { color: #60a5fa; }
-        .nav-link.active::after {
-            content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 2px;
-            background: linear-gradient(90deg, #60a5fa, var(--neon-color)); border-radius: 2px;
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 36px;
+            padding: 0 13px;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            background: transparent;
+            color: #94a3b8;
+            font-size: 0.92rem;
+            font-weight: 550;
+            cursor: pointer;
+            position: relative;
+            overflow: visible;
+            box-shadow: none;
+            text-shadow: none;
+            transform: translateY(0);
+            -webkit-tap-highlight-color: transparent;
+            transition: color 0.22s ease, background 0.22s ease, border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .nav-link:hover:not(.active) {
+            color: #f8fafc;
+            background: rgba(147, 197, 253, 0.075);
+            border-color: rgba(147, 197, 253, 0.12);
+            transform: translateY(-1px);
+            box-shadow: none;
+            text-shadow: none;
+        }
+
+        .nav-link.active {
+            color: #f8fbff;
+            background: linear-gradient(135deg, rgba(96, 165, 250, 0.20), rgba(165, 180, 252, 0.17));
+            border-color: rgba(147, 197, 253, 0.28);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 16px rgba(5, 18, 35, 0.20);
+            animation: none !important;
+        }
+
+        .nav-link.active::after { display: none; }
+
+        .nav-link:focus:not(:focus-visible) { outline: none; }
+        .nav-link:focus-visible {
+            outline: 2px solid rgba(147, 197, 253, 0.72);
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { justify-content: center; flex-wrap: wrap; }
+            .nav-link { min-height: 34px; padding-inline: 11px; font-size: 0.86rem; }
         }
 
         main { flex: 1; display: flex; justify-content: center; align-items: center; padding: 40px 8%; }
@@ -311,32 +354,17 @@
             transform: translateZ(12px);
         }
 
-        .nav-link, #music-btn {
+        #music-btn {
             position: relative;
             overflow: hidden;
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
         }
 
-        .nav-link:hover, #music-btn:hover {
+        #music-btn:hover {
             border-color: var(--neon-color) !important;
             box-shadow: 0 0 15px var(--neon-color), 0 0 30px var(--neon-glow) !important;
             text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
             transform: translateY(-3px);
-        }
-
-        .nav-link.active {
-            animation: buttonNeonBreathe 2.5s infinite alternate ease-in-out;
-        }
-
-        @keyframes buttonNeonBreathe {
-            0% {
-                box-shadow: 0 0 6px var(--neon-glow), inset 0 0 3px var(--neon-glow);
-                border-color: var(--neon-color);
-            }
-            100% {
-                box-shadow: 0 0 16px var(--neon-color), inset 0 0 6px var(--neon-glow);
-                border-color: rgba(255, 255, 255, 0.8);
-            }
         }
 
         .community-btn {
@@ -1709,6 +1737,10 @@
             transform: translate3d(0, 0, 0) scale(1);
             filter: blur(0);
         }
+        #anireil-loader .log-row.is-warning .log-source { color: #f4c98a; }
+        #anireil-loader .log-row.is-warning .log-message { color: #ffe7bd; }
+        #anireil-loader .log-row.is-warning .log-status { color: #fbbf24; }
+        #anireil-loader .log-row.is-warning .log-status::before { color: #fbbf24; }
         #anireil-loader .log-time, #anireil-loader .log-source, #anireil-loader .log-status {
             font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
             font-size: clamp(9px, .75vw, 11px);
@@ -1883,11 +1915,11 @@
     <header style="display: flex; align-items: center; justify-content: space-between; padding: 10px 30px; background: rgba(20, 18, 31, 0.6); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 255, 255, 0.05); position: sticky; top: 0; z-index: 1000;">
         
         <div class="logo-block" style="display: flex; align-items: center; gap: 12px; margin: 0;">
-            <img src="logos/Anireil.jpg" class="avatar-logo" alt="Logo">
+            <img src="logos/Anireil.jpg" class="avatar-logo" alt="Logo" fetchpriority="high" decoding="async" data-home-critical="true">
             <div class="logo" style="font-weight: 700; font-size: 1.2rem; letter-spacing: 0.5px;">Anireil</div>
         </div>
                             
-        <nav class="nav-links" style="display: flex; gap: 25px; align-items: center; margin: 0 auto;">
+        <nav class="nav-links" style="display: flex; gap: 6px; align-items: center; margin: 0 auto;">
             <button class="nav-link active" onclick="switchSection('home')">Главная</button>
             <button class="nav-link" onclick="switchSection('stats')">Проекты</button>
             <button id="analytics-nav" class="nav-link" onclick="switchSection('analytics')">Аналитика</button>
@@ -2073,31 +2105,31 @@
                 <h3 style="font-size: 1.6rem; background: linear-gradient(45deg, #fff, #94a3b8); -webkit-background-clip: text; background-clip: s; -webkit-text-fill-color: transparent; margin: 0;">Во что мы играем?</h3>
                 <div class="games-grid">
                     <div class="game-card fade-in-element" style="--game-glow: rgba(34, 197, 94, 0.15); --game-color: #22c55e;">
-                        <span class="game-icon"><img src="logos/minecraft.jpg" alt="Minecraft" class="game-logo-img"></span>
+                        <span class="game-icon"><img src="logos/minecraft.jpg" alt="Minecraft" class="game-logo-img" loading="lazy" decoding="async"></span>
                         <p class="game-title">Minecraft</p>
                     </div>
                     <div class="game-card fade-in-element" style="--game-glow: rgba(6, 182, 212, 0.15); --game-color: #06b6d4;">
-                        <span class="game-icon"><img src="logos/genshin.jpeg" alt="Genshin Impact" class="game-logo-img"></span>
+                        <span class="game-icon"><img src="logos/genshin.jpeg" alt="Genshin Impact" class="game-logo-img" loading="lazy" decoding="async"></span>
                         <p class="game-title">Genshin Impact</p>
                     </div>
                     <div class="game-card fade-in-element" style="--game-glow: rgba(247, 223, 85, 0.15); --game-color: #f7b155;">
-                        <span class="game-icon"><img src="logos/zzz.png" alt="ZZZ" class="game-logo-img"></span>
+                        <span class="game-icon"><img src="logos/zzz.png" alt="ZZZ" class="game-logo-img" loading="lazy" decoding="async"></span>
                         <p class="game-title">ZZZ</p>
                     </div>
                     <div class="game-card fade-in-element" style="--game-glow: rgba(85, 155, 247, 0.15); --game-color: #f4f755;">
-                        <span class="game-icon"><img src="logos/geometry_dash.jpg" alt="Geometry Dash" class="game-logo-img"></span>
+                        <span class="game-icon"><img src="logos/geometry_dash.jpg" alt="Geometry Dash" class="game-logo-img" loading="lazy" decoding="async"></span>
                         <p class="game-title">Geometry Dash</p>
                     </div>
                     <div class="game-card fade-in-element" style="--game-glow: rgba(0, 0, 0, 0.15); --game-color: #ffffff;">
-                        <span class="game-icon"><img src="logos/roblox.jpg" alt="Roblox" class="game-logo-img"></span>
+                        <span class="game-icon"><img src="logos/roblox.jpg" alt="Roblox" class="game-logo-img" loading="lazy" decoding="async"></span>
                         <p class="game-title">Roblox</p>
                     </div>
                     <div class="game-card fade-in-element" style="--game-glow: rgba(0, 0, 0, 0.15); --game-color: #3c4596;">
-                        <span class="game-icon"><img src="logos/hollow_knight.png" alt="Hollow Knight" class="game-logo-img"></span>
+                        <span class="game-icon"><img src="logos/hollow_knight.png" alt="Hollow Knight" class="game-logo-img" loading="lazy" decoding="async"></span>
                         <p class="game-title">Hollow Knight</p>
                     </div>
                     <div class="game-card fade-in-element" style="--game-glow: rgba(0, 0, 0, 0.15); --game-color: #ff0000;">
-                        <span class="game-icon"><img src="logos/dota2.png" alt="Dota 2" class="game-logo-img"></span>
+                        <span class="game-icon"><img src="logos/dota2.png" alt="Dota 2" class="game-logo-img" loading="lazy" decoding="async"></span>
                         <p class="game-title">Dota 2</p>
                     </div>
                 </div>
@@ -2114,7 +2146,7 @@
 
         <div class="projects-grid">
             <a class="project-card project-card-bot" href="https://t.me/Anireil_Bot" target="_blank" rel="noopener noreferrer" aria-label="Открыть Anireil Bot">
-                <span class="project-mark project-mark-bot" aria-hidden="true"><img src="logos/Anireil_Bot.png" alt=""></span>
+                <span class="project-mark project-mark-bot" aria-hidden="true"><img data-src="logos/Anireil_Bot.png" alt="" loading="lazy" decoding="async"></span>
                 <span class="project-copy">
                     <strong class="project-name">Anireil Bot</strong>
                     <small class="project-description">Telegram-бот сообщества: профили участников, команды, активности и инструменты для повседневного общения.</small>
@@ -2144,7 +2176,7 @@
             </a>
 
             <a class="project-card project-card-minecraft" href="https://anireilmine.github.io/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт Anireil Minecraft">
-                <span class="project-mark" aria-hidden="true"><img src="logos/minecraft.jpg" alt=""></span>
+                <span class="project-mark" aria-hidden="true"><img data-src="logos/minecraft.jpg" alt="" loading="lazy" decoding="async"></span>
                 <span class="project-copy">
                     <strong class="project-name">Anireil Minecraft</strong>
                     <small class="project-description">Идея собственного Minecraft-сервера Anireil. Сайт проекта уже существует, но сам сервер пока не запущен и остаётся в планах.</small>
@@ -2421,7 +2453,7 @@
 
                 <div class="p-wow-avatar-wrap">
                     <div class="p-wow-avatar-ring"></div>
-                    <img src="logos/Anireil.jpg" class="p-avatar p-wow-avatar" id="modal-avatar" alt="Аватар профиля">
+                    <img src="logos/Anireil.jpg" class="p-avatar p-wow-avatar" id="modal-avatar" alt="Аватар профиля" loading="lazy" decoding="async">
                     <span class="p-wow-online-dot" title="Профиль открыт"></span>
                 </div>
 
@@ -3374,13 +3406,39 @@ const API_BASE = window.location.hostname === 'localhost'
             }
         });
 
+        let analyticsLoadStarted = false;
+
+        function loadAnalyticsSection() {
+            if (analyticsLoadStarted) return;
+            analyticsLoadStarted = true;
+            loadAdminAnalytics();
+        }
+
+        function loadDeferredSectionAssets(section) {
+            if (!section) return;
+
+            section.querySelectorAll('img[data-src]').forEach(image => {
+                const source = image.dataset.src;
+                if (!source) return;
+                image.src = source;
+                image.removeAttribute('data-src');
+            });
+        }
+
         function switchSection(sectionId) {
             document.querySelectorAll('.content-section').forEach(sec => sec.classList.remove('active'));
             document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
 
             const targetSection = document.getElementById(sectionId);
-            if (targetSection) targetSection.classList.add('active');
-            
+            if (targetSection) {
+                targetSection.classList.add('active');
+                loadDeferredSectionAssets(targetSection);
+            }
+
+            if (sectionId === 'analytics') {
+                loadAnalyticsSection();
+            }
+
             if (window.event && window.event.currentTarget) {
                 window.event.currentTarget.classList.add('active');
             } else {
@@ -3430,9 +3488,28 @@ const API_BASE = window.location.hostname === 'localhost'
             starsBox.appendChild(star);
         }
 
-        document.addEventListener("DOMContentLoaded", async function() {
-            // Keep the theme request parallel with session restoration.
-            const siteThemeReady = loadSiteTheme();
+        let loaderHasFinished = false;
+        let googleAuthInitializationStarted = false;
+
+        function maybeInitializeGoogleAuth() {
+            if (!loaderHasFinished || currentSiteUser || googleAuthInitializationStarted) return;
+            googleAuthInitializationStarted = true;
+            initGoogleAuth().catch(error => {
+                googleAuthInitializationStarted = false;
+                console.error('Ошибка запуска входа через Google:', error);
+            });
+        }
+
+        window.addEventListener('anireil:loader-finished', () => {
+            loaderHasFinished = true;
+            maybeInitializeGoogleAuth();
+        }, { once: true });
+
+        document.addEventListener("DOMContentLoaded", function() {
+            // Theme and session requests run in the background; neither blocks the first screen.
+            loadSiteTheme()
+                .then(() => updateWinterAdminUI())
+                .catch(error => console.warn('Не удалось обновить тему сайта:', error));
 
             // Reveal content before waiting for any network-dependent authentication.
             const animatedElements = document.querySelectorAll('.fade-in-element');
@@ -3445,17 +3522,21 @@ const API_BASE = window.location.hostname === 'localhost'
             }, { threshold: 0.05 });
             animatedElements.forEach(el => observer.observe(el));
 
-            await restoreSiteSession();
+            restoreSiteSession()
+                .then(() => {
+                    updateWinterAdminUI();
+                    updateUserUI();
+                    maybeInitializeGoogleAuth();
+                })
+                .catch(error => {
+                    console.error('Ошибка восстановления сессии:', error);
+                    setGoogleLoggedOutUI();
+                    maybeInitializeGoogleAuth();
+                });
+
             updateWinterAdminUI();
-
-            if (!currentSiteUser) {
-                await initGoogleAuth();
-            }
-
-            await siteThemeReady;
             updateUserUI();
             syncAnalyticsNav();
-            loadAdminAnalytics();
 
             audioPlayer.volume = 0.7; 
 
@@ -3640,12 +3721,6 @@ async function loadChart(days = 30) {
     console.error('Ошибка загрузки графика:', err);
   }
 }
-
-document.addEventListener('DOMContentLoaded', function() {
-  // ... остальной код
-  loadChart(30);
-});
-
 
 let analyticsActivityChart = null;
 let analyticsGrowthChart = null;
@@ -3840,7 +3915,7 @@ function changeTheme(color, glow) {
   document.documentElement.style.setProperty('--neon-glow', glow);
 
   // Дополнительно — меняем цвет кнопок и акцентов (если нужно)
-  document.querySelectorAll('.nav-link.active, .community-btn, .btn-action').forEach(el => {
+  document.querySelectorAll('.community-btn, .btn-action').forEach(el => {
     el.style.borderColor = color;
   });
 
@@ -3873,6 +3948,11 @@ if (savedColor && savedGlow) {
     const snowBox = document.getElementById("loader-snow-box");
     const liveClock = document.getElementById("live-clock");
     const localZone = document.getElementById("local-zone");
+    let initialPageLoaded = document.readyState === "complete";
+
+    window.addEventListener("load", () => {
+        initialPageLoaded = true;
+    }, { once: true });
 
     if (!screen || !feed || !progressFill || !progressValue || !coreStatus || !snowBox || !liveClock || !localZone) return;
 
@@ -3907,10 +3987,10 @@ if (savedColor && savedGlow) {
                 { source: "STYLE / TOKENS", message: "Визуальные переменные подготовлены" },
                 { source: "STYLE / THEME", message: "Цветовая система активирована" },
                 { source: "TYPE / FONTS", message: "Типографика подготовлена" },
-                { source: "ASSETS / CACHE", message: "Ресурсы интерфейса проверены" },
-                { source: "ROUTES / MAP", message: "Структура страниц подготовлена" },
-                { source: "MODULE / UI", message: "Модули интерфейса инициализированы" },
-                { source: "COMPONENT / SET", message: "Компоненты готовы к отображению" },
+                { source: "ASSETS / HOME", message: "Критические ресурсы главного экрана проверяются" },
+                { source: "ROUTES / LAZY", message: "Остальные разделы загрузятся при открытии" },
+                { source: "MODULE / UI", message: "Главный экран подготовлен к отображению" },
+                { source: "COMPONENT / SET", message: "Основные элементы интерфейса активированы" },
                 { source: "LAYOUT / GRID", message: "Адаптивная сетка рассчитана" },
                 { source: "MOTION / ENGINE", message: "Переходы и анимации подготовлены" },
                 { source: "ACCESS / A11Y", message: "Параметры доступности учтены" },
@@ -3993,9 +4073,36 @@ if (savedColor && savedGlow) {
 
         const sequenceEnd = firstLineDelay + (steps.length - 1) * lineInterval + 950;
         window.setTimeout(() => {
+            const criticalImages = Array.from(document.querySelectorAll('[data-home-critical]'));
+            const failedCriticalImage = criticalImages.some(image => image.complete && image.naturalWidth === 0);
+            const pendingCriticalImage = criticalImages.some(image => !image.complete);
+            const pageStillLoading = !initialPageLoaded || pendingCriticalImage;
+
+            if (failedCriticalImage || pageStillLoading) {
+                const finalRow = feed.lastElementChild;
+                const source = finalRow?.querySelector('.log-source');
+                const message = finalRow?.querySelector('.log-message');
+                const status = finalRow?.querySelector('.log-status');
+
+                if (source) source.textContent = 'CONNECTION / SLOW';
+                if (message) {
+                    message.textContent = failedCriticalImage
+                        ? 'Часть ресурсов не загрузилась — проверьте соединение'
+                        : 'Интернет медленный: часть ресурсов ещё загружается';
+                }
+                if (status) status.textContent = failedCriticalImage ? 'RETRY' : 'WAIT';
+                if (finalRow) finalRow.classList.add('is-warning');
+                coreStatus.textContent = 'PARTIAL';
+            } else {
+                coreStatus.textContent = 'READY';
+            }
+
             screen.classList.add("is-leaving");
             window.clearInterval(clockInterval);
-            window.setTimeout(() => screen.remove(), 1050);
+            window.setTimeout(() => {
+                screen.remove();
+                window.dispatchEvent(new Event('anireil:loader-finished'));
+            }, 1050);
         }, sequenceEnd);
     }
 
@@ -4005,30 +4112,17 @@ if (savedColor && savedGlow) {
     const start = window.__anireilStartLoaderSequence;
     if (typeof start !== "function") return;
 
-    const pageLoaded = new Promise(resolve => {
-        if (document.readyState === "complete") resolve();
-        else window.addEventListener("load", resolve, { once: true });
-    });
-
-    const appReady = new Promise(resolve => {
-        if (window.__anireilSiteReady) resolve();
-        else window.addEventListener("anireil:site-ready", resolve, { once: true });
-    });
-
-    pageLoaded.then(() => {
-        const fallback = window.setTimeout(start, 6000);
-        const fontsReady = document.fonts && document.fonts.ready
-            ? document.fonts.ready
-            : Promise.resolve();
-
-        Promise.all([appReady, fontsReady]).then(() => {
-            window.clearTimeout(fallback);
-            start();
-        }).catch(() => {
-            window.clearTimeout(fallback);
-            start();
+    const startAfterFirstRender = () => {
+        window.requestAnimationFrame(() => {
+            window.requestAnimationFrame(start);
         });
-    });
+    };
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", startAfterFirstRender, { once: true });
+    } else {
+        startAfterFirstRender();
+    }
 })();
 </script>
 </body>

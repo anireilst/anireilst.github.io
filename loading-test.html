@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0d14">
+    <meta name="description" content="Тест полноэкранной анимации загрузки Anireil.">
+    <title>Anireil — тест загрузки</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #0b0d14;
+            --text: #eef0f8;
+            --muted: #777d91;
+            --line: rgba(202, 207, 232, 0.12);
+            --violet: #b99aff;
+            --blue: #8eb8ff;
+            --green: #9bd9c0;
+            --page-x: clamp(22px, 5.2vw, 88px);
+        }
+        * { box-sizing: border-box; }
+        html, body { width: 100%; min-height: 100%; margin: 0; }
+        body {
+            min-height: 100vh;
+            min-height: 100svh;
+            overflow: hidden;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+            transition: background-color 1.1s ease;
+        }
+        body.is-finished { background: #fff; }
+        .boot-screen {
+            position: fixed;
+            inset: 0;
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            padding: 0 var(--page-x);
+            overflow: hidden;
+            isolation: isolate;
+            background:
+                radial-gradient(ellipse at 13% 7%, rgba(91, 113, 190, 0.16), transparent 36%),
+                radial-gradient(ellipse at 86% 88%, rgba(139, 96, 196, 0.14), transparent 38%),
+                linear-gradient(135deg, #0d101a 0%, #0b0d14 54%, #10101b 100%);
+            opacity: 1;
+            transition: opacity 1s cubic-bezier(.22, 1, .36, 1);
+        }
+        .boot-screen::before {
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            pointer-events: none;
+            content: "";
+            opacity: .2;
+            background-image:
+                linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+            background-size: 72px 72px;
+            mask-image: linear-gradient(to bottom, black, transparent 92%);
+        }
+        .boot-screen.is-leaving { opacity: 0; pointer-events: none; }
+        .topbar, .bottombar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 76px;
+        }
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text);
+            font-size: 15px;
+            font-weight: 650;
+            letter-spacing: .08em;
+        }
+        .brand-mark {
+            display: grid;
+            width: 28px;
+            height: 28px;
+            place-items: center;
+            border: 1px solid rgba(185, 154, 255, .58);
+            border-radius: 9px;
+            color: #d5c3ff;
+            font-size: 13px;
+            font-weight: 750;
+            box-shadow: 0 0 24px rgba(158, 125, 229, .12);
+        }
+        .top-meta, .bottom-meta {
+            color: var(--muted);
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+            font-size: 10px;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+        }
+        .top-meta { display: flex; align-items: center; gap: 10px; }
+        .live-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 12px rgba(155, 217, 192, .65);
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        .boot-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            width: 100%;
+            padding: clamp(24px, 4.5vh, 58px) 0;
+        }
+        .eyebrow {
+            margin: 0 0 13px;
+            color: var(--violet);
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+            font-size: 11px;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+        }
+        h1 {
+            margin: 0 0 clamp(30px, 5vh, 54px);
+            color: var(--text);
+            font-size: clamp(28px, 4.2vw, 54px);
+            font-weight: 520;
+            letter-spacing: -.045em;
+            line-height: 1.08;
+        }
+        h1 span { color: #a9a2c7; font-weight: 400; }
+        .log-feed { width: 100%; border-bottom: 1px solid var(--line); }
+        .log-row {
+            display: grid;
+            grid-template-columns: minmax(112px, 13%) minmax(112px, 15%) minmax(0, 1fr) minmax(76px, 8%);
+            align-items: center;
+            gap: clamp(12px, 2.2vw, 32px);
+            min-height: clamp(48px, 6.4vh, 66px);
+            border-top: 1px solid var(--line);
+            opacity: 0;
+            transform: translateY(9px);
+            filter: blur(4px);
+            transition: opacity .55s ease, transform .65s cubic-bezier(.2, .8, .2, 1), filter .65s ease;
+        }
+        .log-row.is-visible { opacity: 1; transform: translateY(0); filter: blur(0); }
+        .log-time, .log-source, .log-status {
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+            font-size: clamp(9px, .75vw, 11px);
+            letter-spacing: .035em;
+            white-space: nowrap;
+        }
+        .log-time { color: #687086; }
+        .log-source { color: #aaa0c8; }
+        .log-message {
+            min-width: 0;
+            overflow: hidden;
+            color: #d5d8e5;
+            font-size: clamp(12px, 1.05vw, 14px);
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .log-status {
+            justify-self: end;
+            color: var(--green);
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+        .log-status::before { content: "•"; margin-right: 7px; color: var(--green); }
+        .bottombar { gap: 30px; min-height: 82px; border-top: 1px solid var(--line); }
+        .bottom-meta { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+        .progress-area { display: flex; flex: 1; align-items: center; gap: 18px; max-width: 440px; }
+        .progress-track { position: relative; flex: 1; height: 2px; overflow: hidden; background: rgba(199, 190, 230, .15); }
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--blue), var(--violet));
+            box-shadow: 0 0 14px rgba(185, 154, 255, .55);
+            transition: width .6s cubic-bezier(.22, 1, .36, 1);
+        }
+        .progress-value {
+            min-width: 34px;
+            color: #b9b1cf;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+            font-size: 10px;
+            text-align: right;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: .45; transform: scale(.85); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        @media (max-width: 650px) {
+            :root { --page-x: 20px; }
+            .topbar, .bottombar { min-height: 64px; }
+            .top-meta { font-size: 8px; letter-spacing: .1em; }
+            .brand { gap: 9px; font-size: 13px; }
+            .brand-mark { width: 25px; height: 25px; }
+            .boot-content { padding: 28px 0; }
+            h1 { margin-bottom: 32px; font-size: clamp(30px, 8vw, 42px); }
+            .log-row {
+                grid-template-columns: 74px minmax(74px, 22%) minmax(0, 1fr) 48px;
+                gap: 9px;
+                min-height: 54px;
+            }
+            .log-time, .log-source, .log-status { font-size: 8px; }
+            .log-message { font-size: 11px; }
+            .log-status { letter-spacing: .04em; }
+            .log-status::before { margin-right: 3px; }
+            .bottombar { gap: 16px; }
+            .bottom-meta { font-size: 8px; letter-spacing: .08em; }
+            .progress-area { gap: 9px; }
+        }
+        @media (max-width: 390px) {
+            .log-row { grid-template-columns: 64px minmax(0, 1fr) 42px; }
+            .log-source, .top-meta .meta-detail { display: none; }
+        }
+        @media (max-height: 650px) {
+            .topbar, .bottombar { min-height: 52px; }
+            .boot-content { padding: 12px 0; }
+            h1 { margin-bottom: 20px; font-size: clamp(27px, 4vw, 42px); }
+            .log-row { min-height: 38px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="boot-screen" id="boot-screen" aria-label="Демонстрация загрузки Anireil">
+        <header class="topbar">
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true">A</span>
+                <span>ANIREIL</span>
+            </div>
+            <div class="top-meta">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span>BOOT SEQUENCE</span>
+                <span class="meta-detail">/ SESSION 001</span>
+            </div>
+        </header>
+
+        <main class="boot-content">
+            <p class="eyebrow">SYSTEM INITIALIZATION / 01</p>
+            <h1>Подготавливаем<br><span>пространство Anireil.</span></h1>
+            <div class="log-feed" id="log-feed" role="log" aria-live="polite" aria-relevant="additions">
+                <!-- Demo log lines are inserted here by the script. -->
+            </div>
+        </main>
+
+        <footer class="bottombar">
+            <div class="bottom-meta">
+                <span>CORE STATUS</span>
+                <span id="core-status">INITIALIZING</span>
+            </div>
+            <div class="progress-area" aria-label="Ход демонстрации загрузки">
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <span class="progress-value" id="progress-value">00%</span>
+            </div>
+        </footer>
+    </section>
+
+    <script>
+        // Визуальный прототип: последовательность имитирует загрузку и не выполняет сетевых запросов.
+        (() => {
+            const screen = document.getElementById("boot-screen");
+            const feed = document.getElementById("log-feed");
+            const progressFill = document.getElementById("progress-fill");
+            const progressValue = document.getElementById("progress-value");
+            const coreStatus = document.getElementById("core-status");
+
+            const steps = [
+                { source: "CORE / BOOT", message: "Запуск базового окружения" },
+                { source: "STYLE / TOKENS", message: "Подготовка визуальной системы" },
+                { source: "ASSETS / CACHE", message: "Проверка ресурсов интерфейса" },
+                { source: "ROUTES / MAP", message: "Подготовка структуры страниц" },
+                { source: "MODULE / UI", message: "Инициализация компонентов" },
+                { source: "SESSION / STATE", message: "Восстановление состояния сессии" },
+                { source: "RENDER / VIEW", message: "Подготовка первого отображения" },
+                { source: "SYSTEM / READY", message: "Пространство готово к работе" }
+            ];
+
+            const startTime = performance.now();
+            const lineInterval = 510;
+            const firstLineDelay = 420;
+
+            function formatElapsed(milliseconds) {
+                const seconds = Math.floor(milliseconds / 1000);
+                const millis = Math.floor(milliseconds % 1000).toString().padStart(3, "0");
+                return "+00:00:" + seconds.toString().padStart(2, "0") + "." + millis;
+            }
+
+            function addLog(step, index) {
+                const row = document.createElement("div");
+                row.className = "log-row";
+
+                const time = document.createElement("span");
+                time.className = "log-time";
+                time.textContent = formatElapsed(performance.now() - startTime);
+
+                const source = document.createElement("span");
+                source.className = "log-source";
+                source.textContent = step.source;
+
+                const message = document.createElement("span");
+                message.className = "log-message";
+                message.textContent = step.message;
+
+                const status = document.createElement("span");
+                status.className = "log-status";
+                status.textContent = "OK";
+
+                row.append(time, source, message, status);
+                feed.appendChild(row);
+
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => row.classList.add("is-visible"));
+                });
+
+                const progress = Math.round(((index + 1) / steps.length) * 100);
+                progressFill.style.width = progress + "%";
+                progressValue.textContent = progress.toString().padStart(2, "0") + "%";
+
+                if (index === steps.length - 1) {
+                    coreStatus.textContent = "READY";
+                }
+            }
+
+            steps.forEach((step, index) => {
+                window.setTimeout(() => addLog(step, index), firstLineDelay + index * lineInterval);
+            });
+
+            const sequenceEnd = firstLineDelay + (steps.length - 1) * lineInterval + 1450;
+
+            window.setTimeout(() => {
+                screen.classList.add("is-leaving");
+                document.body.classList.add("is-finished");
+                window.setTimeout(() => screen.remove(), 1050);
+            }, sequenceEnd);
+        })();
+    </script>
+</body>
+</html>

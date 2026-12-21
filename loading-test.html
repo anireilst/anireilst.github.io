@@ -63,7 +63,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            min-height: 76px;
+            min-height: 62px;
         }
         .brand {
             display: inline-flex;
@@ -94,6 +94,13 @@
             text-transform: uppercase;
         }
         .top-meta { display: flex; align-items: center; gap: 10px; }
+        .live-clock {
+            color: #c7b7ec;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+            font-size: 10px;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: .08em;
+        }
         .live-dot {
             width: 6px;
             height: 6px;
@@ -107,10 +114,10 @@
             flex-direction: column;
             justify-content: center;
             width: 100%;
-            padding: clamp(24px, 4.5vh, 58px) 0;
+            padding: clamp(12px, 2vh, 26px) 0;
         }
         .eyebrow {
-            margin: 0 0 13px;
+            margin: 0 0 9px;
             color: var(--violet);
             font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
             font-size: 11px;
@@ -118,7 +125,7 @@
             text-transform: uppercase;
         }
         h1 {
-            margin: 0 0 clamp(30px, 5vh, 54px);
+            margin: 0 0 clamp(18px, 3vh, 34px);
             color: var(--text);
             font-size: clamp(28px, 4.2vw, 54px);
             font-weight: 520;
@@ -132,7 +139,7 @@
             grid-template-columns: minmax(112px, 13%) minmax(112px, 15%) minmax(0, 1fr) minmax(76px, 8%);
             align-items: center;
             gap: clamp(12px, 2.2vw, 32px);
-            min-height: clamp(48px, 6.4vh, 66px);
+            min-height: clamp(25px, 3.7vh, 38px);
             border-top: 1px solid var(--line);
             opacity: 0;
             transform: translateY(9px);
@@ -163,7 +170,7 @@
             text-transform: uppercase;
         }
         .log-status::before { content: "•"; margin-right: 7px; color: var(--green); }
-        .bottombar { gap: 30px; min-height: 82px; border-top: 1px solid var(--line); }
+        .bottombar { gap: 30px; min-height: 62px; border-top: 1px solid var(--line); }
         .bottom-meta { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
         .progress-area { display: flex; flex: 1; align-items: center; gap: 18px; max-width: 440px; }
         .progress-track { position: relative; flex: 1; height: 2px; overflow: hidden; background: rgba(199, 190, 230, .15); }
@@ -187,16 +194,16 @@
         }
         @media (max-width: 650px) {
             :root { --page-x: 20px; }
-            .topbar, .bottombar { min-height: 64px; }
+            .topbar, .bottombar { min-height: 52px; }
             .top-meta { font-size: 8px; letter-spacing: .1em; }
             .brand { gap: 9px; font-size: 13px; }
             .brand-mark { width: 25px; height: 25px; }
             .boot-content { padding: 28px 0; }
             h1 { margin-bottom: 32px; font-size: clamp(30px, 8vw, 42px); }
             .log-row {
-                grid-template-columns: 74px minmax(74px, 22%) minmax(0, 1fr) 48px;
-                gap: 9px;
-                min-height: 54px;
+                grid-template-columns: 70px minmax(80px, 21%) minmax(0, 1fr) 42px;
+                gap: 8px;
+                min-height: 27px;
             }
             .log-time, .log-source, .log-status { font-size: 8px; }
             .log-message { font-size: 11px; }
@@ -207,21 +214,23 @@
             .progress-area { gap: 9px; }
         }
         @media (max-width: 390px) {
-            .log-row { grid-template-columns: 64px minmax(0, 1fr) 42px; }
+            .log-row { grid-template-columns: 61px minmax(0, 1fr) 38px; }
             .log-source, .top-meta .meta-detail { display: none; }
         }
         @media (max-height: 720px) {
-            .topbar, .bottombar { min-height: 56px; }
-            .boot-content { padding: 12px 0; }
-            h1 { margin-bottom: 18px; font-size: clamp(27px, 4vw, 42px); }
-            .log-row { min-height: 40px; }
+            .topbar, .bottombar { min-height: 46px; }
+            .boot-content { padding: 4px 0; }
+            h1 { margin-bottom: 12px; font-size: clamp(25px, 3.5vh, 32px); }
+            .eyebrow { margin-bottom: 6px; font-size: 9px; }
+            .log-row { min-height: 25px; }
         }
 
         @media (max-height: 650px) {
-            .topbar, .bottombar { min-height: 52px; }
-            .boot-content { padding: 12px 0; }
-            h1 { margin-bottom: 20px; font-size: clamp(27px, 4vw, 42px); }
-            .log-row { min-height: 38px; }
+            .topbar, .bottombar { min-height: 44px; }
+            .boot-content { padding: 2px 0; }
+            h1 { margin-bottom: 10px; font-size: clamp(24px, 3.4vh, 30px); }
+            .eyebrow { margin-bottom: 5px; font-size: 9px; }
+            .log-row { min-height: 24px; }
         }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
@@ -243,7 +252,7 @@
             <div class="top-meta">
                 <span class="live-dot" aria-hidden="true"></span>
                 <span>BOOT SEQUENCE</span>
-                <span class="meta-detail">/ SESSION 001</span>
+                <span class="meta-detail" id="local-zone">LOCAL TIME</span><span class="live-clock" id="live-clock">--:--:--</span>
             </div>
         </header>
 
@@ -277,27 +286,52 @@
             const progressFill = document.getElementById("progress-fill");
             const progressValue = document.getElementById("progress-value");
             const coreStatus = document.getElementById("core-status");
+            const liveClock = document.getElementById("live-clock");
+            const localZone = document.getElementById("local-zone");
 
             const steps = [
-                { source: "CORE / BOOT", message: "Запуск базового окружения" },
-                { source: "STYLE / TOKENS", message: "Подготовка визуальной системы" },
-                { source: "ASSETS / CACHE", message: "Проверка ресурсов интерфейса" },
-                { source: "ROUTES / MAP", message: "Подготовка структуры страниц" },
-                { source: "MODULE / UI", message: "Инициализация компонентов" },
-                { source: "SESSION / STATE", message: "Восстановление состояния сессии" },
-                { source: "RENDER / VIEW", message: "Подготовка первого отображения" },
-                { source: "SYSTEM / READY", message: "Пространство готово к работе" }
+                { source: "CORE / BOOT", message: "Запуск загрузочной последовательности" },
+                { source: "CLIENT / BROWSER", message: "Окружение браузера подготовлено" },
+                { source: "TIME / LOCAL", message: "Локальные часы устройства определены" },
+                { source: "DISPLAY / VIEWPORT", message: "Параметры экрана получены" },
+                { source: "PREFS / MOTION", message: "Настройки движения учтены" },
+                { source: "STYLE / TOKENS", message: "Визуальные переменные подготовлены" },
+                { source: "STYLE / THEME", message: "Цветовая система активирована" },
+                { source: "TYPE / FONTS", message: "Типографика подготовлена" },
+                { source: "ASSETS / CACHE", message: "Ресурсы интерфейса проверены" },
+                { source: "ROUTES / MAP", message: "Структура страниц подготовлена" },
+                { source: "MODULE / UI", message: "Модули интерфейса инициализированы" },
+                { source: "COMPONENT / SET", message: "Компоненты готовы к отображению" },
+                { source: "LAYOUT / GRID", message: "Адаптивная сетка рассчитана" },
+                { source: "MOTION / ENGINE", message: "Переходы и анимации подготовлены" },
+                { source: "ACCESS / A11Y", message: "Параметры доступности учтены" },
+                { source: "RENDER / FRAME", message: "Первый кадр подготовлен" },
+                { source: "SYSTEM / READY", message: "Загрузочная последовательность завершена" }
             ];
 
-            const startTime = performance.now();
-            const lineInterval = 510;
-            const firstLineDelay = 420;
+            const clockFormatter = new Intl.DateTimeFormat(undefined, {
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hourCycle: "h23"
+            });
 
-            function formatElapsed(milliseconds) {
-                const seconds = Math.floor(milliseconds / 1000);
-                const millis = Math.floor(milliseconds % 1000).toString().padStart(3, "0");
-                return "+00:00:" + seconds.toString().padStart(2, "0") + "." + millis;
+            function formatLocalTime(date = new Date()) {
+                const milliseconds = String(date.getMilliseconds()).padStart(3, "0");
+                return clockFormatter.format(date) + "." + milliseconds;
             }
+
+            function updateLocalClock() {
+                liveClock.textContent = clockFormatter.format(new Date());
+            }
+
+            const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+            localZone.textContent = timezone ? timezone.replace(/_/g, " ") : "LOCAL TIME";
+            updateLocalClock();
+            const clockInterval = window.setInterval(updateLocalClock, 1000);
+
+            const lineInterval = 155;
+            const firstLineDelay = 180;
 
             function addLog(step, index) {
                 const row = document.createElement("div");
@@ -305,7 +339,7 @@
 
                 const time = document.createElement("span");
                 time.className = "log-time";
-                time.textContent = formatElapsed(performance.now() - startTime);
+                time.textContent = formatLocalTime();
 
                 const source = document.createElement("span");
                 source.className = "log-source";
@@ -339,11 +373,12 @@
                 window.setTimeout(() => addLog(step, index), firstLineDelay + index * lineInterval);
             });
 
-            const sequenceEnd = firstLineDelay + (steps.length - 1) * lineInterval + 1450;
+            const sequenceEnd = firstLineDelay + (steps.length - 1) * lineInterval + 950;
 
             window.setTimeout(() => {
                 screen.classList.add("is-leaving");
                 document.body.classList.add("is-finished");
+                window.clearInterval(clockInterval);
                 window.setTimeout(() => screen.remove(), 1050);
             }, sequenceEnd);
         })();

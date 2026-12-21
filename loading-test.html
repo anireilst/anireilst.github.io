@@ -210,6 +210,13 @@
             .log-row { grid-template-columns: 64px minmax(0, 1fr) 42px; }
             .log-source, .top-meta .meta-detail { display: none; }
         }
+        @media (max-height: 720px) {
+            .topbar, .bottombar { min-height: 56px; }
+            .boot-content { padding: 12px 0; }
+            h1 { margin-bottom: 18px; font-size: clamp(27px, 4vw, 42px); }
+            .log-row { min-height: 40px; }
+        }
+
         @media (max-height: 650px) {
             .topbar, .bottombar { min-height: 52px; }
             .boot-content { padding: 12px 0; }

@@ -3297,10 +3297,11 @@ const API_BASE = window.location.hostname === 'localhost'
         }
 
         let loaderHasFinished = false;
+        let siteSessionRestoreFinished = false;
         let googleAuthInitializationStarted = false;
 
         function maybeInitializeGoogleAuth() {
-            if (!loaderHasFinished || currentSiteUser || googleAuthInitializationStarted) return;
+            if (!loaderHasFinished || !siteSessionRestoreFinished || currentSiteUser || googleAuthInitializationStarted) return;
             googleAuthInitializationStarted = true;
             initGoogleAuth().catch(error => {
                 googleAuthInitializationStarted = false;
@@ -3324,11 +3325,13 @@ const API_BASE = window.location.hostname === 'localhost'
 
             restoreSiteSession()
                 .then(() => {
+                    siteSessionRestoreFinished = true;
                     updateWinterAdminUI();
                     updateUserUI();
                     maybeInitializeGoogleAuth();
                 })
                 .catch(error => {
+                    siteSessionRestoreFinished = true;
                     console.error('Ошибка восстановления сессии:', error);
                     setGoogleLoggedOutUI();
                     maybeInitializeGoogleAuth();

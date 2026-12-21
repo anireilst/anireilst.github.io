@@ -90,36 +90,249 @@
             100% { transform: translateY(105vh) translateX(-100px) scale(0.3); opacity: 0; }
         }
 
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 8%;
-            background: rgba(13, 14, 21, 0.85);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        .site-header {
             position: sticky;
             top: 0;
-            z-index: 100;
+            z-index: 1000;
+            display: grid;
+            grid-template-columns: minmax(165px, 1fr) auto minmax(190px, 1fr);
+            align-items: center;
+            gap: clamp(12px, 1.8vw, 26px);
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px clamp(20px, 4.2vw, 64px);
+            border-bottom: 1px solid rgba(186, 198, 229, .10);
+            background: linear-gradient(180deg, rgba(17, 19, 31, .88), rgba(13, 14, 21, .78));
+            box-shadow: 0 10px 34px rgba(0, 0, 0, .13);
+            backdrop-filter: blur(22px) saturate(145%);
+            -webkit-backdrop-filter: blur(22px) saturate(145%);
+            isolation: isolate;
+        }
+        .site-header::after {
+            position: absolute;
+            right: 5%;
+            bottom: -1px;
+            left: 5%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(147, 197, 253, .20), rgba(192, 132, 252, .18), transparent);
+            content: "";
+            pointer-events: none;
         }
 
-        .logo-block { display: flex; align-items: center; gap: 10px; }
+        .logo-block {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            min-width: 0;
+            justify-self: start;
+            text-decoration: none;
+        }
         .avatar-logo {
-            width: 35px;
-            height: 35px;
-            border-radius: 50%;
-            border: 2px solid #60a5fa;
-            box-shadow: 0 0 10px rgba(96, 165, 250, 0.5);
+            display: block;
+            width: 40px;
+            height: 40px;
+            flex: 0 0 40px;
+            box-sizing: border-box;
+            border: 1px solid rgba(191, 219, 254, .35);
+            border-radius: 14px;
+            object-fit: cover;
+            box-shadow: 0 5px 18px rgba(96, 165, 250, .17), inset 0 1px 0 rgba(255,255,255,.12);
         }
-
+        .brand-copy { display: grid; min-width: 0; gap: 3px; }
         .logo {
-            font-size: 1.4rem;
-            font-weight: 700;
-            letter-spacing: 1px;
-            background: linear-gradient(45deg, #60a5fa, var(--neon-color));
-            background-clip: border-box;
+            color: #f8fafc;
+            font-size: 1.24rem;
+            font-weight: 800;
+            letter-spacing: .035em;
+            line-height: 1;
+            background: linear-gradient(100deg, #e0f2fe 0%, #c4b5fd 92%);
+            background-clip: text;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+        }
+        .brand-caption {
+            overflow: hidden;
+            color: #78869e;
+            font-size: 8px;
+            font-weight: 750;
+            letter-spacing: .15em;
+            line-height: 1.2;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            justify-self: center;
+            gap: 3px;
+            min-width: 0;
+            padding: 5px;
+            border: 1px solid rgba(148, 163, 184, .14);
+            border-radius: 17px;
+            background: linear-gradient(135deg, rgba(24, 30, 47, .78), rgba(19, 21, 34, .72));
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .055), 0 8px 24px rgba(0, 0, 0, .12);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .nav-link {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 39px;
+            padding: 0 13px;
+            border: 1px solid transparent;
+            border-radius: 12px;
+            background: transparent;
+            color: #9ba8bd;
+            font-size: .84rem;
+            font-weight: 650;
+            letter-spacing: .005em;
+            white-space: nowrap;
+            cursor: pointer;
+            box-shadow: none;
+            text-shadow: none;
+            transform: translateY(0);
+            -webkit-tap-highlight-color: transparent;
+            transition: color .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+        }
+        .nav-link:hover:not(.active) {
+            border-color: rgba(165, 180, 252, .10);
+            background: rgba(148, 163, 184, .075);
+            color: #edf3ff;
+            transform: translateY(-1px);
+        }
+        .nav-link.active {
+            border-color: rgba(165, 180, 252, .22);
+            background: linear-gradient(135deg, rgba(96, 165, 250, .19), rgba(167, 139, 250, .17));
+            color: #f7f8ff;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .09), 0 4px 14px rgba(0, 0, 0, .12);
+            animation: none !important;
+        }
+        .nav-link.active::after {
+            position: absolute;
+            right: 50%;
+            bottom: 4px;
+            width: 15px;
+            height: 2px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #93c5fd, #c4b5fd);
+            box-shadow: 0 0 9px rgba(165, 180, 252, .45);
+            content: "";
+            transform: translateX(50%);
+        }
+        .nav-link:focus:not(:focus-visible) { outline: none; }
+        .nav-link:focus-visible,
+        .site-user-profile-button:focus-visible,
+        .header-logout-button:focus-visible {
+            outline: 2px solid rgba(147, 197, 253, .78);
+            outline-offset: 3px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            justify-self: end;
+            gap: 11px;
+            min-width: 0;
+        }
+        .header-auth {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            min-width: 0;
+            margin: 0;
+        }
+        #google-auth-container { display: flex; align-items: center; min-width: 0; }
+        .site-user-profile-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 40px;
+            max-width: 150px;
+            padding: 4px 11px 4px 5px;
+            border: 1px solid rgba(148, 163, 184, .16);
+            border-radius: 13px;
+            background: rgba(255, 255, 255, .045);
+            color: #f3f6ff;
+            font-size: .82rem;
+            font-weight: 650;
+            cursor: pointer;
+            transition: background .2s ease, border-color .2s ease;
+        }
+        .site-user-profile-button:hover {
+            border-color: rgba(165, 180, 252, .28);
+            background: rgba(255, 255, 255, .075);
+        }
+        .site-user-profile-button img {
+            display: block;
+            width: 30px;
+            height: 30px;
+            flex: 0 0 30px;
+            border: 1px solid rgba(255, 255, 255, .16);
+            border-radius: 10px;
+            object-fit: cover;
+        }
+        .site-user-profile-button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .header-logout-button {
+            min-height: 36px;
+            padding: 0 10px;
+            border: 1px solid rgba(248, 113, 113, .18);
+            border-radius: 11px;
+            background: rgba(248, 113, 113, .075);
+            color: #fca5a5;
+            font-size: .75rem;
+            font-weight: 650;
+            cursor: pointer;
+            transition: background .2s ease, border-color .2s ease;
+        }
+        .header-logout-button:hover {
+            border-color: rgba(248, 113, 113, .35);
+            background: rgba(248, 113, 113, .13);
+        }
+
+        @media (max-width: 1180px) {
+            .site-header {
+                grid-template-columns: minmax(0, 1fr) auto;
+                grid-template-areas: "brand actions" "navigation navigation";
+                row-gap: 10px;
+                padding-top: 10px;
+                padding-bottom: 10px;
+            }
+            .logo-block { grid-area: brand; }
+            .nav-links { grid-area: navigation; }
+            .header-actions { grid-area: actions; }
+        }
+        @media (max-width: 768px) {
+            .site-header { gap: 9px; padding: 9px 14px 11px; }
+            .avatar-logo { width: 37px; height: 37px; flex-basis: 37px; }
+            .brand-caption { display: none; }
+            .nav-links {
+                width: 100%;
+                max-width: 100%;
+                box-sizing: border-box;
+                justify-content: flex-start;
+                gap: 3px;
+                overflow-x: auto;
+                padding: 4px;
+                border-radius: 14px;
+                scrollbar-width: none;
+            }
+            .nav-links::-webkit-scrollbar { display: none; }
+            .nav-link { min-height: 37px; padding: 0 12px; font-size: .79rem; }
+            .header-actions { flex-direction: row-reverse; gap: 7px; }
+            .site-user-profile-button { min-height: 38px; padding: 3px 8px 3px 4px; }
+            .site-user-profile-button img { width: 29px; height: 29px; flex-basis: 29px; }
+        }
+        @media (max-width: 420px) {
+            .site-header { padding-right: 11px; padding-left: 11px; }
+            .header-actions { gap: 5px; }
+            .site-user-profile-button span { display: none; }
+            .site-user-profile-button { width: 37px; justify-content: center; padding: 3px; }
+            .site-user-profile-button img { width: 28px; height: 28px; flex-basis: 28px; }
+            .header-logout-button { min-height: 32px; padding: 0 7px; font-size: 9px; }
         }
 
         .fade-in-element {
@@ -135,27 +348,6 @@
             opacity: 1;
             transform: translateY(0);
             filter: blur(0);
-        }
-
-        .nav-container { display: flex; align-items: center; gap: 30px; }
-        .nav-links { display: flex; gap: 25px; align-items: center; }
-
-        .nav-link {
-            background: none;
-            border: none;
-            color: #94a3b8;
-            font-size: 0.95rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: color 0.3s ease;
-            padding: 5px 0;
-            position: relative;
-        }
-
-        .nav-link:hover, .nav-link.active { color: #60a5fa; }
-        .nav-link.active::after {
-            content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 2px;
-            background: linear-gradient(90deg, #60a5fa, var(--neon-color)); border-radius: 2px;
         }
 
         main { flex: 1; display: flex; justify-content: center; align-items: center; padding: 40px 8%; }
@@ -248,9 +440,6 @@
         @keyframes sectionAppear { to { opacity: 1; transform: translateY(0); } }
 
         @media (max-width: 768px) {
-            header { flex-direction: column; gap: 15px; padding: 15px 20px; }
-            .nav-container { flex-direction: column; gap: 15px; width: 100%; }
-            .nav-links { gap: 20px; flex-wrap: wrap; justify-content: center; }
             main { padding: 30px 20px; }
             .grid-2col { grid-template-columns: 1fr; gap: 35px; text-align: center; }
             .hero-text h1 { font-size: 2.3rem; }
@@ -311,33 +500,6 @@
             transform: translateZ(12px);
         }
 
-        .nav-link, #music-btn {
-            position: relative;
-            overflow: hidden;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
-        }
-
-        .nav-link:hover, #music-btn:hover {
-            border-color: var(--neon-color) !important;
-            box-shadow: 0 0 15px var(--neon-color), 0 0 30px var(--neon-glow) !important;
-            text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
-            transform: translateY(-3px);
-        }
-
-        .nav-link.active {
-            animation: buttonNeonBreathe 2.5s infinite alternate ease-in-out;
-        }
-
-        @keyframes buttonNeonBreathe {
-            0% {
-                box-shadow: 0 0 6px var(--neon-glow), inset 0 0 3px var(--neon-glow);
-                border-color: var(--neon-color);
-            }
-            100% {
-                box-shadow: 0 0 16px var(--neon-color), inset 0 0 6px var(--neon-glow);
-                border-color: rgba(255, 255, 255, 0.8);
-            }
-        }
 
         .community-btn {
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
@@ -961,90 +1123,313 @@
         }
         .achievement-toast.show { bottom: 20px; }
 
-        /* Кастомный дизайн улучшенного меню музыки */
-        .music-search-input {
-            width: calc(100% - 24px);
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 8px;
-            padding: 8px 12px;
-            color: #fff;
-            font-size: 0.85rem;
-            margin: 10px 12px;
-            box-sizing: border-box;
-            outline: none;
-            transition: all 0.3s ease;
-        }
-        .music-search-input:focus {
-            border-color: var(--neon-color);
-            box-shadow: 0 0 10px var(--neon-glow);
-            background: rgba(255, 255, 255, 0.07);
-        }
-        .tracks-list-container {
-            max-height: 180px;
-            overflow-y: auto;
-        }
-        .player-controls-box {
-            background: rgba(0, 0, 0, 0.2);
-            padding: 10px 14px;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-        }
-        .progress-bar-container {
-            width: 100%;
-            height: 4px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 2px;
-            cursor: pointer;
+        /* Музыкальный плеер: мягкое стекло, выразительная обложка и понятные органы управления */
+        .player-container {
             position: relative;
-            margin-bottom: 8px;
+            display: inline-flex;
+            align-items: center;
+            z-index: 110;
         }
-        .progress-bar-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #60a5fa, var(--neon-color));
-            width: 0%;
-            border-radius: 2px;
-        }
-        .volume-box {
+        .music-trigger {
             display: flex;
             align-items: center;
-            gap: 8px;
-            font-size: 0.75rem;
-            color: #94a3b8;
+            gap: 10px;
+            min-width: 148px;
+            min-height: 46px;
+            padding: 6px 12px 6px 7px;
+            border: 1px solid rgba(147,197,253,.18);
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(22,31,51,.88), rgba(29,24,47,.82));
+            color: #f3f7ff;
+            text-align: left;
+            cursor: pointer;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 8px 24px rgba(0,0,0,.14);
+            transition: border-color .22s ease, background .22s ease, box-shadow .22s ease, transform .22s ease;
+            -webkit-tap-highlight-color: transparent;
         }
-        .volume-slider {
-            flex: 1;
-            -webkit-appearance: none; 
-            appearance: s;
-            height: 4px;
-            border-radius: 2px;
-            background: rgba(255, 255, 255, 0.1);
+        .music-trigger:hover,
+        .music-trigger[aria-expanded="true"] {
+            border-color: rgba(165,180,252,.42);
+            background: linear-gradient(135deg, rgba(30,43,68,.94), rgba(42,32,64,.90));
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.09), 0 10px 28px rgba(0,0,0,.22), 0 0 22px rgba(129,140,248,.08);
+            transform: translateY(-1px);
+        }
+        .music-trigger:focus-visible,
+        .music-play-button:focus-visible,
+        .music-mute-button:focus-visible,
+        .music-stop-button:focus-visible {
+            outline: 2px solid rgba(165,180,252,.82);
+            outline-offset: 3px;
+        }
+        .music-trigger-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            width: 33px;
+            height: 33px;
+            flex: 0 0 33px;
+            border: 1px solid rgba(165,180,252,.22);
+            border-radius: 12px;
+            background: linear-gradient(145deg, rgba(96,165,250,.22), rgba(167,139,250,.20));
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.10);
+        }
+        .music-trigger-icon span {
+            width: 2px;
+            height: 6px;
+            border-radius: 5px;
+            background: #dbeafe;
+            opacity: .9;
+            transform-origin: center;
+        }
+        .music-trigger-icon span:nth-child(2) { height: 12px; }
+        .music-trigger-icon span:nth-child(3) { height: 8px; }
+        .player-container.is-playing .music-trigger-icon span {
+            animation: musicEqualizer .75s ease-in-out infinite alternate;
+        }
+        .player-container.is-playing .music-trigger-icon span:nth-child(2) { animation-delay: -.42s; }
+        .player-container.is-playing .music-trigger-icon span:nth-child(3) { animation-delay: -.2s; }
+        @keyframes musicEqualizer {
+            from { transform: scaleY(.42); opacity: .58; }
+            to { transform: scaleY(1.18); opacity: 1; }
+        }
+        .music-trigger-copy { display: grid; min-width: 0; gap: 3px; }
+        .music-trigger-copy strong { color: #f7f9ff; font-size: 12px; font-weight: 750; line-height: 1.1; }
+        .music-trigger-copy small { color: #9baac3; font-size: 10px; line-height: 1.1; white-space: nowrap; }
+        .music-trigger-chevron {
+            margin-left: auto;
+            color: #91a2bd;
+            font-size: 16px;
+            line-height: 1;
+            transition: transform .22s ease, color .22s ease;
+        }
+        .music-trigger[aria-expanded="true"] .music-trigger-chevron {
+            color: #dbeafe;
+            transform: rotate(180deg);
+        }
+        .music-player-menu {
+            box-sizing: border-box;
+            position: absolute;
+            top: calc(100% + 12px);
+            right: 0;
+            z-index: 1200;
+            width: min(360px, calc(100vw - 28px));
+            padding: 17px;
+            border: 1px solid rgba(165,180,252,.22);
+            border-radius: 23px;
+            background:
+                radial-gradient(circle at 8% 0%, rgba(96,165,250,.13), transparent 42%),
+                radial-gradient(circle at 100% 100%, rgba(167,139,250,.12), transparent 38%),
+                linear-gradient(145deg, rgba(13,21,37,.97), rgba(20,19,36,.97));
+            box-shadow: 0 24px 64px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.08);
+            backdrop-filter: blur(24px) saturate(145%);
+            -webkit-backdrop-filter: blur(24px) saturate(145%);
+            transform-origin: top right;
+            animation: musicPanelIn .22s cubic-bezier(.2,.8,.2,1) both;
+        }
+        @keyframes musicPanelIn {
+            from { opacity: 0; transform: translateY(-6px) scale(.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .music-panel-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 0 1px 14px;
+        }
+        .music-panel-heading > div { display: grid; gap: 4px; }
+        .music-panel-kicker {
+            color: #8fa9d0;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: .15em;
+        }
+        .music-panel-heading strong { color: #e9efff; font-size: 12px; font-weight: 650; }
+        .music-live-state {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 8px;
+            border: 1px solid rgba(148,163,184,.16);
+            border-radius: 999px;
+            background: rgba(255,255,255,.035);
+            color: #93a4bd;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: .08em;
+            white-space: nowrap;
+        }
+        .music-live-state::before {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #718096;
+            content: "";
+        }
+        .music-live-state.is-playing {
+            border-color: rgba(134,239,172,.20);
+            color: #b8f2d0;
+            background: rgba(34,197,94,.07);
+        }
+        .music-live-state.is-playing::before {
+            background: #86efac;
+            box-shadow: 0 0 9px rgba(134,239,172,.7);
+        }
+        .music-track-row {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            min-width: 0;
+            padding: 11px;
+            border: 1px solid rgba(255,255,255,.065);
+            border-radius: 18px;
+            background: linear-gradient(110deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
+        }
+        .music-track-art {
+            width: 62px;
+            height: 62px;
+            flex: 0 0 62px;
+            overflow: hidden;
+            border: 1px solid rgba(191,219,254,.24);
+            border-radius: 16px;
+            background: linear-gradient(145deg, rgba(96,165,250,.25), rgba(167,139,250,.20));
+            box-shadow: 0 8px 24px rgba(0,0,0,.24), 0 0 18px rgba(129,140,248,.10);
+        }
+        .music-track-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .music-track-copy { display: grid; min-width: 0; flex: 1; gap: 5px; }
+        .music-track-copy strong { overflow: hidden; color: #f8fbff; font-size: 15px; font-weight: 760; text-overflow: ellipsis; white-space: nowrap; }
+        .music-track-copy > span { color: #a1afc5; font-size: 11px; }
+        .music-track-meta { color: #7186a7; font-size: 9px; font-weight: 750; letter-spacing: .12em; }
+        .music-play-button {
+            display: grid;
+            width: 43px;
+            height: 43px;
+            flex: 0 0 43px;
+            place-items: center;
+            border: 1px solid rgba(191,219,254,.30);
+            border-radius: 15px;
+            background: linear-gradient(145deg, rgba(96,165,250,.26), rgba(167,139,250,.24));
+            color: #f4f7ff;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(96,165,250,.12);
+            transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+        }
+        .music-play-button:hover {
+            background: linear-gradient(145deg, rgba(96,165,250,.38), rgba(167,139,250,.34));
+            box-shadow: 0 8px 22px rgba(96,165,250,.2);
+            transform: translateY(-1px) scale(1.03);
+        }
+        .player-controls-box { padding: 17px 2px 1px; }
+        .music-progress-slider,
+        .music-volume-slider {
+            display: block;
+            width: 100%;
+            margin: 0;
+            -webkit-appearance: none;
+            appearance: none;
+            border: 0;
+            border-radius: 999px;
             outline: none;
             cursor: pointer;
+            background: linear-gradient(to right, #93c5fd 0%, #a5b4fc var(--range-progress, 0%), rgba(255,255,255,.14) var(--range-progress, 0%), rgba(255,255,255,.14) 100%);
         }
-        .volume-slider::-webkit-slider-thumb {
+        .music-progress-slider { height: 5px; }
+        .music-volume-slider { height: 4px; }
+        .music-progress-slider::-webkit-slider-thumb,
+        .music-volume-slider::-webkit-slider-thumb {
+            width: 12px;
+            height: 12px;
             -webkit-appearance: none;
-            width: 10px;
-            height: 10px;
+            appearance: none;
+            border: 2px solid #eaf2ff;
             border-radius: 50%;
-            background: var(--neon-color);
-            box-shadow: 0 0 6px var(--neon-color);
+            background: #9dbdff;
+            box-shadow: 0 0 0 3px rgba(147,197,253,.12), 0 0 10px rgba(147,197,253,.55);
+        }
+        .music-progress-slider::-moz-range-thumb,
+        .music-volume-slider::-moz-range-thumb {
+            width: 9px;
+            height: 9px;
+            border: 2px solid #eaf2ff;
+            border-radius: 50%;
+            background: #9dbdff;
+            box-shadow: 0 0 0 3px rgba(147,197,253,.12), 0 0 10px rgba(147,197,253,.55);
+        }
+        .music-progress-slider:focus-visible,
+        .music-volume-slider:focus-visible {
+            outline: 2px solid rgba(165,180,252,.7);
+            outline-offset: 5px;
+        }
+        .music-time-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 9px;
+            color: #7f91ad;
+            font-size: 10px;
+            font-variant-numeric: tabular-nums;
+        }
+        .music-volume-row {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-top: 15px;
+            padding-top: 13px;
+            border-top: 1px solid rgba(255,255,255,.07);
+        }
+        .music-mute-button {
+            display: grid;
+            width: 30px;
+            height: 30px;
+            flex: 0 0 30px;
+            place-items: center;
+            border: 1px solid rgba(255,255,255,.09);
+            border-radius: 10px;
+            background: rgba(255,255,255,.045);
+            color: #c8d5ea;
+            font-size: 13px;
             cursor: pointer;
+            transition: background .2s ease, color .2s ease;
         }
-        .yandex-music-btn {
-            display: block;
-            text-align: center;
-            background: linear-gradient(135deg, #ffcc00 0%, #ff9900 100%);
-            color: #000 !important;
-            font-weight: 700;
-            font-size: 0.8rem;
-            text-decoration: none;
-            padding: 8px;
-            margin: 8px 12px;
-            border-radius: 6px;
-            transition: transform 0.2s;
+        .music-mute-button:hover { background: rgba(147,197,253,.12); color: #fff; }
+        .music-volume-box { display: grid; min-width: 0; flex: 1; gap: 8px; }
+        .music-volume-heading { display: flex; justify-content: space-between; color: #8193af; font-size: 9px; font-weight: 750; letter-spacing: .1em; }
+        .music-volume-heading strong { color: #cbd8ed; font-size: 10px; font-weight: 700; letter-spacing: 0; }
+        .music-stop-button {
+            min-height: 30px;
+            padding: 0 9px;
+            border: 1px solid rgba(255,255,255,.09);
+            border-radius: 10px;
+            background: rgba(255,255,255,.045);
+            color: #9eacc2;
+            font-size: 10px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background .2s ease, color .2s ease, border-color .2s ease;
         }
-        .yandex-music-btn:hover {
-            transform: scale(1.02);
+        .music-stop-button:hover { border-color: rgba(255,255,255,.16); background: rgba(255,255,255,.09); color: #fff; }
+        @media (max-width: 768px) {
+            .music-player-menu {
+                left: auto;
+                right: 0;
+                width: min(360px, calc(100vw - 24px));
+                transform-origin: top right;
+                animation-name: musicPanelIn;
+            }
+        }
+        @media (max-width: 380px) {
+            .music-player-menu { padding: 14px; }
+            .music-track-art { width: 54px; height: 54px; flex-basis: 54px; }
+            .music-track-row { gap: 10px; padding: 9px; }
+            .music-stop-button { padding-inline: 7px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .music-trigger, .music-trigger-chevron, .music-play-button, .music-mute-button, .music-stop-button { transition: none; }
+            .player-container.is-playing .music-trigger-icon span { animation: none; }
+            .music-player-menu { animation: none; }
+            .music-play-button:hover { transform: none; }
         }
 
         .period-btn {
@@ -1302,11 +1687,6 @@
     
 
 <style id="anireil-projects-styles">
-    .projects-shell { width: 100%; max-width: 1100px; margin: 0 auto; }
-    .projects-intro { max-width: 760px; margin: 0 auto 30px; text-align: center; }
-    .projects-kicker { display: inline-flex; align-items: center; margin-bottom: 12px; color: #c7aaff; font-size: 11px; font-weight: 800; letter-spacing: .18em; }
-    .projects-title { margin: 0 0 14px; }
-    .projects-intro .projects-description { max-width: 670px; margin: 0 auto; color: #bcb6ca; font-size: 15px; line-height: 1.65; }
     .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: min(100%, 850px); margin: 0 auto; align-items: stretch; }
 
     /* Compact horizontal cards matching the Contacts section. */
@@ -1322,6 +1702,7 @@
     .project-card-commands { --project-accent: 184, 135, 255; }
     .project-card-rules { --project-accent: 114, 137, 218; }
     .project-card-minecraft { --project-accent: 98, 217, 135; }
+    .project-card-android { --project-accent: 96, 165, 250; }
     .project-card-games { --project-accent: 235, 150, 165; grid-column: 1 / -1; width: calc(50% - 6px); justify-self: center; }
 
     .project-mark {
@@ -1347,7 +1728,7 @@
     .project-status-available, .project-status-planned { background: #b887ff20; color: #d8bfff; }
     .project-arrow { flex: 0 0 auto; margin-left: 2px; color: #bcb3cd; font-size: 19px; line-height: 1; }
     .project-card-static { cursor: default; opacity: .82; }
-
+    .about-projects-grid { width: min(100%, 920px); }
 
     @media (max-width: 700px) {
         .projects-grid { grid-template-columns: 1fr; gap: 10px; }
@@ -1454,30 +1835,8 @@
         .about-section-heading { max-width: 760px; margin: 0 auto; text-align: center; }
         .about-section-heading h2 { margin: 0 0 12px; font-size: clamp(1.7rem, 3vw, 2.35rem); background: linear-gradient(45deg, #60a5fa, var(--neon-color)); -webkit-background-clip: text; background-clip: text; color: transparent; }
         .about-section-heading p { margin: 0; color: #94a3b8; line-height: 1.65; }
-        .about-products-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
-        .about-product-card {
-            min-width: 0; min-height: 235px; display: flex; flex-direction: column; align-items: flex-start;
-            padding: 22px; border-radius: 19px; background: rgba(26,27,41,.50);
-            border: 1px solid rgba(255,255,255,.055); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-            box-shadow: 0 16px 34px rgba(0,0,0,.20); transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
-        }
-        .about-product-card:hover { transform: translateY(-4px); border-color: var(--neon-color); box-shadow: 0 18px 38px var(--neon-glow); }
-        :is(.winter-mode, html.winter-mode-preload) .about-product-card { border-color: rgba(147,197,253,.13); box-shadow: 0 18px 40px rgba(5,18,35,.23); }
-        .about-product-top { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 18px; }
-        .about-product-mark {
-            width: 43px; height: 43px; flex: 0 0 auto; display: grid; place-items: center;
-            border-radius: 13px; background: linear-gradient(140deg,rgba(96,165,250,.16),rgba(192,132,252,.18));
-            border: 1px solid rgba(255,255,255,.09); color: #f5f3fa; font-size: .78rem; font-weight: 800; letter-spacing: .04em;
-        }
-        .about-product-status { display: inline-flex; align-items: center; min-height: 25px; padding: 5px 9px; border-radius: 999px; font-size: .68rem; font-weight: 800; white-space: nowrap; }
-        .about-product-status.is-active { background: rgba(88,101,242,.14); color: #a9d1ff; }
-        .about-product-status.is-available { background: rgba(34,197,94,.12); color: #86efac; }
-        .about-product-status.is-developing { background: rgba(96,165,250,.12); color: #bfdbfe; }
-        .about-product-status.is-planned { background: rgba(192,132,252,.12); color: #d8bfff; }
-        .about-product-card h3 { margin: 0 0 9px; color: #f8fafc; font-size: 1.08rem; }
-        .about-product-card p { margin: 0; color: #94a3b8; font-size: .9rem; line-height: 1.65; }
-        .about-product-link { display: inline-block; margin-top: auto; padding-top: 17px; color: var(--neon-color); font-size: .84rem; font-weight: 700; text-decoration: none; }
-        .about-product-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+        .about-projects-grid { margin-inline: auto; }
+        .project-status-developing { background: rgba(96,165,250,.13); color: #bfdbfe; }
         .about-status-note { margin: -4px 0 0; text-align: center; color: #64748b; font-size: .8rem; line-height: 1.6; }
         .about-principles-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
         .about-principle-card { padding: 23px; border-radius: 18px; background: rgba(26,27,41,.42); border: 1px solid rgba(255,255,255,.055); backdrop-filter: blur(8px); }
@@ -1486,18 +1845,16 @@
         :is(.winter-mode, html.winter-mode-preload) .about-principle-card { border-color: rgba(147,197,253,.13); }
         @media (max-width: 900px) {
             .about-hero-layout { grid-template-columns: 1fr; gap: 28px; }
-            .about-products-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
         }
         @media (max-width: 620px) {
             .about-section-shell { gap: 42px; }
-            .about-products-grid, .about-principles-grid { grid-template-columns: 1fr; }
-            .about-product-card { min-height: 0; }
+            .about-principles-grid { grid-template-columns: 1fr; }
             .about-action-row { align-items: stretch; }
             .about-action-primary, .about-action-secondary { width: 100%; }
         }
         @media (prefers-reduced-motion: reduce) {
-            .about-product-card, .about-action-primary, .about-action-secondary { transition: none; }
-            .about-product-card:hover, .about-action-primary:hover, .about-action-secondary:hover { transform: none; }
+            .about-action-primary, .about-action-secondary { transition: none; }
+            .about-action-primary:hover, .about-action-secondary:hover { transform: none; }
         }
     </style>
 
@@ -1709,6 +2066,10 @@
             transform: translate3d(0, 0, 0) scale(1);
             filter: blur(0);
         }
+        #anireil-loader .log-row.is-warning .log-source { color: #f4c98a; }
+        #anireil-loader .log-row.is-warning .log-message { color: #ffe7bd; }
+        #anireil-loader .log-row.is-warning .log-status { color: #fbbf24; }
+        #anireil-loader .log-row.is-warning .log-status::before { color: #fbbf24; }
         #anireil-loader .log-time, #anireil-loader .log-source, #anireil-loader .log-status {
             font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
             font-size: clamp(9px, .75vw, 11px);
@@ -1880,121 +2241,89 @@
         </div>
     </div>
 
-    <header style="display: flex; align-items: center; justify-content: space-between; padding: 10px 30px; background: rgba(20, 18, 31, 0.6); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 255, 255, 0.05); position: sticky; top: 0; z-index: 1000;">
-        
-        <div class="logo-block" style="display: flex; align-items: center; gap: 12px; margin: 0;">
-            <img src="logos/Anireil.jpg" class="avatar-logo" alt="Logo">
-            <div class="logo" style="font-weight: 700; font-size: 1.2rem; letter-spacing: 0.5px;">Anireil</div>
+    <header class="site-header">
+        <div class="logo-block">
+            <img src="logos/Anireil.jpg" class="avatar-logo" alt="" fetchpriority="high" decoding="async" data-home-critical="true">
+            <div class="brand-copy">
+                <span class="logo">Anireil</span>
+                <span class="brand-caption">COMMUNITY &amp; DIGITAL SPACE</span>
+            </div>
         </div>
-                            
-        <nav class="nav-links" style="display: flex; gap: 25px; align-items: center; margin: 0 auto;">
-            <button class="nav-link active" onclick="switchSection('home')">Главная</button>
-            <button class="nav-link" onclick="switchSection('stats')">Проекты</button>
-            <button id="analytics-nav" class="nav-link" onclick="switchSection('analytics')">Аналитика</button>
-            <button class="nav-link" onclick="switchSection('wall')">Цитаты сообщества</button>
-            <button class="nav-link" onclick="switchSection('about')">О нас</button>
-            <button class="nav-link" onclick="switchSection('contacts')">Контакты</button>            
-            <div class="player-container" style="position: relative; display: inline-block;">
-                <button id="music-btn" onclick="toggleMusicMenu()" style="
-                    background: var(--neon-glow);
-                    border: 1px solid var(--neon-color);
-                    color: #fff;
-                    padding: 8px 16px;
-                    border-radius: 8px;
-                    cursor: pointer;
-                    font-weight: 600;
-                    display: flex;
-                    align-items: center;
-                    gap: 8px;
-                    transition: all 0.3s ease;
-                ">
-                    <span>🎵</span> <span id="current-track-title">Музыка(Beta): Выкл</span>
+
+        <nav class="nav-links" aria-label="Основная навигация">
+            <button class="nav-link active" onclick="switchSection('home', this)">Главная</button>
+            <button id="analytics-nav" class="nav-link" onclick="switchSection('analytics', this)">Аналитика</button>
+            <button class="nav-link" onclick="switchSection('wall', this)">Цитаты сообщества</button>
+            <button class="nav-link" onclick="switchSection('about', this)">О нас</button>
+            <button class="nav-link" onclick="switchSection('contacts', this)">Контакты</button>
+        </nav>
+
+        <div class="header-actions">
+            <div class="player-container" id="music-player">
+                <button id="music-btn" class="music-trigger" type="button" onclick="toggleMusicMenu()" aria-expanded="false" aria-controls="music-menu" aria-label="Открыть музыкальный плеер">
+                    <span class="music-trigger-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span class="music-trigger-copy">
+                        <strong id="current-track-title">Anireil</strong>
+                        <small id="music-trigger-state">Нажмите, чтобы слушать</small>
+                    </span>
+                    <span class="music-trigger-chevron" aria-hidden="true">⌄</span>
                 </button>
 
-                <!-- УЛУЧШЕННОЕ МЕНЮ МУЗЫКИ С ПОИСКОМ -->
-                <div id="music-menu" style="
-                    display: none;
-                    position: absolute;
-                    top: 45px;
-                    right: 0;
-                    background: #13131a;
-                    border: 1px solid var(--neon-color);
-                    border-radius: 12px;
-                    width: 280px;
-                    box-shadow: 0 10px 40px rgba(0,0,0,0.8);
-                    z-index: 1000;
-                    overflow: hidden;
-                    backdrop-filter: blur(10px);
-                ">
-                    <div style="padding: 12px 12px 2px 12px; font-size: 0.75rem; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px;">
-                        Поиск атмосферы:
-                    </div>
-                    
-                    <input type="text" id="music-search" class="music-search-input" placeholder="Введите название песни..." oninput="filterTracks()">
-                    
-                    <div class="tracks-list-container" id="tracks-list">
-                        <div class="track-item" data-title="пачка сигарет кино" onclick="selectTrack('Пачка Сигарет', 'music/pachka_sigoret.m4a')" style="padding: 10px 15px; color: #cbd5e1; font-size: 0.85rem; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='var(--neon-glow)'; this.style.color='#fff'" onmouseout="this.style.background='transparent'; this.style.color='#cbd5e1'">
-                            🚬 Кино — Пачка сигарет
+                <div id="music-menu" class="music-player-menu" style="display:none;" role="region" aria-label="Музыкальный плеер">
+                    <div class="music-panel-heading">
+                        <div>
+                            <span class="music-panel-kicker">ANIREIL SOUND</span>
+                            <strong>Музыка для атмосферы</strong>
                         </div>
-                        <div class="track-item" data-title="anime lo-fi аниме лоу фай" onclick="selectTrack('Anime Lo-Fi', 'tracks/lofi.mp3')" style="padding: 10px 15px; color: #cbd5e1; font-size: 0.85rem; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='var(--neon-glow)'; this.style.color='#fff'" onmouseout="this.style.background='transparent'; this.style.color='#cbd5e1'">
-                            🌆 Расслабляющий Anime Lo-Fi
-                        </div>
-                        <div class="track-item" data-title="night vibe ночной дождь эмбиент" onclick="selectTrack('Night Vibe', 'tracks/night.mp3')" style="padding: 10px 15px; color: #cbd5e1; font-size: 0.85rem; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='var(--neon-glow)'; this.style.color='#fff'" onmouseout="this.style.background='transparent'; this.style.color='#cbd5e1'">
-                            🌧️ Ночной дождь & Эмбиент
-                        </div>
+                        <span id="music-live-state" class="music-live-state">ГОТОВО</span>
                     </div>
 
-                    <!-- Динамическая кнопка Яндекс Музыки (появляется при поиске) -->
-                    <a id="yandex-music-fallback" href="https://music.yandex.ru" target="_blank" class="yandex-music-btn" style="display: none;" rel="noopener noreferrer">
-                        🔍 Найти в Яндекс Музыка
-                    </a>
-                    
-                    <!-- Панель управления (Комфорт-фичи) -->
+                    <div class="music-track-row">
+                        <div class="music-track-art">
+                            <img src="logos/Anireil.jpg" alt="Обложка Anireil" loading="lazy">
+                        </div>
+                        <div class="music-track-copy">
+                            <strong>Anireil</strong>
+                            <span>Музыкальная композиция</span>
+                            <small class="music-track-meta">ANIREIL · MUSIC</small>
+                        </div>
+                        <button id="music-track-play" class="music-play-button" type="button" onclick="toggleAnireilTrack()" aria-label="Воспроизвести Anireil" title="Воспроизвести">▶</button>
+                    </div>
+
                     <div class="player-controls-box">
-                        <div class="progress-bar-container" onclick="seekAudio(event)">
-                            <div class="progress-bar-fill" id="track-progress"></div>
+                        <input type="range" class="music-progress-slider" id="music-progress" min="0" max="1000" step="1" value="0" aria-label="Позиция воспроизведения" aria-valuetext="0:00 из --:--" oninput="seekAudio(this.value)">
+                        <div class="music-time-row">
+                            <span id="music-current-time">0:00</span>
+                            <span id="music-duration">--:--</span>
                         </div>
-                        <div class="volume-box">
-                            <span>🔈</span>
-                            <input type="range" class="volume-slider" min="0" max="1" step="0.05" value="0.7" id="volume-control" oninput="changeVolume(this.value)">
-                            <span>🔊</span>
+                        <div class="music-volume-row">
+                            <button id="music-mute-button" class="music-mute-button" type="button" onclick="toggleMusicMute()" aria-label="Выключить звук" title="Выключить звук">◖))</button>
+                            <div class="music-volume-box">
+                                <div class="music-volume-heading">
+                                    <span>ГРОМКОСТЬ</span>
+                                    <strong id="music-volume-value">70%</strong>
+                                </div>
+                                <input type="range" class="music-volume-slider" min="0" max="1" step="0.01" value="0.7" id="volume-control" aria-label="Громкость" oninput="changeVolume(this.value)">
+                            </div>
+                            <button class="music-stop-button" type="button" onclick="stopMusic()">Сбросить</button>
                         </div>
-                    </div>
-
-                    <div onclick="stopMusic()" style="padding: 10px 15px; color: #ef4444; font-size: 0.85rem; cursor: pointer; border-top: 1px solid rgba(255,255,255,0.05); text-align: center; font-weight: 600; background: rgba(239, 68, 68, 0.02);" onmouseover="this.style.background='rgba(239, 68, 68, 0.1)'" onmouseout="this.style.background='rgba(239, 68, 68, 0.02)'">
-                        Выключить музыку
                     </div>
                 </div>
             </div>
+            <audio id="global-audio" loop preload="none"></audio>
 
-            <audio id="global-audio" loop></audio>
-        </nav>
-
-        <div id="auth-block" style="display: flex; align-items: center; margin: 0;">
-            <div id="google-auth-container"></div>
-
-            <div id="user-profile" style="display: none; align-items: center; gap: 8px;">
-                <button
-                    id="user-profile-button"
-                    class="site-user-profile-button"
-                    type="button"
-                    onclick="openMyProfile()"
-                    title="Открыть мой профиль"
-                    style="display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 6px 10px; border-radius: 9px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: 0.2s;"
-                >
-                    <img id="user-avatar" src="logos/Anireil.jpg" alt="" style="width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(255,255,255,0.18);">
-                    <span id="user-name">Профиль</span>
-                </button>
-
-                <button
-                    type="button"
-                    onclick="logoutGoogle()"
-                    style="background: rgba(255, 75, 75, 0.15); border: 1px solid rgba(255, 75, 75, 0.3); color: #ff4b4b; padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; font-weight: 500; transition: 0.2s;"
-                >
-                    Выйти
-                </button>
+            <div id="auth-block" class="header-auth">
+                <div id="google-auth-container"></div>
+                <div id="user-profile" style="display:none; align-items:center; gap:8px;">
+                    <button id="user-profile-button" class="site-user-profile-button" type="button" onclick="openMyProfile()" title="Открыть мой профиль">
+                        <img id="user-avatar" src="logos/Anireil.jpg" alt="">
+                        <span id="user-name">Профиль</span>
+                    </button>
+                    <button class="header-logout-button" type="button" onclick="logoutGoogle()">Выйти</button>
+                </div>
             </div>
-        </div></header>
+        </div>
+    </header>
 
     <main>
         
@@ -2073,330 +2402,58 @@
                 <h3 style="font-size: 1.6rem; background: linear-gradient(45deg, #fff, #94a3b8); -webkit-background-clip: text; background-clip: s; -webkit-text-fill-color: transparent; margin: 0;">Во что мы играем?</h3>
                 <div class="games-grid">
                     <div class="game-card fade-in-element" style="--game-glow: rgba(34, 197, 94, 0.15); --game-color: #22c55e;">
-                        <span class="game-icon"><img src="logos/minecraft.jpg" alt="Minecraft" class="game-logo-img"></span>
+                        <span class="game-icon"><img src="logos/minecraft.jpg" alt="Minecraft" class="game-logo-img" loading="lazy" decoding="async"></span>
                         <p class="game-title">Minecraft</p>
                     </div>
                     <div class="game-card fade-in-element" style="--game-glow: rgba(6, 182, 212, 0.15); --game-color: #06b6d4;">
-                        <span class="game-icon"><img src="logos/genshin.jpeg" alt="Genshin Impact" class="game-logo-img"></span>
+                        <span class="game-icon"><img src="logos/genshin.jpeg" alt="Genshin Impact" class="game-logo-img" loading="lazy" decoding="async"></span>
                         <p class="game-title">Genshin Impact</p>
                     </div>
                     <div class="game-card fade-in-element" style="--game-glow: rgba(247, 223, 85, 0.15); --game-color: #f7b155;">
-                        <span class="game-icon"><img src="logos/zzz.png" alt="ZZZ" class="game-logo-img"></span>
+                        <span class="game-icon"><img src="logos/zzz.png" alt="ZZZ" class="game-logo-img" loading="lazy" decoding="async"></span>
                         <p class="game-title">ZZZ</p>
                     </div>
                     <div class="game-card fade-in-element" style="--game-glow: rgba(85, 155, 247, 0.15); --game-color: #f4f755;">
-                        <span class="game-icon"><img src="logos/geometry_dash.jpg" alt="Geometry Dash" class="game-logo-img"></span>
+                        <span class="game-icon"><img src="logos/geometry_dash.jpg" alt="Geometry Dash" class="game-logo-img" loading="lazy" decoding="async"></span>
                         <p class="game-title">Geometry Dash</p>
                     </div>
                     <div class="game-card fade-in-element" style="--game-glow: rgba(0, 0, 0, 0.15); --game-color: #ffffff;">
-                        <span class="game-icon"><img src="logos/roblox.jpg" alt="Roblox" class="game-logo-img"></span>
+                        <span class="game-icon"><img src="logos/roblox.jpg" alt="Roblox" class="game-logo-img" loading="lazy" decoding="async"></span>
                         <p class="game-title">Roblox</p>
                     </div>
                     <div class="game-card fade-in-element" style="--game-glow: rgba(0, 0, 0, 0.15); --game-color: #3c4596;">
-                        <span class="game-icon"><img src="logos/hollow_knight.png" alt="Hollow Knight" class="game-logo-img"></span>
+                        <span class="game-icon"><img src="logos/hollow_knight.png" alt="Hollow Knight" class="game-logo-img" loading="lazy" decoding="async"></span>
                         <p class="game-title">Hollow Knight</p>
                     </div>
                     <div class="game-card fade-in-element" style="--game-glow: rgba(0, 0, 0, 0.15); --game-color: #ff0000;">
-                        <span class="game-icon"><img src="logos/dota2.png" alt="Dota 2" class="game-logo-img"></span>
+                        <span class="game-icon"><img src="logos/dota2.png" alt="Dota 2" class="game-logo-img" loading="lazy" decoding="async"></span>
                         <p class="game-title">Dota 2</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="stats" class="content-section" aria-labelledby="projects-title">
-    <div class="projects-shell">
-        <div class="projects-intro">
-            <div class="projects-kicker">ANIREIL · PROJECTS</div>
-            <h2 id="projects-title" class="section-title projects-title">Проекты Anireil</h2>
-            <p class="projects-description">Anireil — это не только сообщество. Мы создаём собственные инструменты, игровые пространства и небольшие проекты, которые постепенно становятся частью одной экосистемы.</p>
-        </div>
+        
 
-        <div class="projects-grid">
-            <a class="project-card project-card-bot" href="https://t.me/Anireil_Bot" target="_blank" rel="noopener noreferrer" aria-label="Открыть Anireil Bot">
-                <span class="project-mark project-mark-bot" aria-hidden="true"><img src="logos/Anireil_Bot.png" alt=""></span>
-                <span class="project-copy">
-                    <strong class="project-name">Anireil Bot</strong>
-                    <small class="project-description">Telegram-бот сообщества: профили участников, команды, активности и инструменты для повседневного общения.</small>
-                </span>
-                <span class="project-status project-status-active">Активен</span>
-                <span class="project-arrow" aria-hidden="true">↗</span>
-            </a>
 
-            <a class="project-card project-card-commands" href="https://anireil-bot-0ygc.onrender.com/commands" target="_blank" rel="noopener noreferrer" aria-label="Открыть Anireil Commands">
-                <span class="project-mark" aria-hidden="true">AC</span>
-                <span class="project-copy">
-                    <strong class="project-name">Anireil Commands</strong>
-                    <small class="project-description">Веб-каталог команд Anireil Bot с описаниями возможностей и удобным интерфейсом для работы с командами.</small>
-                </span>
-                <span class="project-status project-status-available">Доступен</span>
-                <span class="project-arrow" aria-hidden="true">↗</span>
-            </a>
-
-            <a class="project-card project-card-rules" href="https://anireilst.github.io/Anireil-Rules/" target="_blank" rel="noopener noreferrer" aria-label="Открыть Anireil Rules">
-                <span class="project-mark" aria-hidden="true">AR</span>
-                <span class="project-copy">
-                    <strong class="project-name">Anireil Rules</strong>
-                    <small class="project-description">Официальная база правил Anireil: нормы сообщества, пояснения и условия участия.</small>
-                </span>
-                <span class="project-status project-status-available">Доступен</span>
-                <span class="project-arrow" aria-hidden="true">↗</span>
-            </a>
-
-            <a class="project-card project-card-minecraft" href="https://anireilmine.github.io/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт Anireil Minecraft">
-                <span class="project-mark" aria-hidden="true"><img src="logos/minecraft.jpg" alt=""></span>
-                <span class="project-copy">
-                    <strong class="project-name">Anireil Minecraft</strong>
-                    <small class="project-description">Идея собственного Minecraft-сервера Anireil. Сайт проекта уже существует, но сам сервер пока не запущен и остаётся в планах.</small>
-                </span>
-                <span class="project-status project-status-planned">В планах</span>
-                <span class="project-arrow" aria-hidden="true">↗</span>
-            </a>
-
-            <article class="project-card project-card-games project-card-static" aria-label="Anireil Games — проект в планах">
-                <span class="project-mark" aria-hidden="true">AG</span>
-                <span class="project-copy">
-                    <strong class="project-name">Anireil Games</strong>
-                    <small class="project-description">Будущая площадка с игровыми рекомендациями и подборками, чтобы находить интересные игры и делиться ими с сообществом.</small>
-                    <small class="project-note">Проект готовится</small>
-                </span>
-                <span class="project-status project-status-planned">В планах</span>
-            </article>
-        </div>
-    </div>
-</section>
 
         
-<section id="analytics" class="content-section">
-            <div class="analytics-shell">
-                <div class="analytics-hero">
-                    <div>
-                        <div class="analytics-kicker">🌐 PUBLIC ANALYTICS · ANIREIL</div>
-                        <h2>Центр аналитики</h2>
-                        <p>Общие показатели аудитории, активности и роста Anireil — доступны всем посетителям без регистрации.</p>
-                    </div>
-                    <div class="analytics-actions">
-                        <span id="analytics-status" class="analytics-status">● Готово</span>
-                        <button class="analytics-refresh" type="button" onclick="loadAdminAnalytics()">↻ Обновить</button>
-                    </div>
-                </div>
-
-                <div class="analytics-kpi-grid">
-                    <div class="analytics-kpi" style="--kpi-glow:rgba(96,165,250,.16)"><div class="analytics-kpi-label">Пользователей в базе</div><div id="analytics-total-users" class="analytics-kpi-value">—</div><div class="analytics-kpi-sub">все известные аккаунты</div></div>
-                    <div class="analytics-kpi" style="--kpi-glow:rgba(34,197,94,.15)"><div class="analytics-kpi-label">Сейчас в чате</div><div id="analytics-current-members" class="analytics-kpi-value">—</div><div id="analytics-telegram-count" class="analytics-kpi-sub">Telegram: —</div></div>
-                    <div class="analytics-kpi" style="--kpi-glow:rgba(168,85,247,.15)"><div class="analytics-kpi-label">Активны за 24 часа</div><div id="analytics-active-24h" class="analytics-kpi-value">—</div><div class="analytics-kpi-sub">по последней активности</div></div>
-                    <div class="analytics-kpi" style="--kpi-glow:rgba(245,158,11,.15)"><div class="analytics-kpi-label">Сообщений за 24 часа</div><div id="analytics-messages-24h" class="analytics-kpi-value">—</div><div class="analytics-kpi-sub">из журнала сообщений</div></div>
-                    <div class="analytics-kpi" style="--kpi-glow:rgba(96,165,250,.12)"><div class="analytics-kpi-label">Активны за 7 дней</div><div id="analytics-active-7d" class="analytics-kpi-value">—</div><div class="analytics-kpi-sub">уникальная аудитория</div></div>
-                    <div class="analytics-kpi" style="--kpi-glow:rgba(34,197,94,.13)"><div class="analytics-kpi-label">Новых за 30 дней</div><div id="analytics-joins-30d" class="analytics-kpi-value">—</div><div class="analytics-kpi-sub">по дате вступления</div></div>
-                    <div class="analytics-kpi" style="--kpi-glow:rgba(239,68,68,.13)"><div class="analytics-kpi-label">Ушли за 30 дней</div><div id="analytics-leaves-30d" class="analytics-kpi-value">—</div><div class="analytics-kpi-sub">по истории выхода</div></div>
-                    <div class="analytics-kpi" style="--kpi-glow:rgba(192,132,252,.16)"><div class="analytics-kpi-label">В чёрном списке</div><div id="analytics-blacklist" class="analytics-kpi-value">—</div><div class="analytics-kpi-sub">ограниченных аккаунтов</div></div>
-                </div>
-
-                <div class="analytics-grid">
-                    <div class="analytics-card">
-                        <div class="analytics-card-head"><div><h3>Активность за 7 дней</h3><span>сообщения и уникальные активные пользователи</span></div><span id="analytics-updated" class="analytics-updated">—</span></div>
-                        <div class="analytics-chart-box"><canvas id="analyticsActivityChart"></canvas></div>
-                    </div>
-                    <div class="analytics-card">
-                        <div class="analytics-card-head"><div><h3>Самые активные за 7 дней</h3><span>по журналу сообщений</span></div></div>
-                        <div id="analytics-top-users" class="analytics-list"></div>
-                    </div>
-                </div>
-
-                <div class="analytics-card" style="margin-bottom:18px">
-                    <div class="analytics-card-head"><div><h3>Рост аудитории за 30 дней</h3><span>вступления против выходов</span></div></div>
-                    <div class="analytics-chart-box"><canvas id="analyticsGrowthChart"></canvas></div>
-                </div>
-
-                <div class="analytics-bottom-grid">
-                    <div class="analytics-card">
-                        <div class="analytics-card-head"><div><h3>Популярные команды</h3><span>slash-команды за 7 дней</span></div></div>
-                        <div id="analytics-commands" class="analytics-list"></div>
-                    </div>
-                    <div class="analytics-card">
-                        <div class="analytics-card-head"><div><h3>Типы активности</h3><span>накопительные счётчики</span></div></div>
-                        <div class="analytics-chart-box" style="height:260px"><canvas id="analyticsMediaChart"></canvas></div>
-                    </div>
-                    <div class="analytics-card">
-                        <div class="analytics-card-head"><div><h3>Удержание базы</h3><span>текущая доля оставшихся</span></div></div>
-                        <div id="analytics-retention" class="analytics-retention"></div>
-                        <div class="analytics-note">Операционный показатель по текущей базе, не классический cohort-retention.</div>
-                    </div>
-                </div>
-
-                <div class="analytics-card" style="margin-top:18px">
-                    <div class="analytics-card-head"><div><h3>Топ за всё время</h3><span>по накопленному счётчику сообщений</span></div></div>
-                    <div id="analytics-lifetime-top" class="analytics-list"></div>
-                </div>
 
 
-                
-
-                <div class="analytics-note">Оперативная история сообщений хранится 7 дней; рост пользователей и накопительная статистика доступны дольше.</div>
-            </div>
-        </section>
 
 
-        <section id="wall" class="content-section">
-            <h2 class="section-title">Цитаты сообщества</h2>
-            <p style="text-align: center; color: #94a3b8; margin-top: -20px; margin-bottom: 40px;">Здесь собраны легендарные цитаты, мнения и атмосфера нашего комьюнити.</p>
-            <div class="quotes-grid">
-                <div class="quote-card fade-in-element" style="border-color: var(--neon-color);">
-                    <p class="quote-text">«Мы создаем это место не для всех, а для тех, кто ищет свой уголок среди бесконечного хаоса.»</p>
-                    <p class="quote-author">Mitsukii_Sempai <span>(Владелец Anireil)</span></p>
-                </div>
-                <div class="quote-card fade-in-element" style="border-color: #22c55e;">
-                    <p class="quote-text">«’t komt goed. Misschien niet today, maar wel een kali.»</p>
-                    <p class="quote-author">Мем-Чо <span>Цитата</span></p>
-                </div>
-                <div class="quote-card fade-in-element" style="border-color: #4a00c2;">
-                    <p class="quote-text">«Любовь переданная в письме опасна,не говоря уже о её бесполезности.»</p>
-                    <p class="quote-author">Ко Ямори <span>Цитата</span></p>
-                </div>
-            </div>
-        </section>
 
-        <section id="about" class="content-section" aria-labelledby="about-title">
-            <div class="about-section-shell">
-                <div class="about-hero-layout">
-                    <div class="hero-text about-lead fade-in-element">
-                        <div class="about-kicker">ANIREIL · COMMUNITY &amp; PROJECTS</div>
-                        <h1 id="about-title">О проекте Anireil</h1>
-                        <p>Anireil — онлайн-сообщество, объединяющее интерес к аниме, играм и общению. Вокруг сообщества развиваются собственные цифровые продукты: Telegram-бот, веб-инструменты и мобильное приложение. Они создаются как части одной экосистемы и дополняют общую площадку.</p>
-                        <div class="about-action-row">
-                            <a class="about-action-primary" href="https://t.me/Anireil_Bot" target="_blank" rel="noopener noreferrer">Открыть Anireil Bot</a>
-                            <button class="about-action-secondary" type="button" onclick="switchSection('contacts')">Официальные площадки</button>
-                        </div>
-                    </div>
+        
 
-                    <aside class="hero-card about-summary-card fade-in-element">
-                        <h3>Основные направления</h3>
-                        <ul>
-                            <li>Сообщество для общения, обсуждения аниме и игр.</li>
-                            <li>Собственные цифровые инструменты и веб-сервисы.</li>
-                            <li>Мобильные и игровые направления, которые развиваются поэтапно.</li>
-                        </ul>
-                    </aside>
-                </div>
 
-                <section class="about-block" aria-labelledby="about-products-title">
-                    <div class="about-section-heading">
-                        <div class="about-section-kicker">ANIREIL ECOSYSTEM</div>
-                        <h2 id="about-products-title">Проекты и продукты</h2>
-                        <p>В экосистему входят действующие сервисы и направления, которые ещё находятся в разработке или планировании.</p>
-                    </div>
 
-                    <div class="about-products-grid">
-                        <article class="about-product-card fade-in-element">
-                            <div class="about-product-top">
-                                <span class="about-product-mark">AB</span>
-                                <span class="about-product-status is-active">Активен</span>
-                            </div>
-                            <h3>Anireil Bot</h3>
-                            <p>Telegram-бот сообщества: профили участников, команды, активности и инструменты для повседневного общения.</p>
-                            <a class="about-product-link" href="https://t.me/Anireil_Bot" target="_blank" rel="noopener noreferrer">Открыть бота ↗</a>
-                        </article>
+        
 
-                        <article class="about-product-card fade-in-element">
-                            <div class="about-product-top">
-                                <span class="about-product-mark">AC</span>
-                                <span class="about-product-status is-available">Доступен</span>
-                            </div>
-                            <h3>Anireil Commands</h3>
-                            <p>Веб-каталог команд Anireil Bot с описаниями возможностей и интерфейсом для знакомства с командами.</p>
-                            <a class="about-product-link" href="https://anireil-bot-0ygc.onrender.com/commands" target="_blank" rel="noopener noreferrer">Открыть каталог ↗</a>
-                        </article>
 
-                        <article class="about-product-card fade-in-element">
-                            <div class="about-product-top">
-                                <span class="about-product-mark">AR</span>
-                                <span class="about-product-status is-available">Доступен</span>
-                            </div>
-                            <h3>Anireil Rules</h3>
-                            <p>Официальная база правил Anireil: нормы сообщества, пояснения и условия участия.</p>
-                            <a class="about-product-link" href="https://anireilst.github.io/Anireil-Rules/" target="_blank" rel="noopener noreferrer">Открыть базу правил ↗</a>
-                        </article>
 
-                        <article class="about-product-card fade-in-element">
-                            <div class="about-product-top">
-                                <span class="about-product-mark">AA</span>
-                                <span class="about-product-status is-developing">Разрабатывается</span>
-                            </div>
-                            <h3>Anireil Android</h3>
-                            <p>Мобильное приложение Anireil для Android, которое развивается как отдельный клиент общей экосистемы.</p>
-                        </article>
+        
 
-                        <article class="about-product-card fade-in-element">
-                            <div class="about-product-top">
-                                <span class="about-product-mark">AM</span>
-                                <span class="about-product-status is-planned">В планах</span>
-                            </div>
-                            <h3>Anireil Minecraft</h3>
-                            <p>Направление собственного Minecraft-сервера. Сайт проекта доступен, сам игровой сервер пока не запущен.</p>
-                            <a class="about-product-link" href="https://anireilmine.github.io/" target="_blank" rel="noopener noreferrer">Сайт проекта ↗</a>
-                        </article>
 
-                        <article class="about-product-card fade-in-element">
-                            <div class="about-product-top">
-                                <span class="about-product-mark">AG</span>
-                                <span class="about-product-status is-planned">В планах</span>
-                            </div>
-                            <h3>Anireil Games</h3>
-                            <p>Будущая площадка с игровыми рекомендациями и подборками для участников сообщества.</p>
-                        </article>
-                    </div>
-                    <p class="about-status-note">Статусы показывают текущее состояние направлений. Проекты со статусом «В планах» не являются запущенными сервисами.</p>
-                </section>
-
-                <section class="about-block" aria-labelledby="about-principles-title">
-                    <div class="about-section-heading">
-                        <div class="about-section-kicker">OUR APPROACH</div>
-                        <h2 id="about-principles-title">Подход к развитию</h2>
-                        <p>Новые направления дополняют сообщество, сохраняя общую идентичность проекта.</p>
-                    </div>
-                    <div class="about-principles-grid">
-                        <article class="about-principle-card fade-in-element">
-                            <h3>Сообщество</h3>
-                            <p>В центре Anireil остаются общение, общие интересы и комфортная атмосфера для участников.</p>
-                        </article>
-                        <article class="about-principle-card fade-in-element">
-                            <h3>Собственная разработка</h3>
-                            <p>Бот, веб-инструменты и приложение создаются как отдельные продукты, связанные с Anireil.</p>
-                        </article>
-                        <article class="about-principle-card fade-in-element">
-                            <h3>Постепенное развитие</h3>
-                            <p>Возможности появляются поэтапно, а готовые продукты отделяются от идей и будущих планов.</p>
-                        </article>
-                    </div>
-                </section>
-            </div>
-        </section>
-
-        <section id="contacts" class="content-section">
-            <div class="contact-community-card fade-in-element">
-                <div class="contact-eyebrow">🍂 <span></span> ANIREIL COMMUNITY</div>
-                <h1>Мы на связи</h1>
-                <p class="contact-intro">Новости, видео и общение — выбирай удобную площадку.</p>
-                <div class="contact-social-grid">
-                    <a class="contact-social-link contact-discord" href="https://discord.gg/QyjJCbxjMx" target="_blank" rel="noopener noreferrer">
-                        <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.7 5.2A18.5 18.5 0 0 0 15.1 3.8l-.6 1.2a17 17 0 0 0-5 0l-.6-1.2a18.5 18.5 0 0 0-4.6 1.4C1.4 9.5.6 13.7 1 17.9a18.7 18.7 0 0 0 5.7 2.9l1.2-2a12 12 0 0 1-1.9-.9l.5-.4a13.4 13.4 0 0 0 11 0l.5.4a12 12 0 0 1-1.9.9l1.2 2a18.7 18.7 0 0 0 5.7-2.9c.5-4.9-.8-9-3.3-12.7ZM8.7 15.5c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Zm6.6 0c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Z"/></svg></span><span class="contact-copy"><strong>Discord</strong><small>Наш сервер и общение</small></span><span class="contact-arrow" aria-hidden="true">↗</span>
-                    </a>
-                    <a class="contact-social-link contact-tiktok" href="https://www.tiktok.com/@anireil_official" target="_blank" rel="noopener noreferrer">
-                        <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.3 2.6 1.8 4.2 4.4 4.4v4a10.1 10.1 0 0 1-4.4-1.3v6.7a7 7 0 1 1-7-7c.5 0 1 0 1.5.2v4.2a3 3 0 1 0 1.5 2.6V3h4Z"/></svg></span><span class="contact-copy"><strong>TikTok</strong><small>Короткие видео</small></span><span class="contact-arrow" aria-hidden="true">↗</span>
-                    </a>
-                    <a class="contact-social-link contact-youtube" href="https://youtube.com/@anireil?si=stAGiMyXwHWg8j1N" target="_blank" rel="noopener noreferrer">
-                        <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.6 3.6 12 3.6 12 3.6s-7.6 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.8.5 9.4.5 9.4.5s7.6 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.8v-7.6l6.3 3.8-6.3 3.8Z"/></svg></span><span class="contact-copy"><strong>YouTube</strong><small>Видео и обновления</small></span><span class="contact-arrow" aria-hidden="true">↗</span>
-                    </a>
-                    <a class="contact-social-link contact-github" href="https://github.com/anireilst" target="_blank" rel="noopener noreferrer">
-                        <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .8a11.2 11.2 0 0 0-3.5 21.8c.6.1.8-.3.8-.6v-2.1c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 .1.7 2.5 3.7 1.8.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.3-5.1-5.5 0-1.2.4-2.1 1.1-2.9-.1-.3-.5-1.4.1-2.9 0 0 .9-.3 3 1.1a10.4 10.4 0 0 1 5.5 0c2.1-1.4 3-1.1 3-1.1.6 1.5.2 2.6.1 2.9.7.8 1.1 1.7 1.1 2.9 0 4.2-2.6 5.2-5.1 5.5.4.3.8 1 .8 2v2.9c0 .3.2.7.8.6A11.2 11.2 0 0 0 12 .8Z"/></svg></span><span class="contact-copy"><strong>GitHub</strong><small>Наши проекты</small></span><span class="contact-arrow" aria-hidden="true">↗</span>
-                    </a>
-                    <div class="contact-social-link contact-minecraft contact-coming-soon" aria-label="Minecraft сервер — В планах">
-                        <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1 22 6.5v11L12 23 2 17.5v-11L12 1Zm0 2.3L4.5 7.4v8.9l6.5 3.6v-7l-6.2-3.4 1.1-2 6.1 3.4 6.1-3.4 1.1 2-6.2 3.4v7l6.5-3.6V7.4L12 3.3Z"/></svg></span><span class="contact-copy"><strong>Minecraft</strong><small>Игровой сервер</small></span><span class="contact-soon">В планах</span>
-                    </div>
-                </div>
-                <p class="contact-footer-note">Присоединяйся к Anireil 💜</p>
-            </div>
-        </section>
 
     </main>
 
@@ -2421,7 +2478,7 @@
 
                 <div class="p-wow-avatar-wrap">
                     <div class="p-wow-avatar-ring"></div>
-                    <img src="logos/Anireil.jpg" class="p-avatar p-wow-avatar" id="modal-avatar" alt="Аватар профиля">
+                    <img src="logos/Anireil.jpg" class="p-avatar p-wow-avatar" id="modal-avatar" alt="Аватар профиля" loading="lazy" decoding="async">
                     <span class="p-wow-online-dot" title="Профиль открыт"></span>
                 </div>
 
@@ -3299,93 +3356,277 @@ const API_BASE = window.location.hostname === 'localhost'
             if (event.key === 'Escape') closeProfile();
         });
 
-        function filterTracks() {
-            const query = document.getElementById('music-search').value.toLowerCase().trim();
-            const tracks = document.querySelectorAll('.track-item');
-            const fallbackBtn = document.getElementById('yandex-music-fallback');
-            let foundCount = 0;
-
-            tracks.forEach(track => {
-                const searchableText = track.getAttribute('data-title');
-                if (searchableText.includes(query)) {
-                    track.style.display = 'block';
-                    foundCount++;
-                } else {
-                    track.style.display = 'none';
-                }
-            });
-
-            if (foundCount === 0 && query !== '') {
-                fallbackBtn.href = `https://music.yandex.ru/search?text=${encodeURIComponent(query)}`;
-                fallbackBtn.innerHTML = `🔍 Найти «${query}» в Яндекс Музыке`;
-                fallbackBtn.style.display = 'block';
-            } else {
-                fallbackBtn.style.display = 'none';
-            }
-        }
-        
         const audioPlayer = document.getElementById('global-audio');
         const musicMenu = document.getElementById('music-menu');
+        const musicButton = document.getElementById('music-btn');
+        const musicPlayer = document.getElementById('music-player');
         const trackTitleDisplay = document.getElementById('current-track-title');
-        const progressBarFill = document.getElementById('track-progress');
+        const triggerStateDisplay = document.getElementById('music-trigger-state');
+        const liveStateDisplay = document.getElementById('music-live-state');
+        const playButton = document.getElementById('music-track-play');
+        const progressSlider = document.getElementById('music-progress');
+        const currentTimeDisplay = document.getElementById('music-current-time');
+        const durationDisplay = document.getElementById('music-duration');
+        const volumeControl = document.getElementById('volume-control');
+        const volumeValue = document.getElementById('music-volume-value');
+        const muteButton = document.getElementById('music-mute-button');
+        let lastAudibleVolume = 0.7;
 
-        function toggleMusicMenu() {
-            musicMenu.style.display = musicMenu.style.display === 'block' ? 'none' : 'block';
+        audioPlayer.volume = Number(volumeControl?.value ?? 0.7);
+
+        function formatMusicTime(value) {
+            const seconds = Math.max(0, Math.floor(Number(value) || 0));
+            return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
         }
 
-        function selectTrack(name, src) {
-            audioPlayer.src = src;
-            audioPlayer.play().then(() => {
-                trackTitleDisplay.innerText = name;
-                musicMenu.style.display = 'none';
-            }).catch(err => console.log("Ошибка автовоспроизведения: ", err));
+        function updateMusicUI() {
+            const isPlaying = !audioPlayer.paused && !audioPlayer.ended;
+            const isMuted = audioPlayer.volume === 0;
+
+            if (trackTitleDisplay) trackTitleDisplay.textContent = 'Anireil';
+            if (triggerStateDisplay) triggerStateDisplay.textContent = isPlaying ? 'Сейчас играет' : 'Нажмите, чтобы слушать';
+            if (musicPlayer) musicPlayer.classList.toggle('is-playing', isPlaying);
+            if (liveStateDisplay) {
+                liveStateDisplay.textContent = isPlaying ? 'ИГРАЕТ' : 'ГОТОВО';
+                liveStateDisplay.classList.toggle('is-playing', isPlaying);
+            }
+            if (playButton) {
+                playButton.textContent = isPlaying ? 'Ⅱ' : '▶';
+                playButton.setAttribute('aria-label', isPlaying ? 'Приостановить Anireil' : 'Воспроизвести Anireil');
+                playButton.title = isPlaying ? 'Пауза' : 'Воспроизвести';
+            }
+            if (muteButton) {
+                muteButton.textContent = isMuted ? '×' : '◖))';
+                muteButton.setAttribute('aria-label', isMuted ? 'Включить звук' : 'Выключить звук');
+                muteButton.title = isMuted ? 'Включить звук' : 'Выключить звук';
+            }
+        }
+
+        function updateMusicProgress() {
+            const duration = Number(audioPlayer.duration);
+            const currentTime = Number(audioPlayer.currentTime);
+            const hasDuration = Number.isFinite(duration) && duration > 0;
+            const percentage = hasDuration ? Math.min(100, Math.max(0, (currentTime / duration) * 100)) : 0;
+
+            if (progressSlider) {
+                progressSlider.value = String(Math.round(percentage * 10));
+                progressSlider.style.setProperty('--range-progress', percentage + '%');
+                progressSlider.setAttribute('aria-valuetext', formatMusicTime(currentTime) + ' из ' + (hasDuration ? formatMusicTime(duration) : '--:--'));
+            }
+            if (currentTimeDisplay) currentTimeDisplay.textContent = formatMusicTime(currentTime);
+            if (durationDisplay) durationDisplay.textContent = hasDuration ? formatMusicTime(duration) : '--:--';
+        }
+
+        function toggleMusicMenu() {
+            if (!musicMenu || !musicButton) return;
+            const isOpen = musicMenu.style.display === 'block';
+            musicMenu.style.display = isOpen ? 'none' : 'block';
+            musicButton.setAttribute('aria-expanded', String(!isOpen));
+        }
+
+        async function toggleAnireilTrack() {
+            if (!audioPlayer.paused) {
+                audioPlayer.pause();
+                return;
+            }
+
+            if (!audioPlayer.getAttribute('src')) audioPlayer.src = 'music/anireil.mp3';
+
+            try {
+                await audioPlayer.play();
+            } catch (error) {
+                console.error('Не удалось воспроизвести music/anireil.mp3:', error);
+                showToast('Не удалось воспроизвести Anireil. Проверь, что файл music/anireil.mp3 добавлен.');
+                updateMusicUI();
+            }
         }
 
         function stopMusic() {
             audioPlayer.pause();
-            audioPlayer.src = "";
-            trackTitleDisplay.innerText = "Музыка: Выкл";
-            musicMenu.style.display = 'none';
+            try {
+                audioPlayer.currentTime = 0;
+            } catch (error) {
+                console.warn('Не удалось сбросить позицию трека:', error);
+            }
+            updateMusicProgress();
+            updateMusicUI();
         }
 
         function changeVolume(value) {
-            audioPlayer.volume = value;
+            const parsedVolume = Number(value);
+            const volume = Number.isFinite(parsedVolume) ? Math.min(1, Math.max(0, parsedVolume)) : 0.7;
+            audioPlayer.volume = volume;
+            if (volume > 0) lastAudibleVolume = volume;
+            if (volumeControl) volumeControl.style.setProperty('--range-progress', (volume * 100) + '%');
+            if (volumeValue) volumeValue.textContent = Math.round(volume * 100) + '%';
+            updateMusicUI();
         }
 
-        audioPlayer.addEventListener('timeupdate', () => {
-            if (audioPlayer.duration) {
-                const percentage = (audioPlayer.currentTime / audioPlayer.duration) * 100;
-                progressBarFill.style.width = percentage + '%';
-            }
-        });
-
-        function seekAudio(event) {
-            const rect = event.currentTarget.getBoundingClientRect();
-            const clickX = event.clientX - rect.left;
-            const width = rect.width;
-            if (audioPlayer.duration) {
-                audioPlayer.currentTime = (clickX / width) * audioPlayer.duration;
-            }
-        }
-
-        window.addEventListener('click', function(e) {
-            if (!document.getElementById('music-btn').contains(e.target) && !musicMenu.contains(e.target)) {
-                musicMenu.style.display = 'none';
-            }
-        });
-
-        function switchSection(sectionId) {
-            document.querySelectorAll('.content-section').forEach(sec => sec.classList.remove('active'));
-            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
-
-            const targetSection = document.getElementById(sectionId);
-            if (targetSection) targetSection.classList.add('active');
-            
-            if (window.event && window.event.currentTarget) {
-                window.event.currentTarget.classList.add('active');
+        function toggleMusicMute() {
+            if (audioPlayer.volume > 0) {
+                lastAudibleVolume = audioPlayer.volume;
+                changeVolume(0);
             } else {
-                const targetBtn = Array.from(document.querySelectorAll('.nav-link')).find(btn => btn.getAttribute('onclick') && btn.getAttribute('onclick').includes(sectionId));
-                if (targetBtn) targetBtn.classList.add('active');
+                changeVolume(lastAudibleVolume || 0.7);
+            }
+        }
+
+        function seekAudio(value) {
+            const duration = Number(audioPlayer.duration);
+            if (!Number.isFinite(duration) || duration <= 0) return;
+            const ratio = Math.min(1, Math.max(0, Number(value) / 1000));
+            audioPlayer.currentTime = ratio * duration;
+            updateMusicProgress();
+        }
+
+        audioPlayer.addEventListener('play', updateMusicUI);
+        audioPlayer.addEventListener('pause', updateMusicUI);
+        audioPlayer.addEventListener('ended', updateMusicUI);
+        audioPlayer.addEventListener('timeupdate', updateMusicProgress);
+        audioPlayer.addEventListener('loadedmetadata', updateMusicProgress);
+        audioPlayer.addEventListener('durationchange', updateMusicProgress);
+
+        document.addEventListener('click', event => {
+            if (!musicMenu || !musicButton) return;
+            if (!musicButton.contains(event.target) && !musicMenu.contains(event.target)) {
+                musicMenu.style.display = 'none';
+                musicButton.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        changeVolume(audioPlayer.volume);
+        updateMusicUI();
+        updateMusicProgress();
+
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && musicMenu?.style.display === 'block') {
+                musicMenu.style.display = 'none';
+                musicButton?.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        let analyticsLoadStarted = false;
+        const sectionLoadPromises = new Map();
+        let sectionNavigationToken = 0;
+
+        const lazySectionFiles = {
+            analytics: 'sections/analytics.html',
+            wall: 'sections/wall.html',
+            about: 'sections/about.html',
+            contacts: 'sections/contacts.html'
+        };
+
+        function observeSectionAnimations(section) {
+            if (!section) return;
+            const elements = section.querySelectorAll('.fade-in-element');
+            if (!elements.length) return;
+
+            if (!('IntersectionObserver' in window)) {
+                elements.forEach(element => element.classList.add('visible'));
+                return;
+            }
+
+            const observer = new IntersectionObserver((entries, observerRef) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('visible');
+                    observerRef.unobserve(entry.target);
+                });
+            }, { threshold: 0.05 });
+
+            elements.forEach(element => observer.observe(element));
+        }
+
+        function loadAnalyticsSection() {
+            if (analyticsLoadStarted) return;
+            analyticsLoadStarted = true;
+            loadAdminAnalytics();
+        }
+
+        function loadDeferredSectionAssets(section) {
+            if (!section) return;
+
+            section.querySelectorAll('img[data-src]').forEach(image => {
+                const source = image.dataset.src;
+                if (!source) return;
+                image.src = source;
+                image.removeAttribute('data-src');
+            });
+        }
+
+        async function ensureSectionLoaded(sectionId) {
+            const existingSection = document.getElementById(sectionId);
+            if (existingSection) return existingSection;
+
+            const file = lazySectionFiles[sectionId];
+            if (!file) throw new Error('Неизвестный раздел: ' + sectionId);
+            if (window.location.protocol === 'file:') {
+                throw new Error('Локальный просмотр через file:// не поддерживает загрузку вкладок. Запустите сайт через локальный HTTP-сервер.');
+            }
+
+            if (!sectionLoadPromises.has(sectionId)) {
+                const loadPromise = fetch(file, { cache: 'default' })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error('HTTP ' + response.status + ' при загрузке ' + file);
+                        }
+                        return response.text();
+                    })
+                    .then(markup => {
+                        const template = document.createElement('template');
+                        template.innerHTML = markup.trim();
+
+                        const section = template.content.firstElementChild;
+                        if (
+                            !section ||
+                            section.id !== sectionId ||
+                            !section.classList.contains('content-section')
+                        ) {
+                            throw new Error('Некорректная структура раздела: ' + sectionId);
+                        }
+
+                        document.querySelector('main').appendChild(section);
+                        observeSectionAnimations(section);
+                        loadDeferredSectionAssets(section);
+                        return section;
+                    })
+                    .catch(error => {
+                        sectionLoadPromises.delete(sectionId);
+                        throw error;
+                    });
+
+                sectionLoadPromises.set(sectionId, loadPromise);
+            }
+
+            return sectionLoadPromises.get(sectionId);
+        }
+
+        async function switchSection(sectionId, triggerButton = null) {
+            const navigationToken = ++sectionNavigationToken;
+            const targetButton = triggerButton || Array.from(document.querySelectorAll('.nav-link'))
+                .find(button => button.getAttribute('onclick')?.includes(sectionId));
+
+            let targetSection;
+            try {
+                targetSection = await ensureSectionLoaded(sectionId);
+            } catch (error) {
+                console.error('Не удалось загрузить раздел ' + sectionId + ':', error);
+                showToast(window.location.protocol === 'file:'
+                    ? 'Для локального просмотра запусти HTTP-сервер в папке сайта. Открытие index.html напрямую блокирует загрузку вкладок.'
+                    : 'Не удалось загрузить раздел. Проверь соединение и повтори попытку.');
+                return;
+            }
+
+            if (!targetSection || navigationToken !== sectionNavigationToken) return;
+
+            document.querySelectorAll('.content-section').forEach(section => section.classList.remove('active'));
+            document.querySelectorAll('.nav-link').forEach(button => button.classList.remove('active'));
+
+            targetSection.classList.add('active');
+            if (targetButton) targetButton.classList.add('active');
+
+            if (sectionId === 'analytics') {
+                loadAnalyticsSection();
             }
         }
 
@@ -3430,32 +3671,50 @@ const API_BASE = window.location.hostname === 'localhost'
             starsBox.appendChild(star);
         }
 
-        document.addEventListener("DOMContentLoaded", async function() {
-            // Keep the theme request parallel with session restoration.
-            const siteThemeReady = loadSiteTheme();
+        let loaderHasFinished = false;
+        let siteSessionRestoreFinished = false;
+        let googleAuthInitializationStarted = false;
+
+        function maybeInitializeGoogleAuth() {
+            if (!loaderHasFinished || !siteSessionRestoreFinished || currentSiteUser || googleAuthInitializationStarted) return;
+            googleAuthInitializationStarted = true;
+            initGoogleAuth().catch(error => {
+                googleAuthInitializationStarted = false;
+                console.error('Ошибка запуска входа через Google:', error);
+            });
+        }
+
+        window.addEventListener('anireil:loader-finished', () => {
+            loaderHasFinished = true;
+            maybeInitializeGoogleAuth();
+        }, { once: true });
+
+        document.addEventListener("DOMContentLoaded", function() {
+            // Theme and session requests run in the background; neither blocks the first screen.
+            loadSiteTheme()
+                .then(() => updateWinterAdminUI())
+                .catch(error => console.warn('Не удалось обновить тему сайта:', error));
 
             // Reveal content before waiting for any network-dependent authentication.
-            const animatedElements = document.querySelectorAll('.fade-in-element');
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                    }
+            observeSectionAnimations(document.getElementById('home'));
+
+            restoreSiteSession()
+                .then(() => {
+                    siteSessionRestoreFinished = true;
+                    updateWinterAdminUI();
+                    updateUserUI();
+                    maybeInitializeGoogleAuth();
+                })
+                .catch(error => {
+                    siteSessionRestoreFinished = true;
+                    console.error('Ошибка восстановления сессии:', error);
+                    setGoogleLoggedOutUI();
+                    maybeInitializeGoogleAuth();
                 });
-            }, { threshold: 0.05 });
-            animatedElements.forEach(el => observer.observe(el));
 
-            await restoreSiteSession();
             updateWinterAdminUI();
-
-            if (!currentSiteUser) {
-                await initGoogleAuth();
-            }
-
-            await siteThemeReady;
             updateUserUI();
             syncAnalyticsNav();
-            loadAdminAnalytics();
 
             audioPlayer.volume = 0.7; 
 
@@ -3470,9 +3729,17 @@ const API_BASE = window.location.hostname === 'localhost'
                 }
             });
             
-            document.querySelectorAll('a, button, .user-card, .game-card, .track-item, .progress-bar-container').forEach(link => {
-                link.addEventListener('mouseenter', () => cursor && cursor.classList.add('hover'));
-                link.addEventListener('mouseleave', () => cursor && cursor.classList.remove('hover'));
+            const cursorInteractiveSelector = 'a, button, .user-card, .game-card, .track-item, .music-progress-slider, .music-volume-slider';
+            document.addEventListener('mouseover', event => {
+                if (event.target.closest(cursorInteractiveSelector)) cursor?.classList.add('hover');
+            });
+            document.addEventListener('mouseout', event => {
+                if (
+                    event.target.closest(cursorInteractiveSelector) &&
+                    (!event.relatedTarget || !event.relatedTarget.closest(cursorInteractiveSelector))
+                ) {
+                    cursor?.classList.remove('hover');
+                }
             });
 
             document.querySelectorAll('.user-card, .game-card').forEach(card => {
@@ -3488,14 +3755,15 @@ const API_BASE = window.location.hostname === 'localhost'
                 });
             });
 
-            document.querySelectorAll('.meme-img').forEach(img => {
-                img.addEventListener('click', () => {
-                    const modal = document.createElement('div');
-                    modal.style = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);display:flex;align-items:center;justify-content:center;z-index:20000;cursor:pointer;';
-                    modal.innerHTML = `<img src="${img.src}" style="max-width:90%;max-height:90%;border-radius:12px;box-shadow:0 0 30px var(--neon-color)">`;
-                    modal.onclick = () => modal.remove();
-                    document.body.appendChild(modal);
-                });
+            document.addEventListener('click', event => {
+                const img = event.target.closest('.meme-img');
+                if (!img) return;
+
+                const modal = document.createElement('div');
+                modal.style = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);display:flex;align-items:center;justify-content:center;z-index:20000;cursor:pointer;';
+                modal.innerHTML = `<img src="${img.src}" style="max-width:90%;max-height:90%;border-radius:12px;box-shadow:0 0 30px var(--neon-color)">`;
+                modal.onclick = () => modal.remove();
+                document.body.appendChild(modal);
             });
             window.__anireilSiteReady = true;
             window.dispatchEvent(new Event('anireil:site-ready'));
@@ -3640,12 +3908,6 @@ async function loadChart(days = 30) {
     console.error('Ошибка загрузки графика:', err);
   }
 }
-
-document.addEventListener('DOMContentLoaded', function() {
-  // ... остальной код
-  loadChart(30);
-});
-
 
 let analyticsActivityChart = null;
 let analyticsGrowthChart = null;
@@ -3840,7 +4102,7 @@ function changeTheme(color, glow) {
   document.documentElement.style.setProperty('--neon-glow', glow);
 
   // Дополнительно — меняем цвет кнопок и акцентов (если нужно)
-  document.querySelectorAll('.nav-link.active, .community-btn, .btn-action').forEach(el => {
+  document.querySelectorAll('.community-btn, .btn-action').forEach(el => {
     el.style.borderColor = color;
   });
 
@@ -3873,6 +4135,11 @@ if (savedColor && savedGlow) {
     const snowBox = document.getElementById("loader-snow-box");
     const liveClock = document.getElementById("live-clock");
     const localZone = document.getElementById("local-zone");
+    let initialPageLoaded = document.readyState === "complete";
+
+    window.addEventListener("load", () => {
+        initialPageLoaded = true;
+    }, { once: true });
 
     if (!screen || !feed || !progressFill || !progressValue || !coreStatus || !snowBox || !liveClock || !localZone) return;
 
@@ -3907,10 +4174,10 @@ if (savedColor && savedGlow) {
                 { source: "STYLE / TOKENS", message: "Визуальные переменные подготовлены" },
                 { source: "STYLE / THEME", message: "Цветовая система активирована" },
                 { source: "TYPE / FONTS", message: "Типографика подготовлена" },
-                { source: "ASSETS / CACHE", message: "Ресурсы интерфейса проверены" },
-                { source: "ROUTES / MAP", message: "Структура страниц подготовлена" },
-                { source: "MODULE / UI", message: "Модули интерфейса инициализированы" },
-                { source: "COMPONENT / SET", message: "Компоненты готовы к отображению" },
+                { source: "ASSETS / HOME", message: "Критические ресурсы главного экрана проверяются" },
+                { source: "ROUTES / LAZY", message: "Остальные разделы загрузятся при открытии" },
+                { source: "MODULE / UI", message: "Главный экран подготовлен к отображению" },
+                { source: "COMPONENT / SET", message: "Основные элементы интерфейса активированы" },
                 { source: "LAYOUT / GRID", message: "Адаптивная сетка рассчитана" },
                 { source: "MOTION / ENGINE", message: "Переходы и анимации подготовлены" },
                 { source: "ACCESS / A11Y", message: "Параметры доступности учтены" },
@@ -3993,9 +4260,36 @@ if (savedColor && savedGlow) {
 
         const sequenceEnd = firstLineDelay + (steps.length - 1) * lineInterval + 950;
         window.setTimeout(() => {
+            const criticalImages = Array.from(document.querySelectorAll('[data-home-critical]'));
+            const failedCriticalImage = criticalImages.some(image => image.complete && image.naturalWidth === 0);
+            const pendingCriticalImage = criticalImages.some(image => !image.complete);
+            const pageStillLoading = !initialPageLoaded || pendingCriticalImage;
+
+            if (failedCriticalImage || pageStillLoading) {
+                const finalRow = feed.lastElementChild;
+                const source = finalRow?.querySelector('.log-source');
+                const message = finalRow?.querySelector('.log-message');
+                const status = finalRow?.querySelector('.log-status');
+
+                if (source) source.textContent = 'CONNECTION / SLOW';
+                if (message) {
+                    message.textContent = failedCriticalImage
+                        ? 'Часть ресурсов не загрузилась — проверьте соединение'
+                        : 'Интернет медленный: часть ресурсов ещё загружается';
+                }
+                if (status) status.textContent = failedCriticalImage ? 'RETRY' : 'WAIT';
+                if (finalRow) finalRow.classList.add('is-warning');
+                coreStatus.textContent = 'PARTIAL';
+            } else {
+                coreStatus.textContent = 'READY';
+            }
+
             screen.classList.add("is-leaving");
             window.clearInterval(clockInterval);
-            window.setTimeout(() => screen.remove(), 1050);
+            window.setTimeout(() => {
+                screen.remove();
+                window.dispatchEvent(new Event('anireil:loader-finished'));
+            }, 1050);
         }, sequenceEnd);
     }
 
@@ -4005,30 +4299,17 @@ if (savedColor && savedGlow) {
     const start = window.__anireilStartLoaderSequence;
     if (typeof start !== "function") return;
 
-    const pageLoaded = new Promise(resolve => {
-        if (document.readyState === "complete") resolve();
-        else window.addEventListener("load", resolve, { once: true });
-    });
-
-    const appReady = new Promise(resolve => {
-        if (window.__anireilSiteReady) resolve();
-        else window.addEventListener("anireil:site-ready", resolve, { once: true });
-    });
-
-    pageLoaded.then(() => {
-        const fallback = window.setTimeout(start, 6000);
-        const fontsReady = document.fonts && document.fonts.ready
-            ? document.fonts.ready
-            : Promise.resolve();
-
-        Promise.all([appReady, fontsReady]).then(() => {
-            window.clearTimeout(fallback);
-            start();
-        }).catch(() => {
-            window.clearTimeout(fallback);
-            start();
+    const startAfterFirstRender = () => {
+        window.requestAnimationFrame(() => {
+            window.requestAnimationFrame(start);
         });
-    });
+    };
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", startAfterFirstRender, { once: true });
+    } else {
+        startAfterFirstRender();
+    }
 })();
 </script>
 </body>

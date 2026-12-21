@@ -206,11 +206,19 @@
             min-height: clamp(25px, 3.7vh, 38px);
             border-top: 1px solid var(--line);
             opacity: 0;
-            transform: translateY(9px);
-            filter: blur(4px);
-            transition: opacity .55s ease, transform .65s cubic-bezier(.2, .8, .2, 1), filter .65s ease;
+            transform: translate3d(0, 14px, 0) scale(.995);
+            filter: blur(7px);
+            will-change: opacity, transform, filter;
+            transition:
+                opacity .82s cubic-bezier(.22, 1, .36, 1),
+                transform .96s cubic-bezier(.16, 1, .3, 1),
+                filter .88s cubic-bezier(.22, 1, .36, 1);
         }
-        .log-row.is-visible { opacity: 1; transform: translateY(0); filter: blur(0); }
+        .log-row.is-visible {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+            filter: blur(0);
+        }
         .log-time, .log-source, .log-status {
             font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
             font-size: clamp(9px, .75vw, 11px);
@@ -243,7 +251,7 @@
             height: 100%;
             background: linear-gradient(90deg, #93c5fd, #a5b4fc, #dbeafe);
             box-shadow: 0 0 14px rgba(147, 197, 253, .58);
-            transition: width .6s cubic-bezier(.22, 1, .36, 1);
+            transition: width .95s cubic-bezier(.16, 1, .3, 1);
         }
         .progress-value {
             min-width: 34px;
@@ -422,8 +430,9 @@
             updateLocalClock();
             const clockInterval = window.setInterval(updateLocalClock, 1000);
 
-            const lineInterval = 155;
-            const firstLineDelay = 180;
+            // Give each row enough breathing room for its full blur-to-sharp transition.
+            const lineInterval = 235;
+            const firstLineDelay = 260;
 
             function addLog(step, index) {
                 const row = document.createElement("div");
@@ -449,7 +458,14 @@
                 feed.appendChild(row);
 
                 requestAnimationFrame(() => {
-                    requestAnimationFrame(() => row.classList.add("is-visible"));
+                    requestAnimationFrame(() => {
+                        row.classList.add("is-visible");
+                        row.addEventListener("transitionend", (event) => {
+                            if (event.propertyName === "filter") {
+                                row.style.willChange = "auto";
+                            }
+                        }, { once: true });
+                    });
                 });
 
                 const progress = Math.round(((index + 1) / steps.length) * 100);
